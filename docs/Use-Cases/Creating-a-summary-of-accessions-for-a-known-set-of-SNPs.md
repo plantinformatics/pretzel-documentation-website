@@ -13,8 +13,7 @@ Within the box, select your VCF to search.
 ![vcf-feature-search-02](https://github.com/user-attachments/assets/2028eec5-6a25-4120-882b-1806266943c1)
 This will load the VCF and give you a list of all the available samples.
 If one is clicked it will automatically be added into selected samples input box.
-![vcf-feature-search-03](https://github.com/user-attachments/assets/
-1c71f8d7-1a41-485f-9c1f-bff6339f51c6)
+![vcf-feature-search-03](https://github.com/user-attachments/assets/1c71f8d7-1a41-485f-9c1f-bff6339f51c6)
 ### (Optional) Loading multiple samples 
 !!! note
 
