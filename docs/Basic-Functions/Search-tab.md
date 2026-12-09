@@ -28,8 +28,7 @@ Within the box, first select your VCF to search. This will load the VCF and give
 
 If anything is entered into the Search/Filter box, the list will be filtered to match the search term. Clicking on a sample will add it to the list of samples to be searched.
 
-![vcf-feature-search-03](https://github.com/user-attachments/assets/
-1c71f8d7-1a41-485f-9c1f-bff6339f51c6)
+![vcf-feature-search-03](https://github.com/user-attachments/assets/1c71f8d7-1a41-485f-9c1f-bff6339f51c6)
 
 Features can be added by entering the feature names into the Features input text box.
 #### (Optional) Loading multiple samples 

@@ -1,5 +1,9 @@
 # User Story 3 - From SSRs to pan genomes with Pretzel: Two decades of wheat yield QTLs on chromosome 7A
 
+!!! warning "This User Story is being re-worked"
+
+    We have made some changes to Pretzel and this User Story is currently being re-worked. Some steps, screenshots or login details may not match what you see.
+
 There are three main parts to this User Story:
 
 - In the first part, we will learn how to navigate the wheat pan genome in Pretzel, and visualise some well known results such as the 5B/7B translocation in ArinaLrFor and SY Mattis as well as the *Thinopyrum ponticum* introgression in LongReach Lancer at the end of 3DL.
