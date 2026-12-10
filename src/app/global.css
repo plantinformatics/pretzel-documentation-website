@@ -17,6 +17,11 @@
   --color-fd-ring: hsl(20, 100%, 63%);
 }
 
+/* keep the sidebar at the left edge on wide screens, instead of centring the whole layout */
+:root {
+  --fd-layout-width: 100vw;
+}
+
 html {
   scrollbar-gutter: stable;
 }
