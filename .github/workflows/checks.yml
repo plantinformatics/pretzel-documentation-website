@@ -19,20 +19,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
+      # the version is set by packageManager in package.json
+      - uses: oven-sh/setup-bun@v2
       - id: install
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       # each check runs even if an earlier one failed, so one run reports every problem
-      - run: npm run lint
-      - run: npm run types:check
+      - run: bun run lint
+      - run: bun run types:check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-      - run: npm test
+      - run: bun run test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-      - run: npm run check:media
+      - run: bun run check:media
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - id: build
-        run: npm run build
+        run: bun run build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-      - run: npm run check:urls
+      - run: bun run check:urls
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

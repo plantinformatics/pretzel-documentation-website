@@ -95,12 +95,12 @@ Help icons in Pretzel link straight to our pages and headings, so a rename can b
 
 ## For whoever uploads images
 
-You need Node 24, a copy of this repository and access to the Plantinformatics team on Vercel. Set up once:
+You need [Bun](https://bun.sh) 1.4 or later and [Node.js](https://nodejs.org) 24, a copy of this repository and access to the Plantinformatics team on Vercel. Set up once:
 
 ```bash
-npm install
-npx vercel link              # team Plantinformatics, project pretzel-documentation-website
-npx vercel env pull .env.local
+bun install
+bunx vercel link            # team Plantinformatics, project pretzel-documentation-website
+bunx vercel env pull .env.local
 ```
 
 Then, on the pull request's branch:
@@ -108,11 +108,11 @@ Then, on the pull request's branch:
 1. Upload the file. You can give a file on your computer or a web address.
 
    ```bash
-   npm run upload -- ~/Desktop/results.png images/basic-functions/search-tab/search-results.png
+   bun run upload ~/Desktop/results.png images/basic-functions/search-tab/search-results.png
    ```
 
 2. Paste the Markdown it prints over the draft image. Check the description.
-3. Commit the page **and `media.json`**. Run `npm run check:media` to check you got everything.
+3. Commit the page **and `media.json`**. Run `bun run check:media` to check you got everything.
 
 Where files go:
 

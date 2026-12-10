@@ -12,11 +12,11 @@ The source of [docs.plantinformatics.io](https://docs.plantinformatics.io), the 
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 24.
+You need [Bun](https://bun.sh) 1.4 or later (run `bun upgrade` if yours is older), and [Node.js](https://nodejs.org) 24, which Next.js runs on.
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Then open <http://localhost:3000>.
@@ -27,12 +27,12 @@ These run on every pull request. Merging to `main` publishes the site.
 
 | Command | What it checks |
 | --- | --- |
-| `npm run lint` | Code style and common mistakes |
-| `npm run types:check` | TypeScript types |
-| `npm test` | How we handle Markdown, and that the checks below work |
-| `npm run check:media` | Images and downloads are in our Vercel Blob store |
-| `npm run build` | The site builds |
-| `npm run check:urls` | Old addresses, old headings and links between pages work. Build first. |
+| `bun run lint` | Code style and common mistakes |
+| `bun run types:check` | TypeScript types |
+| `bun run test` | How we handle Markdown, and that the checks below work |
+| `bun run check:media` | Images and downloads are in our Vercel Blob store |
+| `bun run build` | The site builds |
+| `bun run check:urls` | Old addresses, old headings and links between pages work. Build first. |
 
 ## Where things are
 
@@ -40,7 +40,7 @@ These run on every pull request. Merging to `main` publishes the site.
 | --- | --- |
 | `content/docs/` | The pages. Each folder's `meta.json` sets the menu order. |
 | `archive/` | Old pages, kept but not published |
-| `media.json` | Uploaded images and downloads, with image sizes. Updated by `npm run upload`. |
+| `media.json` | Uploaded images and downloads, with image sizes. Updated by `bun run upload`. |
 | `redirects.mjs` | Old page addresses and where they go now |
 | `src/app/`, `src/components/` | The site's layout and components |
 | `src/markdown/` | How Markdown becomes pages: callouts, heading links and images |

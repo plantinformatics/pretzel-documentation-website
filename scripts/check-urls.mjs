@@ -1,8 +1,8 @@
 /**
  * Check that old addresses and links between pages work.
  *
- *   npm run build && npm run check:urls            starts the built site and checks it
- *   npm run check:urls -- https://example.com      checks a site that is already running
+ *   bun run build && bun run check:urls      starts the built site and checks it
+ *   bun run check:urls https://example.com      checks a site that is already running
  */
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';

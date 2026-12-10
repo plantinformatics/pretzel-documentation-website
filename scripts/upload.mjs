@@ -1,7 +1,7 @@
 /**
  * Put an image or download in our Blob store.
  *
- *   npm run upload -- <file or web address> <path in the store>
+ *   bun run upload <file or web address> <path in the store>
  */
 import { readFile } from 'node:fs/promises';
 import { pathProblem } from './lib/media.mjs';
@@ -10,12 +10,12 @@ import { store } from './lib/store.mjs';
 const [from, path] = process.argv.slice(2);
 
 if (!from || !path) {
-  fail('Usage: npm run upload -- <file or web address> <path in the store>');
+  fail('Usage: bun run upload <file or web address> <path in the store>');
 }
 const problem = pathProblem(path);
 if (problem) fail(problem);
 if (!process.env.BLOB_READ_WRITE_TOKEN) {
-  fail('Not connected to Vercel. Run: npx vercel link, then: npx vercel env pull .env.local');
+  fail('Not connected to Vercel. Run: bunx vercel link, then: bunx vercel env pull .env.local');
 }
 
 const content = await read(from);
