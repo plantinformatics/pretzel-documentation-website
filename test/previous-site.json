@@ -1,0 +1,269 @@
+{
+  "/AGG-User-group-documentation/Finding-a-marker-or-gene-on-a-genome/": [],
+  "/AGG-User-group-documentation/Use-case-3/": [],
+  "/AGG-User-group-documentation/View-a-summary-of-accessions-for-a-searched-subset-of-markers/": [],
+  "/AGG-User-group-documentation/Visualise-the-location-of-a-subset-of-markers/": [],
+  "/Basic-Functions/Axis-Title-menu-layout/": [
+    "axis-title-menu-layout",
+    "split-axis",
+    "zooming-the-axis",
+    "viewing-the-features",
+    "flip-axis",
+    "removing-datasets-from-visualization",
+    "rename-axis-title",
+    "display-and-hide-features-of-a-dataset",
+    "requested-features-vs-total-features-of-a-dataset"
+  ],
+  "/Basic-Functions/Axis-flip-orientation/": [],
+  "/Basic-Functions/Dataset-tab/": [
+    "dataset-tab"
+  ],
+  "/Basic-Functions/Explore-tab/": [
+    "explore-tab",
+    "searching-for-a-dataset",
+    "viewing-the-dataset",
+    "adding-dataset-into-the-view",
+    "removing-the-dataset-from-the-view",
+    "show-dataset-information"
+  ],
+  "/Basic-Functions/Features-tab/": [
+    "features-tab",
+    "example-wheat-barley-40k-marker-positions-in-barley",
+    "example-viewing-gene-ontology-go-terms-for-genes-in-the-iwgsc-refseq-v21-wheat-annotation"
+  ],
+  "/Basic-Functions/Genotype-tab/": [
+    "genotype-tab",
+    "inputting-features-and-accessions",
+    "interpreting-the-genotype-matrix",
+    "selecting-a-haplotype-and-ordering-the-genotype-matrix",
+    "filtering-by-a-defined-haplotype",
+    "accessing-passport-data-for-selected-samples",
+    "viewing-passport-data-in-genolink",
+    "viewing-passport-data-in-the-genotype-table",
+    "genotype-table-display-options",
+    "resizing-the-genotype-matrix",
+    "genotype-matrix-alternative-colour-theme"
+  ],
+  "/Basic-Functions/Paths-tab/": [
+    "paths-tab"
+  ],
+  "/Basic-Functions/Search-tab/": [
+    "search-tab",
+    "vcf-genotype-search",
+    "vcf-genotype-search-inputs",
+    "optional-loading-multiple-samples",
+    "view-results",
+    "optional-selecting-additional-features-from-the-view",
+    "feature-search",
+    "vcf-search-inputs",
+    "view-results_1",
+    "adding-or-removing-feature-names",
+    "to-view-features-between-specified-features",
+    "dna-sequence-blast-search",
+    "blast-search-inputs",
+    "optional-inputs",
+    "view-results_2"
+  ],
+  "/Basic-Functions/Upload-tab/": [
+    "upload-tab",
+    "supported-uploadable-datasets",
+    "upload-templates",
+    "upload-template-general-guide",
+    "metadata-sheet",
+    "dataset-sheet",
+    "uploading-genomes-blast-databases-and-vcf-files",
+    "uploading-via-json"
+  ],
+  "/Basic-Functions/View-tab/": [
+    "view-tab",
+    "displayed-data",
+    "view-display-options",
+    "axis-controls",
+    "outside-axis-margin",
+    "axis-width",
+    "ticks",
+    "axis-heading-size",
+    "ticks-text-size",
+    "binned-feature-counts",
+    "chart-bar-line",
+    "show-axis-text",
+    "only-chr-in-title",
+    "axis-ticks-on-outer-side",
+    "show-zoomreset-buttons",
+    "path-controls",
+    "path-opacity",
+    "path-width",
+    "qtl-controls",
+    "qtl-diamond-size",
+    "offset",
+    "qtl-black-opacity",
+    "qtl-layer-maximum"
+  ],
+  "/Basic-Functions/": [
+    "basic-functions"
+  ],
+  "/Genolink/user-guide/": [
+    "genolink-user-guide",
+    "introduction-to-genolink",
+    "searching-genolink",
+    "applying-genesys-pgr-filters",
+    "advanced-namealias-search",
+    "wild-text-search",
+    "accession-number-search",
+    "genotypeid-search",
+    "filtering-for-genotyped-accessions",
+    "managing-active-filters",
+    "controlling-the-passport-table-view",
+    "exporting-passport-data",
+    "requesting-genotype-data",
+    "genotype-data-based-on-genomic-region",
+    "genotype-data-based-on-marker-names",
+    "all-markers",
+    "exporting-to-vcf",
+    "troubleshooting"
+  ],
+  "/Self-Hosting/Extended-features/": [
+    "extended-features",
+    "modifying-the-pretzel-api",
+    "deploying-older-pretzel-api-versions",
+    "deploying-custom-pretzel-api-images",
+    "building-custom-pretzel-api-images",
+    "add-a-custom-landingpage",
+    "enablingdisabling-email-verification",
+    "setting-up-email-verification",
+    "enable-results-caching"
+  ],
+  "/Self-Hosting/Quick-setup/": [
+    "quick-setup",
+    "required-software",
+    "creating-the-configuration-files",
+    "create-data-directories",
+    "install-and-start-pretzel"
+  ],
+  "/Use-Cases/Comparative-mapping-to-compare-assemblies/": [
+    "comparative-mapping-to-compare-assemblies",
+    "step-1-load-the-position-of-markers-in-the-first-assembly",
+    "step-2-load-the-position-of-markers-in-the-second-assembly",
+    "step-3-optional-show-position-of-markers-along-the-chromosomes",
+    "step-4-optional-invert-orientation-of-a-chromosome"
+  ],
+  "/Use-Cases/Creating-a-summary-of-accessions-for-a-known-set-of-SNPs/": [
+    "creating-a-summary-of-accessions-for-a-known-set-of-snps",
+    "loading-a-vcf-and-selecting-samples",
+    "optional-loading-multiple-samples",
+    "adding-features-to-be-searched",
+    "end-output",
+    "optional-selecting-additional-features-from-the-view"
+  ],
+  "/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/": [
+    "finding-a-marker-or-gene-on-a-genome-using-dna-sequence"
+  ],
+  "/Use-Cases/Finding-a-marker-or-gene-on-a-genome/": [],
+  "/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/": [
+    "finding-genotyped-accessions-carrying-a-specific-haplotype",
+    "introduction",
+    "finding-the-vcf-file",
+    "navigating-to-the-region-of-interest",
+    "selecting-the-haplotype",
+    "filtering-the-accessions-for-the-haplotype",
+    "viewing-and-using-the-results",
+    "exporting-the-results-optional"
+  ],
+  "/Use-Cases/Finding-the-genomic-location-of-a-subset-of-markers/": [],
+  "/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/": [
+    "finding-the-genomic-location-of-markers-or-genes-by-id"
+  ],
+  "/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/": [
+    "visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions"
+  ],
+  "/Use-Cases/Visualise-the-location-of-a-subset-of-markers/": [],
+  "/Use-Cases/Visualising-QTLs/": [
+    "visualising-qtls",
+    "step-1-locating-the-qtl-dataset",
+    "step-2-loading-the-qtl-dataset",
+    "step-3-optional-selecting-traits-of-interest-and-colour-coding-by-trait",
+    "step-4-optional-label-the-qtl"
+  ],
+  "/Use-Cases/": [
+    "use-cases"
+  ],
+  "/User-Stories/User-story-1/": [
+    "user-story-1-identifying-virus-resistant-pgrs-using-pretzel",
+    "step-by-step-instructions-with-screenshots",
+    "optional-display-the-position-and-name-of-qtl",
+    "optional-resize-the-display",
+    "displaying-features-within-the-axis",
+    "load-kasp-marker-positions-in-the-genome-assembly",
+    "locate-sbm-1-gene-in-genome-assembly-using-blast-search",
+    "optional-inspect-blast-results",
+    "zoom-to-region-around-sbm-1-gene",
+    "load-genome-assembly-gene-annotation",
+    "load-whole-genome-sequence-wgs-based-snp-data-from-resistant-and-susceptible-accessions",
+    "select-brush-region-around-gene",
+    "switch-to-genotypes-tab-in-right-panel",
+    "load-genotype-data-for-resistant-and-susceptible-accessions",
+    "sort-accessions-based-on-haplotype-around-the-kasp-marker-position",
+    "load-multispecies-pulse-30k-snp-array-agg-field-pea-pgr-genotype-dataset",
+    "identify-snp-on-pulse-30k-array-that-tags-identified-haplotype",
+    "remove-wgs-data-from-the-view",
+    "load-genotypes-from-agg-field-pea-pgr",
+    "sort-accessions-based-on-allele-at-the-identified-snp"
+  ],
+  "/User-Stories/User-story-2/": [
+    "user-story-2-filtering-agg-wheat-accessions-for-stripe-rust-resistance-gene-yr34yr48",
+    "step-by-step-with-screenshots",
+    "explore-and-compare-yellow-rust-qtls-on-chromosome-5a",
+    "identify-the-yr34yr48-region",
+    "define-the-wawht2046-haplotype-in-the-yr34yr48-region",
+    "compare-other-agg-accessions-against-the-wawht2046-haplotype"
+  ],
+  "/User-Stories/User-story-3/": [
+    "user-story-3-from-ssrs-to-pan-genomes-with-pretzel-two-decades-of-wheat-yield-qtls-on-chromosome-7a",
+    "login",
+    "step-by-step-with-screenshots",
+    "assemblies-from-the-10-wheat-genome-project-in-pretzel",
+    "assembly-metadata",
+    "gene-annotations-by-pgsb",
+    "example-viewing-a-genome-annotation",
+    "infinium-wheat-barley-40k-v11-snp-array-marker-mappings",
+    "example-visualising-the-5b7b-translocation-in-arinalrfor-and-sy-mattis",
+    "example-identifying-the-genes-underlying-the-thinopyrum-ponticum-introgression-in-longreach-lancer-at-the-end-of-3dl",
+    "blast-search",
+    "a-history-of-wheat-yield-qtls-on-chromosome-7al",
+    "a-brief-detour-into-wheat-rice-synteny-or-how-we-found-the-wapo1-gene",
+    "confirming-the-location-of-the-wapo1-gene",
+    "studying-the-wapo1-region-in-the-10-wheat-genomes",
+    "reproducing-the-haplotype-classification-from-kuzay-et-al-2019",
+    "connecting-the-pan-genome-to-the-agg",
+    "references"
+  ],
+  "/User-Stories/": [
+    "user-stories",
+    "user-story-1-identifying-virus-resistant-pgrs-using-pretzel",
+    "user-story-2-filtering-agg-wheat-accessions-for-stripe-rust-resistance-gene-yr34yr48",
+    "user-story-3-from-ssrs-to-pan-genomes-with-pretzel-two-decades-of-wheat-yield-qtls-on-chromosome-7a"
+  ],
+  "/Workshops/workshops/": [
+    "past-workshops",
+    "22nd-australian-barley-technical-symposium-2026",
+    "food-legume-research-conference-and-5th-australian-pulse-conference-2025",
+    "australasian-plant-breeding-conference-2025"
+  ],
+  "/aggdocs/": [],
+  "/": [
+    "whats-new-in-pretzel",
+    "22nd-australian-barley-technical-symposium-workshop-2026-notes",
+    "new-use-cases-added",
+    "get-started-now",
+    "funding"
+  ],
+  "/lamington/setup/": [
+    "setup",
+    "what-is-lamington",
+    "prerequisites",
+    "setup_1",
+    "accessing-the-lamington-server",
+    "stopping-the-lamington-server",
+    "additional-run-options"
+  ]
+}

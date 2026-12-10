@@ -1,0 +1,24 @@
+/** Old page addresses, and where each one goes now. Add a line here when renaming a page. */
+const moved = {
+  '/aggdocs/': '/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/',
+  '/AGG-User-group-documentation/Finding-a-marker-or-gene-on-a-genome/':
+    '/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/',
+  '/AGG-User-group-documentation/View-a-summary-of-accessions-for-a-searched-subset-of-markers/':
+    '/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/',
+  '/AGG-User-group-documentation/Visualise-the-location-of-a-subset-of-markers/':
+    '/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/',
+  '/AGG-User-group-documentation/Use-case-3/': '/Use-Cases/',
+  '/Use-Cases/Visualise-the-location-of-a-subset-of-markers/':
+    '/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/',
+  '/Use-Cases/Finding-a-marker-or-gene-on-a-genome/':
+    '/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/',
+  '/Use-Cases/Finding-the-genomic-location-of-a-subset-of-markers/':
+    '/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/',
+  '/Basic-Functions/Axis-flip-orientation/': '/Basic-Functions/Axis-Title-menu-layout/',
+};
+
+export const redirects = Object.entries(moved).map(([source, destination]) => ({
+  source,
+  destination,
+  permanent: true,
+}));

@@ -1,0 +1,14 @@
+{
+  "title": "Use Cases",
+  "pages": [
+    "index",
+    "Finding-the-genomic-location-of-markers-or-genes-by-id",
+    "Finding-a-marker-or-gene-on-a-genome-using-dna-sequence",
+    "Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions",
+    "Creating-a-summary-of-accessions-for-a-known-set-of-SNPs",
+    "Finding-genotyped-accessions-carrying-a-specific-haplotype",
+    "Visualising-QTLs",
+    "Comparative-mapping-to-compare-assemblies",
+    "..."
+  ]
+}

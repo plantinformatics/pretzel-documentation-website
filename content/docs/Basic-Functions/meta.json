@@ -1,0 +1,19 @@
+{
+  "title": "Basic Functions",
+  "pages": [
+    "index",
+    "---Left Panel---",
+    "Explore-tab",
+    "Search-tab",
+    "View-tab",
+    "Upload-tab",
+    "---View/Axis controls---",
+    "Axis-Title-menu-layout",
+    "---Right Panel---",
+    "Genotype-tab",
+    "Features-tab",
+    "Paths-tab",
+    "Dataset-tab",
+    "..."
+  ]
+}
