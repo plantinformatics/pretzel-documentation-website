@@ -10,6 +10,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ComponentProps } from 'react';
 import { pageComponents } from '@/components/mdx';
+import { PageFeedback } from '@/components/page-feedback';
 import { ProductHighlight } from '@/lib/products';
 import { source } from '@/lib/source';
 import { slugify } from '@/markdown/heading-slug.mjs';
@@ -36,6 +37,8 @@ export default async function Page(props: Props) {
           <Content components={{ ...pageComponents, a: PageLink }} />
         </Lightbox>
       </DocsBody>
+      {/* home pages hide their title, and have nothing to rate */}
+      {!page.data.hideTitle && <PageFeedback key={page.url} page={page.url} />}
     </DocsPage>
   );
 }

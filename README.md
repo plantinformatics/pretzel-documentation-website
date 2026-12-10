@@ -47,6 +47,19 @@ These run on every pull request. Merging to `main` publishes the site.
 | `scripts/`, `test/` | The upload command, checks and tests. `test/previous-site.json` lists the addresses that must keep working. |
 | `docs/` | Notes for people working on the site, including [why we chose Fumadocs, Vercel and Blob](docs/adr/0001-fumadocs-vercel-and-blob.md) |
 
+## Analytics
+
+The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics), which counts visits without cookies. It also records these events:
+
+| Event | When | What it records |
+| --- | --- | --- |
+| `Search with no results` | Someone searches and finds nothing | What they searched for, unless it contains an `@` |
+| `Page feedback` | Someone answers "Was this page helpful?" | Their answer and the page |
+| `Download` | Someone clicks a link to a file | The file |
+| `Page not found` | Someone visits an address that doesn't exist | The address and the page they came from |
+
+The events are listed in `src/lib/analytics.ts`. Our Vercel plan allows two properties for each event.
+
 ## Known content issues (to fix later)
 
 - `content/docs/Basic-Functions/Upload-tab.mdx`: in the supported datasets table, the `Map|DataName` row lists its data type as "Alignment".
