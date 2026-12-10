@@ -6,35 +6,35 @@ title: "Finding a marker or gene on a genome using DNA sequence"
 
 Click the search button on the left hand panel
 
-![enter image description here](https://raw.githubusercontent.com/kennyAgricultureVic/images/main/BLAST7.PNG)
+![Left panel of Pretzel with the Search tab circled in red.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/search-tab-circled.png)
 
 Scroll down to the DNA Sequence BLAST search box
 
-![enter image description here](https://raw.githubusercontent.com/kennyAgricultureVic/images/main/BLAST2.PNG)
+![Search tab with a red arrow pointing down past Feature Search to the DNA Sequence Blast Search box.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/scrolling-to-blast-search-box.png)
 
 Paste sequence into text box
 
     >WAPO1
     ATGAACCTACTGCCTCACCACCACCTGTCGCTGCCGTCTGGGCCTGGCCGCCGCCCCTCCTCTGCGGCGGAGGCGGTGGAGATGGACCCGCGCGTGTGGCGCCGCCTGCCGCAGCCGCTGCTGGACCGCGTGCTGGCGTTCCTCCCGACGCCGTCCTTCCTCCGCGCCCGCGCCGTCTGCCGCCGCTTCTACCACCTCCTCTTCTCCTCCCCGTTCCTCCACTCTCACCTCCTCCACTCCCCGCACCTCCCCTTCTTCGCCTTCGCCGTCCCCTCCGCCGGCCACCTCCTCCTCCTCGATCCCACCTCCCAGCCGCAGGGACCCTCCTGGTTCCTCCTCCCGCTCCCGATCCCAGGTCCCGCCGCGGGGTTCTCGCCGGCTCCCGCGTCCGCTGGCCTGCTGGCGTTCCTCTCCGACGCGTCCGGCCACAAGACGCTGCTCCTCGCCAACCCCATCACGCGCCTCCTCGCCGCGCTGCCGCTCGGCCCCACGCAGCGCCTCTCCCCCACCGTCGGCCTGGCCGCGGGGTCGACGTCCATCATCGCCGTCGTGGCTGGCGACGACCTCGTGTCCCCTTTCGCCGTCAAGAACATCTCCGTCGACACCTTCGTCGCCGACGCCGCCTCCGTCCCGTCCTCCGGCTTCTGGGCCCCCAGCTCCCTCCTGCCACGCCTGTCCTCCCTCGATCCTCGCGCCGGCATGGCCTTCGCCTCCGGAAGGTTCTACTGCATGAGCTCGTCGCCGTTCGCGGTTCTCGTGTTCGACGTGGCGGCGAACGTCTGGAGCAAGGTGCAGCCGCCGATGAGGCGGTTCCTGCAGTCGCCGGCGCTGGTCGAGCTCGGCGGCGGCAGGGAGGGCTCGGGCACCGCAAGGGTGGGGCTCGTCGCGTCCGTGGAGAAGAGCCGTCTCAGCGTGCCGCGGAGCGTGCGCGTCTGGACACTGCGCGGCAGAGGAGGCTCCGGCGGCGGCGGCGGCGCGTGGAGCGAGGTGGCGCGGATGCCGCAGGACGTGCACGCGCAGTTCGCGGCGGCGGAGGGCGGCCGCGGGTTCGAGTGCGCAGCGCACGGCGACTTCGTCGCGCTAGCGCCCCGCGGCGGGCCGGCAGCCGTGCCGGTGCCGACGACCGTGCTCGTGTTCGACTCGCGCCGCGACGAGTGGCGGTGGGCGCCACCATGCCCATACGTCGGGCACGGCATGGCCGCAGTGGTCAACGGCGGAGGCGCGGGGTTCCGGGTCCTCGCGTACGAGCCACGCCTGGCGACGCCGGCCATCGGCCTTCTGGACGCCACGACGCCGGTGGCTTTGCATGGGATGCATGGTTAG
 
-![enter image description here](https://raw.githubusercontent.com/kennyAgricultureVic/images/main/BLAST3.PNG)
+![WAPO1 sequence in FASTA format pasted into the DNA Sequence Blast Search box, circled in red.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/pasted-wapo1-sequence.png)
 
 Select the reference to search from the drop down box, then click the search button directly above
 
-![enter image description here](https://raw.githubusercontent.com/kennyAgricultureVic/images/main/BLAST4.PNG)
+![Reference to search menu, outlined in red below the Search button, set to a Triticum aestivum genome.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/reference-to-search-menu.png)
 
 Click on the newly generated tab titled "Blast Output"
 
-![enter image description here](https://raw.githubusercontent.com/kennyAgricultureVic/images/main/BLAST5.PNG)
+![New Blast Output tab outlined in red beneath the Sequence Input tab.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/blast-output-tab.png)
 
 Click on the check boxes to hide or show the results within the view
 
-![enter image description here](https://pretzel-images-public.s3.ap-southeast-2.amazonaws.com/finding-marker/SEARCH0.PNG)
+![BLAST hits marking WAPO1 on chromosomes 7A, 7B and 7D, with the two 7D check boxes outlined in red.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/hit-checkboxes-in-blast-output.png)
 
 Click on the expand button to display the raw BLAST output
 
-![enter image description here](https://pretzel-images-public.s3.ap-southeast-2.amazonaws.com/finding-marker/SEARCH1.PNG)
+![Expand button outlined in red above the BLAST results, with chromosome 7D unticked and no longer in the view.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/expand-blast-table-button.png)
 
 Raw BLAST output is displayed in table form
 
-![enter image description here](https://pretzel-images-public.s3.ap-southeast-2.amazonaws.com/finding-marker/SEARCH2.PNG)
+![Pop-up table of the six raw BLAST hits for WAPO1, including percentage identity, hit length, mismatches and positions.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/raw-blast-output-table.png)

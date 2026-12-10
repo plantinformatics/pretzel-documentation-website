@@ -173,5 +173,5 @@ docker compose --file docker-compose.prod.yaml --env-file pretzel.compose.prod.e
 
 If this has been successfully set up you should see this screen.
 
-![Screenshot 2024-10-09 at 10 57 16 am](https://github.com/user-attachments/assets/799ac851-ed09-4a33-bd57-54f2e410d564)
+![Terminal output of docker compose up reporting that the Pretzel database, blastserver and api containers have started](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/self-hosting/quick-setup/docker-compose-containers-started.png)
  

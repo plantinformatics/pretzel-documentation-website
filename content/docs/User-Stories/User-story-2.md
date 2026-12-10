@@ -16,7 +16,7 @@ In this User Story we will achieve the following in Prezel:
 
 To quickly filter for all datasets used for this user story use the catagory drop down menu in the 'Explorer' tab and select User Story 2.
 
-![enter image description here](https://github.com/user-attachments/assets/60df80ed-8eec-4f03-b107-dc73adb99e90)
+![The Category drop-down in the Explorer tab set to User Story 2, with only the matching wheat datasets listed below](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/category-filter-in-explorer.png)
 
 
 ### Explore and compare Yellow Rust QTLs on chromosome 5A
@@ -29,11 +29,11 @@ Navigate to the 'Explorer' tab and find the dataset in the list, then click the 
 
 This dataset only includes Yellow Rust QTLs on chromosome 5A. Load chr5A from this dataset by clicking the green '+' next to 'chr5A'.
 
-![Peek 2024-09-13 20-30](https://github.com/user-attachments/assets/49acc28c-c198-4d59-9b71-e28d35e8a3d1)
+![The Cheng 2024 Yellow Rust dataset is expanded in the Explorer tab and chr5A loaded, adding an axis with blue QTL bars](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-cheng-2024-qtls.gif)
 
 (Optional) Move the bottom panel to the right to better view the contents of the panel and create more vertical space in the visualisation (middle) panel.
 
-![Peek 2024-09-13 20-24](https://github.com/user-attachments/assets/9e187d73-3143-4189-8c73-937fec4547dc)
+![Clicking the toggle button moves the bottom panel to the right of the window, leaving a taller plot of the chr5A axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/move-panel-to-right.gif)
 
 Navigate to the 'Explorer' tab and find the dataset
 
@@ -41,17 +41,17 @@ Navigate to the 'Explorer' tab and find the dataset
 
 This dataset only includes Yellow Rust QTLs on chromosome 5A. Load Chr5A from this dataset.
 
-![Peek 2024-09-13 20-33](https://github.com/user-attachments/assets/7583ee78-7681-4bab-8fed-8aec9b16ab3f)
+![The Tong 2024 Yellow Rust dataset is expanded and Chr5A loaded, adding a second axis for IWGSC RefSeq v2.1 with small diamonds](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-tong-2024-qtls.gif)
 
 We can now see the QTLs displayed against IWGSC RefSeq v1.0 (intervals shown as bars against the axis) and IWGSC RefSeq v2.1 (peak markers shown as diamonds against the axis).
 
 To increase the size of the diamonds indicating the peak markers from the Tong 2024 QTLs, navigate to the 'View' tab and scroll down to the 'QTL: Diamond Size' slider and increase the value.
 
-![Peek 2024-09-13 20-35](https://github.com/user-attachments/assets/64b92083-a3f5-4a62-b093-2f128753ec98)
+![Raising the QTL Diamond Size slider in the View tab enlarges the blue diamonds marking the Tong 2024 QTLs](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/increase-qtl-diamond-size.gif)
 
 (Optional) Still in the View tab, find the slider for 'Outside Axis Margin' and reduce the value to increase the distance between axis in the plot.
 
-![Peek 2024-09-13 20-38](https://github.com/user-attachments/assets/59621ccd-1a87-47e2-91c8-6c947aaf9c2b)
+![Lowering the Outside Axis Margin slider in the View tab moves the two 5A axes further apart](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/increase-distance-between-axes.gif)
 
 Next we will load SNP positions on the Wheat Barley 40K SNP array in both assemblies, to be able to compare positions across the assemblies.
 
@@ -65,7 +65,7 @@ and load chr5A. Then find the dataset
 
 and load Chr5A.
 
-![Peek 2024-09-13 20-52](https://github.com/user-attachments/assets/22a3b55a-c3f2-434c-8973-8fca105988bf)
+![Chr5A is loaded from the Wheat Barley 40k marker datasets for IWGSC RefSeq v2.1 and then v1.0](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-40k-markers.gif)
 
 Green lines are drawn between the positions of markers in each assembly.
 
@@ -81,11 +81,11 @@ Load the following datasets:
 
     Triticum aestivum - Qureshi 2018 markers anchored to genome assembly IWGSC v2.1
 
-![Peek 2024-09-13 21-00](https://github.com/user-attachments/assets/73cd5641-adb3-40ac-abe8-30bdbe3abbcb)
+![Two genetic maps covering the Yr34/Yr48 region are added as new axes, then the Qureshi 2018 anchored markers dataset is opened](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-genetic-maps-and-markers.gif)
 
 Zoom the axes to focus on the end of 5AL.
 
-![Peek 2024-09-13 21-16](https://github.com/user-attachments/assets/83a716ca-aa3c-4d39-997c-abf0c28f7256)
+![The genome assembly and genetic map axes are zoomed one after another to focus on the end of 5AL](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/zoom-to-end-of-5al.gif)
 
 Navigate to the Search tab and type
 
@@ -93,7 +93,7 @@ Navigate to the Search tab and type
 
 into the Feature Search input box, then click Search. The location of Yr34 will be indicated by triangles in the two genetic maps loaded previously. Click the triangles to label them with 'Yr34'.
 
-![Peek 2024-09-13 21-17](https://github.com/user-attachments/assets/41501924-d2e4-4f4e-8059-68daa0816b1a)
+![Searching for Yr34 in the Feature Search box marks its position on both genetic maps, where clicking the triangles adds labels](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/search-for-yr34.gif)
 
 :::note
 
@@ -103,11 +103,11 @@ We have now related QTLs defined in IWGSC RefSeq v1.0, IWGSC RefSeq v2.1, and tw
 
 We can select the region in the IWGSC RefSeq v2.1 Chr5A axis around the QTL and navigate to the 'Features' tab in the right pan to examine more information about the QTL (directly loaded into Pretzel from the paper). We find this is a QTL from *Joukhadar et al. 2020*.
 
-![Peek 2024-09-13 21-34](https://github.com/user-attachments/assets/20bb12bf-4c37-4d15-b616-83b77d88f9cb)
+![The region around the QTL is selected and the Features tab opened, then scrolled to show the reference Joukhadar et al. 2020](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/qtl-details-in-features-tab.gif)
 
 While holding Ctrl, click and hold the mouse on any part of the WAWHT2046xAvocetS axis and drag it to the left of the IWGSC RefSeq v2.1 Chr5A axis so we can see the projection of both maps to the genome assembly at the same time.
 
-![Peek 2024-09-13 21-31](https://github.com/user-attachments/assets/81b2ed2c-5b39-4b42-912b-b7815672cd3d)
+![The WAWHT2046xAvocetS axis is dragged to the left of the IWGSC RefSeq v2.1 Chr5A axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/drag-axis-to-reorder.gif)
 
 ### Define the WAWHT2046 haplotype in the Yr34/Yr48 region
 
@@ -119,17 +119,17 @@ In the 'Explorer' tab, locate the following dataset:
 
 Only Chr5A has been included for the User Story; load it into the view, then "split" the Chr5A axis by clicking the axis title and then the third button on the right as shown in the screenshot. This opens the axis to display the features that have been loaded within the chromosome. If the diamond indicating the QTL location becomes too big, use the 'QTL: Diamond Size' slider to adjust accordingly.
 
-![Peek 2024-09-13 21-39](https://github.com/user-attachments/assets/6b88a73a-ae13-451c-8fff-98c550f71bcb)
+![The WAWHT2046 genotype dataset is loaded, then the Chr5A axis is split from its title menu and the QTL diamond size adjusted](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-wawht2046-and-split-axis.gif)
 
 Click and drag on the IWGSC RefSeq v2.1 Chr5A axis to select it from around 700Mb to the end of the chromosome. In the right panel, select the Genotypes tab. Adjust the width of the right panel so you can see the list of SNPs (this may depend on the resolution of the screen you are using, for example).
 
-![Peek 2024-09-13 21-42](https://github.com/user-attachments/assets/6390cfb1-0278-40de-ab91-b09c2a99b849)
+![The end of Chr5A is selected, then the Genotypes tab is opened and its panel widened to list the SNPs](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/brush-region-and-view-snps.gif)
 
 The right panel now displays the SNPs within the region we selected, with overlaps between datasets shown by the different colours.
 
 Now load the genotype data for WAWHT2046 by clicking the button indicated in the screenshot, selecting AGG91389WHEA1 in the list, then clicking 'VCF Lookup'. Scroll down to the bottom to see the haplotype at the end of the chromosome. Since WAWHT2046 is the original accession where Yr34 was discovered, we have now defined the Wheat Barley 40K SNP array haplotype corresponding to Yr34.
 
-![Peek 2024-09-13 21-57](https://github.com/user-attachments/assets/f449729d-3c0d-4b9e-adf6-c4ab62fff735)
+![Accession AGG91389WHEA1 is selected in the Genotypes dialog and looked up, then its haplotype is shown at the bottom of the table](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/look-up-wawht2046-genotype.gif)
 
 ### Compare other AGG accessions against the WAWHT2046 haplotype
 
@@ -139,15 +139,15 @@ In the 'Explorer' tab, locate the following dataset:
 
 This dataset includes all the AGG hexaploid wheat genotype data released so far (as of September 2024). Load Chr5A.
 
-![Peek 2024-09-13 22-00](https://github.com/user-attachments/assets/5fba2bfb-a9b0-4e42-bd48-9c28cc20153b)
+![The AGG Filled-in Release 1 genotype dataset is expanded in the Explorer tab and Chr5A loaded](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-agg-genotypes.gif)
 
 Now open the Genotype data pop-up menu by clicking the button next to the 'Genotypes' tab, then select the tab marked 'Wheat_CSv2.1_VCF-AGG-imp-r1'. The list includes over 12,000 wheat accessions in the AGG. Here you can select accessions of interest, or select a random set of accessions. Then click 'VCF Lookup' to request and display the data.
 
-![Peek 2024-09-13 22-09](https://github.com/user-attachments/assets/2e2e24b9-e4b3-446d-bd17-49a4e0aae3e0)
+![Selecting 281 AGG wheat accessions in the Genotypes pop-up, then clicking VCF Lookup to add them to the genotype table.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/agg-vcf-lookup-of-281-samples.gif)
 
 By clicking on the Ref/Alt columns against each SNP, we can sort the genotypes by their distance from a particular haplotype. Scroll to the end of 5AL and click the Ref/Alt pattern corresponding to WAWHT2046 (AGG91389WHEA1).
 
-![Peek 2024-09-13 22-10](https://github.com/user-attachments/assets/53458683-909e-49a2-b497-1d66816ee10f)
+![Clicking Ref and Alt cells at the end of chromosome 5A, which turn green, to sort accessions by their distance from the chosen haplotype.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/sorting-accessions-by-ref-alt-clicks.gif)
 
 :::note
 
@@ -155,4 +155,4 @@ We have identified two more accessions with the same haplotype at the end of chr
 
 :::
 
-![finalimage](https://github.com/user-attachments/assets/554294c5-4d9e-4900-b90b-074db6995921)
+![Genotype table for the end of wheat chromosome 5A, with the haplotype alleles marked green and the closest matching accessions listed first.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png)

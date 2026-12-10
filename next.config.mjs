@@ -9,7 +9,7 @@ const config = {
   // the MkDocs site's URLs ended in a slash, and other sites link to them
   trailingSlash: true,
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+    remotePatterns: [{ protocol: 'https', hostname: 'kyn4xxfhnpebbs3t.public.blob.vercel-storage.com' }],
   },
   redirects: () => redirects,
 };

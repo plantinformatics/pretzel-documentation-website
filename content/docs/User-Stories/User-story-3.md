@@ -32,7 +32,7 @@ Password
 
     UserStory3
 
-![login](https://github.com/user-attachments/assets/d4f3b276-5fb9-4a3b-a178-9c2d807833b3)
+![Pretzel Log In form with the UserStory3@AGG username and a hidden password entered above the Submit button.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/login-form-user-story-account.png)
 
 :::note
 
@@ -42,7 +42,7 @@ Please use the provided login account so you have access to all the relevant dat
 
 After logging in, click Map Viewer in the top left to enter the Pretzel application.
 
-![Peek 2024-11-01 15-55](https://github.com/user-attachments/assets/193560d4-55b5-4094-a16d-b53a92177e02)
+![Logging in to Pretzel, then clicking Map Viewer on the home page to open the application.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/logging-in-and-opening-map-viewer.gif)
 
 ## Step by step with screenshots
 
@@ -54,7 +54,7 @@ The 10 chromosome-scale assemblies from *Walkowiak et al. 2020* have been curate
 
 Metadata about the assemblies can be viewed by clicking on the respective Genome entry in the Pretzel Datasets Explorer. The metadata has been extracted from *Walkowiak et al. 2020* and includes accession name, pedigree, growth habit, origin and EBI-ENA ID.
 
-![Peek 2024-11-01 15-57](https://github.com/user-attachments/assets/2db7d760-01bd-48f8-ac6b-aa685a2d8dc0)
+![Clicking the ArinaLrForno and CDC Stanley Genome entries in the Explorer to view their metadata in the Dataset tab.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/genome-metadata-in-dataset-tab.gif)
 
 ### Gene annotations by PGSB
 
@@ -64,7 +64,7 @@ The latest de novo gene annotations from *White et al. 2024* (https://doi.org/10
 
 For example, we can load the PGSB annotation for CDC Landmark chromosome 2B by selecting ```chr2B``` from the ```Triticum aestivum - CDC Landmark - Genes PGSBv2.1``` dataset. We can click the axis title to open the axis title menu, split the axis, zoom in and select a region. The selected genes are shown in the Features tab in the right panel.
 
-![Peek 2024-11-01 16-00](https://github.com/user-attachments/assets/6e59004c-495a-429f-86d7-4789c5927816)
+![Loading CDC Landmark chromosome 2B genes, splitting the axis, zooming in and selecting a region to list its genes in the Features tab.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/cdc-landmark-chr2b-gene-annotation.gif)
 
 ### Infinium Wheat Barley 40K v1.1 SNP array marker mappings
 
@@ -76,23 +76,23 @@ The mapping of markers across the genomes enables chromosome-scale alignments to
 
 *Walkowiak et al. 2020* reported a striking translocation between 5B and 7B found in ArinaLrFor and SY Mattis. We can visualise this by loading the Wheat Barley 40K marker mapping in IWGSC RefSeq v2.1 for chromosomes 5B and 7B, and the same chromosomes in ArinaLrFor and/or SY Mattis.
 
-![Peek 2024-11-01 16-09](https://github.com/user-attachments/assets/166c40e5-7711-4b2e-93a0-651da39bf8fa)
+![Loading chromosomes 5B and 7B of IWGSC RefSeq v2.1 and ArinaLrFor, with green lines joining shared markers and showing the translocation.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/arinalrfor-5b-7b-marker-alignment.gif)
 
 We can clearly see the long arm of 7B has joined with the long arm of 5B in ArinaLrFor. Rearranging the order of the chromosomes, we can also see how the short arm of 5B has joined to the short arm of 7B in ArinaLrFor. To re-order the axes, hold Ctrl then click on the axis and drag it.
 
-![Peek 2024-11-01 16-13](https://github.com/user-attachments/assets/30276a07-95c2-4432-bc6d-bda2452e0c86)
+![Dragging the IWGSC 7B axis to the far left, beside ArinaLrFor 5B, to show which chromosome segments have joined.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/dragging-axis-to-reorder-chromosomes.gif)
 
 #### Example: Identifying the genes underlying the *Thinopyrum ponticum* introgression in LongReach Lancer at the end of 3DL
 
 First, we load the Wheat Barley 40K marker mapping for chromosome 3D in both IWGSC RefSeq v2.1 and LongReach Lancer.
 
-![Peek 2024-11-01 21-42](https://github.com/user-attachments/assets/36507934-788b-4a24-b651-9a52eb125fe4)
+![Loading chromosome 3D of LongReach Lancer and IWGSC RefSeq v2.1, with green lines joining the 40K markers they share.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/lancer-and-iwgsc-3d-alignment.gif)
 
 Note that the LongReach Lancer chromosome 3D is longer than the Chinese Spring 3D.
 
 Next, we can load the PGSB gene annotation for LongReach Lancer chromosome 3D, split the axis to be able to view the features, then zoom in to the region. We can see a list of the genes by selecting the region and inspecting the Features tab in the right panel. We can reduce the threshold Pretzel uses to display features as histograms by increasing the Threshold slider in the Selected Axis Options section of the View tab in the left panel until features are displayed. Once features are displayed, they will be listed in the Features table when selected.
 
-![Peek 2024-11-01 21-53](https://github.com/user-attachments/assets/df84fe7f-a442-4c8e-97ee-e79e0f0a3b59)
+![Adding LongReach Lancer 3D genes, zooming in to the end of the chromosome and selecting it to list its features.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/lancer-3dl-introgression-genes.gif)
 
 ### BLAST search
 
@@ -105,7 +105,7 @@ Yield and yield-related QTLs have been reported on 7AL since at least 2006. *Qua
 
 The SSR map for 7AL and SSR marker positions against IWGSC RefSeq v2.1 have been curated and loaded into Pretzel as ```User Story 3 - Wheat genetic map Chinese Spring x SQ1``` and ```User Story 3 - Wheat SSRs anchored to IWGSC RefSeq v2.1``` respectively. Viewing both of these datasets visualises the genetic to physical alignment of this map.
 
-![Peek 2024-11-01 16-17](https://github.com/user-attachments/assets/c11f75aa-2852-4b32-ab53-7b0c567842b9)
+![Loading the 7A SSR genetic map beside IWGSC RefSeq v2.1 chromosome 7A, with lines joining each marker to its physical position.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/ssr-genetic-to-physical-map.gif)
 
 Ten years later, *Su et al. 2016* reported a QTL for Thousand Kernel Weight (TKW) on 7AL. *Keeble-Gagnère et al. 2018* also reported a similar yield QTL from a RAC785 x Kukri cross.
 
@@ -117,7 +117,7 @@ In Pretzel we can integrate all these results together and see how the interval 
 
 First, load the ```User Story 3 - Wheat yield QTLs on 7A``` dataset. Then switch to the View tab, and under the Displayed Data section at the top, click the Trait tab. Then tick the box titled **Show / Hide QTLs of all Traits**.
 
-![Peek 2024-11-01 21-10](https://github.com/user-attachments/assets/b96de8e6-ea96-4303-86a0-52c6e6a463eb)
+![Loading the 7A yield QTLs, then ticking Show / Hide QTLs of all Traits in the Trait section of the View tab.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/showing-yield-qtls-by-trait.gif)
 
 ### A brief detour into wheat-rice synteny, or, how we found the WAPO1 gene
 
@@ -125,29 +125,29 @@ First, load the ```User Story 3 - Wheat yield QTLs on 7A``` dataset. Then switch
 
 Sign in to <a href="https://plantinformatics.io" target="_blank" rel="noopener noreferrer">https://plantinformatics.io</a> and load the following datasets: chromosomes 6 and 8 from ```Oryza_sativa_IRGSP-1.0_genes``` and chr7A from ```Triticum_aestivum_IWGSC_RefSeq_v1.0_HC_genes```. Re-order the axes so that 7A is in the middle.
 
-![Peek 2024-11-01 21-33](https://github.com/user-attachments/assets/a7cea75b-17bf-478e-9f8c-23005fd0137c)
+![Loading rice chromosomes 6 and 8 and wheat chromosome 7A, then moving the 7A axis between the two rice axes.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/loading-rice-and-wheat-7a-axes.gif)
 
 We have visualised the striking syntenic relationship between the wheat group 7 chromosomes and rice chromosomes 6 and 8. Next, we can search for the rice <a href="https://www.uniprot.org/uniprotkb/Q655Y0/entry#sequences" target="_blank" rel="noopener noreferrer">ABERRANT PANICLE ORGANIZATION (APO)</a> gene ID, Os06g0665400. The search results identify the rice gene but also the orthologous wheat ID, TraesCS7A01G481600.
 
-![Peek 2024-11-01 21-36](https://github.com/user-attachments/assets/64b44d9c-4084-4068-a1e0-3bdd999376fe)
+![Searching for rice gene Os06g0665400, which marks it on rice chromosome 6 and its wheat ortholog on chromosome 7A.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/rice-apo-gene-feature-search.gif)
 
 ### Confirming the location of the WAPO1 gene
 
 We can use the WAPO1 gene sequence to locate the gene in the genome. Copy the sequence from the BLAST Use Case and follow the steps in that Use Case to search the IWGSC RefSeq v2.1 assembly. If searching with default parameters (as in the animation below), the BLAST results identify the 7A, 7B and 7D homoeologs of the gene. Remove the 7B and 7D chromosomes from the view.
 
-![Peek 2024-11-01 21-12](https://github.com/user-attachments/assets/1efeed08-d861-4854-9a64-0db0c6ddb4e6)
+![Running a BLAST search with the WAPO1 sequence against IWGSC RefSeq v2.1, which finds hits on chromosomes 7A, 7B and 7D.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/wapo1-blast-search-results.gif)
 
 We can now zoom closer to the region to find that the gene falls exactly within the set of overlapping intervals, but outside the interval from *Quarrie et al. 2006*.
 
-![Peek 2024-11-01 21-15](https://github.com/user-attachments/assets/44aea8c0-4828-4510-b24b-8a40c4c69c78)
+![Zooming in on chromosome 7A to show WAPO1 falling within a set of overlapping yield QTL intervals.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/zooming-to-wapo1-and-qtls.gif)
 
 Before we proceed, we will remove the SSR map from the view, split the IWGSC RefSeq v2.1 chromosome 7A axis and adjust the view to capture the complete region of interest.
 
-![Peek 2024-11-01 21-17](https://github.com/user-attachments/assets/fae80ebc-a538-4945-9c5e-8163a52295de)
+![Removing the SSR genetic map from the view, then splitting the chromosome 7A axis to show WAPO1 beside the QTL intervals.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/removing-ssr-map-splitting-7a.gif)
 
 Note that we can view details about the QTLs by selecting the region and inspecting the Features tab in the right panel.
 
-![Peek 2024-11-01 21-18](https://github.com/user-attachments/assets/cfa97643-2a62-4593-b678-334f4c38bca1)
+![Selecting the WAPO1 region on chromosome 7A to list the five QTLs, with their traits and references, in the Features tab.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/qtl-details-in-features-table.gif)
 
 ## Studying the WAPO1 region in the 10+ Wheat genomes
 
@@ -159,7 +159,7 @@ Using Brioche, a tool developed in the Australian Grains Genebank Strategic Part
 
 Continuing from the above analysis where we have located the WAPO1 region, we can load this dataset, select the region around the gene, and load genotypes for the 10+ Wheat genomes. Clicking the ALT column, we can sort the accessions based on their allele at the selected SNP.
 
-![Peek 2024-11-01 21-20](https://github.com/user-attachments/assets/22e6d8a1-5dc7-41d1-8fbc-267a6552f43b)
+![Loading genotypes for the 10 wheat genomes around WAPO1 and sorting the accessions by their alleles in the genotype table.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/ten-wheat-genomes-sorted-genotypes.gif)
 
 We have reproduced the same haplotype classification as reported in *Kuzay et al. 2019*. This shows that the Wheat Barley 40K v1.1 SNP array is able to correctly differentiate the haplotypes reported in the paper, noting that exome sequence was used in the 2019 study.
 
@@ -174,7 +174,7 @@ Continuing from the previous step where we visualised genotypes for the 10 Wheat
 
 Clicking the ALT allele for each of the 5 SNPs that make up the haplotype will order accessions based on their distance from HAP1 (all 5 ALT alleles). Scrolling to the right we can see most of the AGG accessions carry either HAP1 or HAP2 (all REF alleles). In between we can clearly see accessions carrying rarer haplotypes, including the haplotype carried by the spelt accession. We have achieved our initial aim of finding accessions in the AGG carrying rare haplotypes in the WAPO1 region.
 
-![Peek 2024-11-01 21-23](https://github.com/user-attachments/assets/41daaab6-7123-4e09-aa42-eafd5180772e)
+![The Genotypes table scrolls from the wheat pangenome assemblies across to AGG accessions, colour-coded by allele around the WAPO1 region on Chr7A](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/agg-genotypes-sorted-by-haplotype.gif)
 
 ## References
 

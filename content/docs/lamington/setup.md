@@ -13,7 +13,7 @@ This application provides a user-friendly GUI wrapper for Core Hunter, enabling 
 
 The tool streamlines the process of genetic diversity analysis through an intuitive interface.
 
-![image](https://github.com/user-attachments/assets/885dd15e-2b0d-4656-b51b-f6c94e1d5f4c)
+![Lamington Histogram tab with missing rate and minor allele frequency sliders on the left and a histogram of each on the right](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/lamington/setup/lamington-histogram-tab.png)
 
 ## Prerequisites
 

@@ -9,7 +9,7 @@ title: "Finding genotyped accessions carrying a specific haplotype"
 ## Introduction
 In this example, we will search AGG wheat genotypes (```Triticum aestivum - IWGSC_RefSeq_v2.1 - Genotypes - AGG Filled-in Release 1```) for  accessions carrying the Yr34/Yr48 haplotype located at the end of Chr5A.
 
-![finalimage](https://github.com/user-attachments/assets/554294c5-4d9e-4900-b90b-074db6995921)
+![Genotype table for the end of wheat chromosome 5A, with the haplotype alleles marked green and the closest matching accessions listed first.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png)
 
 :::note[For more information on how we found the accessions carrying Yr34/Yr48 where located at the end of Chr5A using Pretzel please see [User Story 2](/User-Stories/User-story-2/).]
 
@@ -19,7 +19,7 @@ In this example, we will search AGG wheat genotypes (```Triticum aestivum - IWGS
 
 Start by adding the VCF file which contains all of the AGG wheat accessions that we will eventually search. This can be found using the search pannel on the left hand side of the screen and searching for ```agg wheat filled```. This should help us find ```Triticum aestivum - IWGSC_RefSeq_v2.1 - Genotypes - AGG Filled-in Release 1```.
 
-![Image](https://github.com/user-attachments/assets/c5185b5a-6c05-4c3e-9b13-dfb734b6aaf2)
+![Typing agg wheat fi in the dataset search box, narrowing the list to the two AGG wheat genotype datasets.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/searching-for-agg-wheat-dataset.gif)
 
 ## Navigating to the region of interest
 
@@ -29,7 +29,7 @@ This can be done by clicking and dragging over the region of interest and pressi
 Then select the region again, making sure to cover up to the end of the chromosome. 
 This is done to select the features we want to visualise. Next, open the Genotypes tab in the right panel, which displays the selected SNPs.
 
-![Image](https://github.com/user-attachments/assets/846e73dc-85e3-4004-a649-2c67126de2e6)
+![Loading wheat chromosome 5A, zooming in and selecting the end of it, then opening the Genotypes tab to list the selected SNPs.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/selecting-end-of-chr5a.gif)
 
 ## Selecting the haplotype
 
@@ -38,11 +38,11 @@ To add the haplotype we want to search, click on the specific allele located in 
 :::note[Example specific information]
 
 To search for Yr34/Yr48, we can use the pattern identified already in [User Story 2](/User-Stories/User-story-2/).
-![finalimage](https://github.com/user-attachments/assets/554294c5-4d9e-4900-b90b-074db6995921)
+![Genotype table for the end of wheat chromosome 5A, with the haplotype alleles marked green and the closest matching accessions listed first.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png)
 
 :::
 
-![Image](https://github.com/user-attachments/assets/e428daf7-1997-4c10-9e20-9ee29d148898)
+![Clicking Ref and Alt alleles in the genotype table to define the Yr34/Yr48 haplotype, each chosen allele gaining a dashed outline.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/defining-haplotype-by-clicking-alleles.gif)
 
 ## Filtering the accessions for the haplotype
 Once the haplotype has been defined, open up the sample selection menu by clicking on the cog icon within the Genotypes tab and select the "Filter by defined haplotype" option. 
@@ -51,7 +51,7 @@ This will then update the number of haplotypes and update the list of selectable
 
 In this example, we see a change from AGG wheat 12,606 accessions (the full list of accessions in the file) to a filtered list of 333 accessions which match this exact haplotype.
 
-![Image](https://github.com/user-attachments/assets/f71d8988-e29f-4c3d-b7bf-260375d0bfad)
+![Ticking Filter by defined Haplotype in the sample selection menu, which cuts the list from 12,606 accessions to 333.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/filter-by-defined-haplotype.gif)
 
 ## Viewing and using the results
 
@@ -60,15 +60,15 @@ By going down to the accessions selection box click on the first accession, hold
 
 This should select all 333 of the filtered accessions. Then click ```VCF Search``` to load the genotypes for these accessions into the genotype table.
 
-![Image](https://github.com/user-attachments/assets/a004be8c-fc78-476a-90ac-61ead697a4d6)
+![Clicking the first accession, scrolling to the end of the list and selecting all the filtered accessions for VCF Lookup.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/selecting-all-filtered-accessions.gif)
 
 
-![Image](https://github.com/user-attachments/assets/6f61393d-146b-4a7e-8fad-8494cc3326df)
+![Scrolling the genotype table of filtered accessions, whose matching rows form solid blue and orange bands.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/filtered-accession-genotypes-table.gif)
 
 ## Exporting the results (optional)
 
 There are two main ways to export the results of the search. The first is to export the genotype table as a VCF file. This can be done by clicking the ```VCF Download``` button above the genotype table.
-![Image](https://github.com/user-attachments/assets/833f19d8-47b8-4b01-bdf1-6c2b709ca872)
+![VCF Download button outlined in red above the genotype table.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/vcf-download-button.png)
 
 The other way to export is within the accession selection menu. This can be done by clicking the ```copy to clipboard``` button. This will copy the list of accessions to the clipboard in a list.
-![Image](https://github.com/user-attachments/assets/0387a889-c7fe-4f0b-b4f9-90d9fd1400e9)
+![Copy to clipboard button outlined in red beside the filtered count of 333 in the sample selection menu.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/copy-accessions-to-clipboard-button.png)

@@ -10,7 +10,7 @@ The dataset containing the QTLs is called `Triticum aestivum - IWGSC_RefSeq_v1.0
 
 Use the Search Bar in the [Explorer tab](https://docs.plantinformatics.io/Basic-Functions/Explore-tab/) to find the dataset more easily.
 
-![image](https://github.com/user-attachments/assets/26cb4e46-32b9-4beb-8626-735a73c47e77)
+![Explorer tab search for watkins gwas, showing the Watkins GWAS QTL dataset expanded into its wheat chromosomes.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/watkins-gwas-dataset-search.png)
 
 ## Step 2: Loading the QTL dataset
 
@@ -22,7 +22,7 @@ The QTLs should now be displayed on the right hand side of the chromosome axis. 
 
 QTLs defined by a single position are shown as a diamond while QTLs defined as an interval are displayed as a rectangle spanning the interval.
 
-![image](https://github.com/user-attachments/assets/4bf2ee3f-c270-427b-8fdc-19769e0355de)
+![Wheat chromosome 1A axis with QTLs from the Watkins GWAS dataset drawn as blue bars to its right.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/qtl-intervals-on-chromosome-axis.png)
 
 ## Step 3 (Optional): Selecting traits of interest and colour coding by trait
 
@@ -32,7 +32,7 @@ Select traits of interest by checking the box to the right of each trait. Altern
 
 Each trait is shown in a different colour.
 
-![Image](https://github.com/user-attachments/assets/39f3c358-9de6-4ebd-8f5d-d52768c743a4)
+![Opening the Trait section of the View tab colours the QTLs by trait, then ticking leaf rust and stem rust shows only those QTLs.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/colour-qtls-by-trait.gif)
 
 ## Step 4 (Optional): Label the QTL
 
@@ -40,4 +40,4 @@ Click on the QTL (shown as a diamond or rectangle to the right of the axis) to a
 
 Click on the arrow to add the label corresponding to the QTL name.
 
-![Image](https://github.com/user-attachments/assets/60dfa77d-cf2f-42de-8c2d-6ad98172a3cc)
+![Clicking a QTL adds an arrow beside the axis, and clicking that arrow adds the QTL name as a label.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/label-qtl-on-axis.gif)

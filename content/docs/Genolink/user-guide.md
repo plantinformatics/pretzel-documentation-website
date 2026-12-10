@@ -22,14 +22,14 @@ Passport data is supplied by Genesys-PGR. Follow the Genesys terms and condition
 
 Genolink provides the following search options that can be combined to refine searches and ensure only relevant accessions are retrieved.
 
-![Genolink main interface](https://github.com/user-attachments/assets/7caf380a-96bd-43a3-b2b7-b0be3624cf21)  
+![Genolink Passport Data tab with the Filter Mode dropdown open, listing Passport Filter, Accession Filter and GenotypeId Filter](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/filter-mode-dropdown.png)  
 _Figure 1: Genolink main interface_
 
 ### Applying Genesys-PGR filters
 
 Refine your search by passport descriptors (alias/name, date of collection, crop, taxonomy, institute, country of origin, biological status, storage type, and other descriptors). Open a filter section, select one or more values, and apply the filter. Compatible filters are combined to narrow the results.
 
-![Passport Data Filter](https://github.com/user-attachments/assets/e4725f13-2c06-4527-b939-c94b86eb756b)  
+![Genolink passport filters with wheat ticked under Crops, and the results table showing only matching wheat accessions](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-filters-wheat-crop.png)  
 _Figure 2: Passport Data Filter_
 
 ### Advanced Name/Alias search
@@ -44,7 +44,7 @@ Choose one of the following search options:
 
 Enter a value in only one option. After a value is entered, the other two options are disabled until the active value is cleared. Do not add quotation marks to an advanced name/alias search.
 
-![Advanced Name/Alias search results example](https://github.com/user-attachments/assets/b6a3b0c3-fde0-4821-8c77-758ef662eef3)  
+![Advanced Name/Alias search with chinese spring in the Exact match box, and red arrows to the Accession Name and Aliases columns](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/advanced-name-alias-exact-match.png)  
 _Figure 3: Example results for query <code>chinese spring</code>_
 
 ### Wild Text Search
@@ -59,27 +59,27 @@ You can:
 
 The example below shows a query for `leaf | pea`. The search returns records that match either term across different fields, such as accession name, aliases, or crop name.
 
-![Wild text search results example](https://github.com/user-attachments/assets/f3b38c5a-ad03-4bf0-ab13-93f5117f754a)  
+![Text search for leaf | pea, with matches to either word outlined in the name, pedigree, alias and crop columns](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/wild-text-search-leaf-or-pea.png)  
 _Figure 4: Example results for query <code>leaf | pea</code>_
 
 ### Accession Number Search
 
 Enter one or multiple accession numbers directly.
 
-![Accession number search using direct input](https://github.com/user-attachments/assets/343b9a73-323a-4da8-8666-7c207ac1eca4)  
+![Accession Filter mode with three comma-separated accession numbers entered and the three matching records in the table](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accession-numbers-typed-search.png)  
 _Figure 5: Accession number search using direct input_
 
 Enter multiple accession numbers by uploading a text file.
 Once uploaded, click Browse.
 
-![Accession number search using file upload](https://github.com/user-attachments/assets/64f5e62d-5e5e-4725-9aac-1956f36d136f)  
+![Accession Filter mode with a red arrow to the Choose File button for uploading a list of accession numbers](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accession-file-choose-button.png)  
 _Figure 6: Accession number search using file upload_
 
 Please upload a text file with your list of accessions, with each accession entered on a separate line. Uploaded values may also be separated by commas, tabs, semicolons, or vertical bars.
 
 After the upload, select **Apply Filter** to apply the accession number filter.
 
-![Search results after uploading accession list](https://github.com/user-attachments/assets/e6ba1e03-d806-4429-be7c-645a5158d3f8)  
+![Accession numbers loaded from an uploaded text file and applied as a filter, returning 88 accessions](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accession-file-filter-results.png)  
 _Figure 7: Search results after uploading accession list_
 
 > **Note:** Your file must be a plain text file (.txt).
@@ -102,12 +102,12 @@ The **Check for genotype** checkbox is available only in **Passport Filter** mod
 
 When the checkbox is not selected, the results can include both genotyped and non-genotyped accessions. The checkbox is unavailable while text is entered in the wild text search box.
 
-![Filtering results using the "Check for genotype" checkbox](https://github.com/user-attachments/assets/e4ad1fe4-a533-4bfc-a3b6-24955c8f0591)  
+![Check for genotype box ticked and outlined in red, with every row in the results showing a GenotypeID](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/check-for-genotype-filter.png)  
 _Figure 8: Filtering results using the "Check for genotype" checkbox_
 
 Finally, to download the full passport data for these filtered results, click on **Export All Passport Data**. This will export all passport data for the genotyped accessions matching your crop filter.
 
-![Export All Passport Data](https://github.com/user-attachments/assets/51960ce2-3642-418a-b129-db2a469e20d8)  
+![Filtered results with the Export All Passport Data button outlined in red below the table](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/export-filtered-passport-data-button.png)  
 _Figure 9: Export All Passport Data_
 
 ### Managing Active Filters
@@ -116,7 +116,7 @@ Applied criteria appear under **Active Filters**. Select the red remove icon bes
 
 The **Total Accessions** value reports how many records match the current search. The table initially loads a portion of those records; use **More Results** below the table to load additional pages.
 
-![Active filters, total accessions, and reset control](https://github.com/user-attachments/assets/9b3e3287-1d46-4f58-8dc1-c3a40f28ab96)  
+![Red outlines around the Total Accessions count, Apply and Reset Filter buttons, Active Filters list and More Results button](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/active-filters-and-total-accessions.png)  
 _Figure 10: Active filters, total accessions, and reset control_
 
 ## Controlling the Passport Table View
@@ -133,7 +133,7 @@ If no columns are selected when the view is saved, Genolink restores the default
 
 Available columns include passport descriptors such as institute, accession, taxonomy, crop, provenance, dates, and DOI, as well as Genolink-enriched fields such as genotype status, Genotype ID, dataset DOI, region, and sub-region.
 
-![View modal for selecting passport metadata columns](https://github.com/user-attachments/assets/7caa7be4-1fc6-4f19-b46c-76ac694b3b06)  
+![Dialog for choosing which metadata columns to display, with red arrows to the View menu and the Save & Refresh button](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/metadata-column-selection-dialog.png)  
 _Figure 11: View modal for selecting passport metadata columns_
 
 Changing the table view does not control which fields are exported. Export fields are selected separately when starting a passport export.
@@ -150,7 +150,7 @@ Choose **Export All Passport Data** below the passport table. The **Select Field
 
 The download covers the complete filtered result, not only the rows currently loaded or selected on screen. Large exports can take time; a loading indicator replaces the export button while Genolink fetches and prepares the data.
 
-![Select Fields to Export modal for passport TSV data](https://github.com/user-attachments/assets/d984fddc-2240-438e-94b6-e895eab3af2b)  
+![Select Fields to Export dialog with several fields ticked, opened from the Export All Passport Data button](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-export-field-selection.png)  
 _Figure 12: Select Fields to Export modal for passport TSV data_
 
 The downloaded file is named `filtered_data_selected_fields.tsv`.
@@ -161,11 +161,11 @@ To request genotype data for your filtered accession records:
 
 1. **Select accessions** from the table by checking the boxes in the first column.
 2. Once selected, open **Genotype Data**
-   ![Selecting accessions and requesting genotype data](https://github.com/user-attachments/assets/61a7eec7-ba8f-460b-95a4-84f3eda45dcd)  
+   ![First five accessions ticked in the passport table, with red arrows to the checkboxes and the Genotype Data tab](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accessions-selected-for-genotype-data.png)  
    _Figure 13: Selecting accessions and identifying genotype data availability_
 
 3. After opening the **Genotype Data** tab, Genolink automatically lists the Gigwa servers associated with the selected samples. A server is listed when its details are recorded for those samples in either the Genolink internal database or the Genesys database.
-   ![Gigwa servers associated with the selected samples](https://github.com/user-attachments/assets/4ac7c79c-6f9e-4040-b8af-fc4b3a28fd83)
+   ![Genotype Data tab with a Lookup Data button and a red outline around the Gigwa server found, gigwa.plantinformatics.io](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/gigwa-server-found.png)
    _Figure 14: Gigwa servers automatically identified for the selected samples_
 
 4. By default, all listed Gigwa servers are treated as public, so no username or password is required. An administrator can enable the credential setting to provide additional security when accessing Gigwa data. When this setting is enabled, a **Public/Private** selection is displayed for every listed server:
@@ -178,14 +178,14 @@ To request genotype data for your filtered accession records:
    • It shows how many of the selected accessions are registered in the **Genesys**.  
    • It also indicates how many of the selected accessions have genotype data in the **Gigwa server**.  
    • The summary lists the **Gigwa datasets** that contain genotype data for those accessions.  
-   ![Lookup Data summary for selected accessions](https://github.com/user-attachments/assets/0a0c70d1-7f3c-4f16-8793-0b262a5d51d7)  
+   ![Search Summary outlined in red, stating that all five accessions have genotypes in Gigwa, beside a table of available datasets](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/genotype-search-summary.png)  
    _Figure 15: Summary showing genotype data availability in Genesys and Gigwa_
 
    Choose **Copy Sample-Names** to copy the discovered sample names to the clipboard. When available, a source table also shows accession, DOI, Genotype ID, and the studies containing each sample. Study headings link to the corresponding Gigwa project.
 
 6. Select one dataset for each listed Gigwa server. A dataset must be selected for every server that will participate in the search. After selecting the datasets, you can further refine the genotype data search in two ways:
 
-   ![Dataset selection grouped by Gigwa server](https://github.com/user-attachments/assets/c9303e8f-0c66-44c2-9cc0-db95fd906658)  
+   ![Select Dataset section outlined in red, with one of two barley datasets chosen for the Gigwa server](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/gigwa-dataset-selection.png)  
    _Figure 16: Dataset selection grouped by Gigwa server_
 
 ### Genotype Data Based on Genomic Region
@@ -193,7 +193,7 @@ To request genotype data for your filtered accession records:
 - Filter results by specific **chromosomes**
 - Define **genomic positions** (start–end ranges)
 
-![Filtering genotype data by chromosome and position](https://github.com/user-attachments/assets/974e5de3-7b64-4b50-aac4-3907201aaad4)  
+![PositionRange filter type selected, showing boxes for start and end position and a chromosome dropdown](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/position-range-filter.png)  
 _Figure 17: Refining genotype data search using chromosome and position filters_
 
 ### Genotype Data Based on Marker Names
@@ -201,7 +201,7 @@ _Figure 17: Refining genotype data search using chromosome and position filters_
 - Filter results using **Variant IDs** that correspond to specific genomic regions.
 - Enter multiple Variant IDs separated by commas.
 
-![Filtering genotype data by Variant IDs](https://github.com/user-attachments/assets/8622be6c-6ba7-4247-aac2-0b56b9c60ca4)  
+![VariantIDs filter type selected, showing a box for entering variants separated by commas](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/variant-ids-filter.png)  
 _Figure 18: Refining genotype data search using Variant IDs_
 
 Only one of the genomic-region and Variant-ID filters is active at a time. Switching filter type clears values belonging to the other type.
@@ -215,7 +215,7 @@ If you do not apply any of the above filters (chromosome, position, or variant I
 After configuring your filters (or leaving them empty), click **Search Genotype** to retrieve the results.  
 You can perform multiple genotype searches on the same selected accessions by simply adjusting filters and clicking **Search Genotype** again. The **Reset** button is only used when you want to choose a new set of accessions from the Passport-Data tab before running a new genotype search.
 
-![Genotype results table](https://github.com/user-attachments/assets/78d8f17a-4c4d-4f15-bcf4-3d65247b11fe)  
+![Colour-coded genotype results table for five accessions, with the page navigation buttons below it outlined in red](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/genotype-results-page-buttons.png)  
 _Figure 19: Example of genotype search results_
 
 Gigwa results from participating servers are displayed in a combined table. The fixed columns identify each variant:
@@ -235,7 +235,7 @@ Once the server is chosen, click the **Export VCF** button to download the genot
 
 VCF export is performed for one server at a time because each server may contain a different dataset or set of samples. Repeat the export for another server when required. The export uses the selected dataset, samples, and active variant or position filter.
 
-![Exporting genotype data as VCF](https://github.com/user-attachments/assets/eaf78f70-d9d4-4db1-b7a1-ab132828f432)  
+![Server dropdown and Export VCF button outlined in red below the genotype results table](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/export-vcf-button.png)  
 _Figure 20: Exporting genotype data in VCF format_
 
 ## Troubleshooting

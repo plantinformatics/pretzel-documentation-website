@@ -1,0 +1,129 @@
+# Writing guide
+
+You can do everything here in your web browser, with a GitHub account.
+
+## Edit a page
+
+1. Open the page on [docs.plantinformatics.io](https://docs.plantinformatics.io) and choose **Edit this page** at the bottom.
+2. Make your changes. Pages are written in Markdown.
+3. Choose **Commit changes** and follow the prompts to open a pull request.
+
+Please leave files ending in `.mdx` to the developers. Ask them if one needs changing.
+
+## Preview and publish
+
+Each pull request gets a **Vercel preview link**. Open it to see your changes on a copy of the site.
+
+To publish, you need one approval and passing checks. Merge the pull request and the live site updates by itself. If a check fails and you aren't sure why, ask in the pull request.
+
+## Add a page
+
+1. In `content/docs`, open the folder for the section and choose **Add file**, then **Create new file**.
+2. Name it with hyphens instead of spaces, such as `Marker-search.md`. The file name becomes the page's address.
+3. Start the file with a title, then write the page. Use `##` for its main headings.
+
+   ```md
+   ---
+   title: Marker search
+   ---
+
+   Use marker search to find...
+
+   ## Before you start
+   ```
+
+4. In the same folder, open `meta.json` and add the file name, without `.md`, where you want it in the menu. If you skip this, the page appears where the list has `"..."`.
+
+## Callouts
+
+```md
+:::note
+Genotype data is loaded one chromosome at a time.
+:::
+
+:::warning[Before you upload]
+Check the column names.
+:::
+```
+
+You can use `note`, `info`, `tip`, `warning`, `danger` or `success`. The title in square brackets is optional. Don't forget the closing `:::`.
+
+## Code and sample data
+
+Put three backticks before and after. A language and a title are optional.
+
+````md
+```text title="Feature names"
+marker_1
+marker_2
+```
+````
+
+## Links
+
+Link to another page by its file name. To link to a heading, add `#` and the heading in lowercase with hyphens.
+
+```md
+[Search tab](Search-tab.md)
+[Split axis](../Basic-Functions/Axis-Title-menu-layout.mdx#split-axis)
+```
+
+## Images
+
+**Draft:** drag the image into GitHub's editor. Between the square brackets, describe what it shows, for people who can't see it:
+
+```md
+![The Search tab with three markers selected](https://github.com/user-attachments/...)
+```
+
+**Final:** the media check fails until someone with Vercel access moves the image to our image store. Ask for this in your pull request, and suggest [a name](#for-whoever-uploads-images).
+
+## YouTube videos
+
+On YouTube choose **Share**, then **Embed**, and paste the code on its own line. Make sure it has a useful `title`:
+
+```html
+<iframe width="1020" height="630" src="https://www.youtube.com/embed/VIDEO_ID" title="How to search for a marker" allowfullscreen></iframe>
+```
+
+## Renaming pages and headings
+
+Help icons in Pretzel link straight to our pages and headings, so a rename can break them.
+
+- **Page:** you can change its `title` freely. If you rename the file, update `meta.json` and add a line to `redirects.mjs` sending the old address to the new one.
+- **Heading:** avoid changing it. If you need to, ask a developer first.
+
+## For whoever uploads images
+
+You need Node 24, a copy of this repository and access to the Plantinformatics team on Vercel. Set up once:
+
+```bash
+npm install
+npx vercel link              # team Plantinformatics, project pretzel-documentation-website
+npx vercel env pull .env.local
+```
+
+Then, on the pull request's branch:
+
+1. Upload the file. You can give a file on your computer or a web address.
+
+   ```bash
+   npm run upload -- ~/Desktop/results.png images/basic-functions/search-tab/search-results.png
+   ```
+
+2. Paste the Markdown it prints over the draft image. Check the description.
+3. Commit the page **and `media.json`**. Run `npm run check:media` to check you got everything.
+
+Where files go:
+
+| What | Path |
+| --- | --- |
+| Image on one page | `images/<section>/<page>/<what-it-shows>.<ext>` |
+| Image on several pages | `images/shared/<what-it-shows>.<ext>` |
+| Image on the home page | `images/home/...` |
+| Workshop file | `downloads/workshops/<year>-<event>/<file>` |
+| Upload template | `downloads/upload-templates/<file>` |
+
+Use lowercase words joined with hyphens. Describe what the image shows, without numbers for order: `search-results.png`, not `image-3.png`.
+
+Never replace a file, because browsers keep the old one for 30 days. Upload it as `search-results-v2.png` and change the link.

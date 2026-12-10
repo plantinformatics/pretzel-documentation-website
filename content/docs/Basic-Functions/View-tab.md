@@ -13,19 +13,19 @@ If you you're experiencing any issues or have any questions, please [contact us]
 Various aspects of the view can be controlled using the options in the view tab. These controls are split into 3 sections.
 ### Axis Controls
 #### Outside Axis Margin
-![Image](https://github.com/user-attachments/assets/9b6deecb-0b43-4a1e-bff2-496a28b1fcff)
+![Dragging the Outside Axis Margin slider, which changes the space on either side of the two axes and moves them closer together](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/outside-axis-margin-slider.gif)
 
 #### Axis Width
-![Image](https://github.com/user-attachments/assets/0b4b9281-03a8-4715-9f9b-bf7b7f6f3020)
+![Dragging the Axis Width slider to the right, which draws the two axis lines thicker](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/axis-width-slider.gif)
 
 #### # Ticks
-![Image](https://github.com/user-attachments/assets/e4ba5c54-7c6c-4ec7-a416-83c51d5627f5)
+![Dragging the # Ticks slider from 10 to 16, which adds more tick marks along the axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/ticks-number-slider.gif)
 
 #### Axis Heading Size
-![Image](https://github.com/user-attachments/assets/723740cb-5b90-4de6-baec-3a485ce6bfdd)
+![Dragging the Axis Heading Size slider to the right, which enlarges the dataset names above each axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/axis-heading-size-slider.gif)
 
 #### Ticks Text Size
-![Image](https://github.com/user-attachments/assets/c99058fa-4fce-4a9c-8b32-71e8801b5045)
+![Dragging the Ticks Text Size slider to the right, which enlarges the position numbers beside each axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/ticks-text-size-slider.gif)
 
 #### Binned Feature Counts
 :::note
@@ -34,7 +34,7 @@ Axis needs to be opened first to see this option. To see how to open the axis se
 
 :::
 
-![Image](https://github.com/user-attachments/assets/e2017dc0-b2d4-41c9-8b82-9682a48dfb47)
+![Adjusting the Number of Bins and Threshold sliders, which changes the bar chart of feature counts inside the split axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/binned-feature-counts-sliders.gif)
 
 #### Chart Bar / Line
 :::note
@@ -43,26 +43,26 @@ Axis needs to be opened first to see this option. To see how to open the axis se
 
 :::
 
-![Image](https://github.com/user-attachments/assets/71adcb7e-5b53-4ad6-b64f-27df5ad247ad)
+![Unticking Chart Bar / Line, which changes the feature counts in the split axis from a bar chart to a line](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/chart-bar-line-checkbox.gif)
 
 #### Show Axis Text
-![Image](https://github.com/user-attachments/assets/11602cbc-079e-4e90-b335-31f90a2238f9)
+![Unticking Show Axis Text, which hides the axis titles and tick labels, then ticking it to bring them back](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/show-axis-text-checkbox.gif)
 
 #### Only Chr in title
-![Image](https://github.com/user-attachments/assets/1532fa18-ceb1-4111-baaf-af66d2421f4a)
+![Ticking Only Chr in title, which shortens each axis title from dataset and chromosome to just the chromosome name](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/only-chr-in-title-checkbox.gif)
 
 #### Axis Ticks on Outer side
-![Image](https://github.com/user-attachments/assets/a16aed9c-3f97-4657-b638-b05b4243b68c)
+![Unticking Axis Ticks on Outer side, which moves the right-most axis labels from the right of the axis to the left](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/axis-ticks-outer-side-checkbox.gif)
 
 #### Show Zoom/Reset buttons
-![Image](https://github.com/user-attachments/assets/fe3a6ca0-1aec-4ff4-938b-a64f71cd5dbd)
+![Brushing an axis so the Zoom and Reset buttons appear below it, then moving to the Show Zoom/Reset buttons checkbox](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/show-zoom-reset-buttons-checkbox.gif)
 
 ### Path Controls
 #### Path Opacity
-![Image](https://github.com/user-attachments/assets/8cd1d5ef-dfcc-4597-8f1d-abe232c066bd)
+![Dragging the Path Opacity slider to the left, which makes the green lines between the two axes fainter](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/path-opacity-slider.gif)
 
 #### Path Width
-![Image](https://github.com/user-attachments/assets/89af46b0-e0d4-493a-abb3-fa73d1ddb1ef)
+![Dragging the Path Width slider to the right, which makes the green lines between the two axes thicker](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/path-width-slider.gif)
 
 ### QTL Controls
 #### QTL : Diamond Size
