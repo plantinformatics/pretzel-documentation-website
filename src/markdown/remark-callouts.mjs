@@ -27,15 +27,21 @@ export function remarkBlockDirectives() {
   (data.fromMarkdownExtensions ??= []).push(directiveFromMarkdown());
 }
 
-/** Turn a misspelt block back into text so its author can see the mistake. */
-export function remarkUnknownCallouts() {
+/** Label callouts that have no title, and turn misspelt ones back into text so the author can see. */
+export function remarkCallouts() {
+  const line = (value, data) => ({ type: 'paragraph', data, children: [{ type: 'text', value }] });
+
   return (tree) => {
     visit(tree, 'containerDirective', (node, index, parent) => {
-      if (node.name in calloutTypes) return;
+      const { name, children } = node;
 
-      const line = (value) => ({ type: 'paragraph', children: [{ type: 'text', value }] });
-      parent.children.splice(index, 1, line(`:::${node.name}`), ...node.children, line(':::'));
-      return index;
+      if (!(name in calloutTypes)) {
+        parent.children.splice(index, 1, line(`:::${name}`), ...children, line(':::'));
+        return index;
+      }
+      if (!children[0]?.data?.directiveLabel) {
+        children.unshift(line(name[0].toUpperCase() + name.slice(1), { directiveLabel: true }));
+      }
     });
   };
 }

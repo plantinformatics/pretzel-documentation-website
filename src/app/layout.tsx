@@ -1,7 +1,7 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import { siteName, siteUrl } from '@/lib/shared';
+import { siteName, siteUrl } from '@/lib/site';
 import './global.css';
 
 const inter = Inter({ subsets: ['latin'] });

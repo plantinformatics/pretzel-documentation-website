@@ -10,8 +10,8 @@ import {
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ComponentProps } from 'react';
-import { getMDXComponents } from '@/components/mdx';
-import { editUrl } from '@/lib/shared';
+import { pageComponents } from '@/components/mdx';
+import { editUrl } from '@/lib/site';
 import { source } from '@/lib/source';
 import { slugify } from '@/markdown/heading-slug.mjs';
 
@@ -20,7 +20,6 @@ type Props = PageProps<'/[[...slug]]'>;
 export default async function Page(props: Props) {
   const page = await findPage(props);
   const { body: Content, toc } = await page.data.load();
-  const components = getMDXComponents();
 
   /** Links can name another page's file, which also works when reading on GitHub. */
   function PageLink({ href, ...props }: ComponentProps<'a'>) {
@@ -34,7 +33,7 @@ export default async function Page(props: Props) {
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
         <Lightbox>
-          <Content components={{ ...components, a: PageLink }} />
+          <Content components={{ ...pageComponents, a: PageLink }} />
         </Lightbox>
       </DocsBody>
       <EditOnGitHub className="w-fit mt-8" href={editUrl(page.path)}>

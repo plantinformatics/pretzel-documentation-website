@@ -1,5 +1,5 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { pretzelUrl, repoUrl, siteName } from '@/lib/shared';
+import { pretzelUrl, repoUrl, siteName } from '@/lib/site';
 import { source } from '@/lib/source';
 
 export default function Layout({ children }: LayoutProps<'/'>) {

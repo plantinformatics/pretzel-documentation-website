@@ -29,7 +29,7 @@ These run on every pull request. Merging to `main` publishes the site.
 | --- | --- |
 | `npm run lint` | Code style and common mistakes |
 | `npm run types:check` | TypeScript types |
-| `npm test` | Our Markdown handling and the address checker |
+| `npm test` | How we handle Markdown, and that the checks below work |
 | `npm run check:media` | Images and downloads are in our Vercel Blob store |
 | `npm run build` | The site builds |
 | `npm run check:urls` | Old addresses, old headings and links between pages work. Build first. |

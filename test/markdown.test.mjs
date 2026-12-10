@@ -30,7 +30,7 @@ async function render(source, { format = 'md', title } = {}) {
 
 test('a note callout renders as a callout, not as literal colons', async () => {
   const html = await render(':::note\n\nAxis must be open first.\n\n:::');
-  assert.match(html, /<aside data-type="info"><section><p>Axis must be open first\.<\/p><\/section><\/aside>/);
+  assert.match(html, /<aside data-type="info"><strong>Note<\/strong><section><p>Axis must be open first\.<\/p><\/section><\/aside>/);
 });
 
 test('a callout can have a title containing a link', async () => {
@@ -44,7 +44,8 @@ test('colons inside genomics text are left alone', async () => {
 });
 
 test('an unknown callout name is shown as text rather than silently dropped', async () => {
-  assert.match(await render(':::nope\n\nKeep me\n\n:::'), /:::nope/);
+  const html = await render(':::nope\n\nKeep me\n\n:::');
+  assert.match(html, /:::nope.*Keep me/s);
 });
 
 test('heading links match the ones the MkDocs site published', async () => {

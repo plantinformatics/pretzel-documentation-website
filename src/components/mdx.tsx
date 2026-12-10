@@ -37,17 +37,14 @@ function KeptTab(props: TabProps) {
   return <Tab keepMounted {...props} />;
 }
 
-export function getMDXComponents(components?: MDXComponents) {
-  return {
-    ...defaultComponents,
-    img: PageImage,
-    CardAction,
-    Tab: KeptTab,
-    Tabs,
-    ...components,
-  } satisfies MDXComponents;
-}
+export const pageComponents = {
+  ...defaultComponents,
+  img: PageImage,
+  CardAction,
+  Tab: KeptTab,
+  Tabs,
+} satisfies MDXComponents;
 
 declare global {
-  type MDXProvidedComponents = ReturnType<typeof getMDXComponents>;
+  type MDXProvidedComponents = typeof pageComponents;
 }

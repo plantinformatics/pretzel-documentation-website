@@ -23,7 +23,7 @@ Details for all publications cited are listed in the [references](#references).
 
 ## Login
 
-Log in at <a href="https://agg.plantinformatics.io/login" target="_blank" rel="noopener noreferrer">https://agg.plantinformatics.io/login</a> using the details below:
+Log in at [https://agg.plantinformatics.io/login](https://agg.plantinformatics.io/login) using the details below:
 
 Email Address (username)
 
@@ -121,9 +121,9 @@ First, load the ```User Story 3 - Wheat yield QTLs on 7A``` dataset. Then switch
 
 ### A brief detour into wheat-rice synteny, or, how we found the WAPO1 gene
 
-*Note: This brief section can only be reproduced on <a href="https://plantinformatics.io" target="_blank" rel="noopener noreferrer">https://plantinformatics.io</a> for now. Datasets from plantinformatics.io will be transfered to AGG Pretzel over the next 6 months. Those interested in studying wheat-rice syntenic alignments can sign up for a free account at <a href="https://plantinformatics.io/signup" target="_blank" rel="noopener noreferrer">https://plantinformatics.io/signup</a>.*
+*Note: This brief section can only be reproduced on [https://plantinformatics.io](https://plantinformatics.io) for now. Datasets from plantinformatics.io will be transfered to AGG Pretzel over the next 6 months. Those interested in studying wheat-rice syntenic alignments can sign up for a free account at [https://plantinformatics.io/signup](https://plantinformatics.io/signup).*
 
-Sign in to <a href="https://plantinformatics.io" target="_blank" rel="noopener noreferrer">https://plantinformatics.io</a> and load the following datasets: chromosomes 6 and 8 from ```Oryza_sativa_IRGSP-1.0_genes``` and chr7A from ```Triticum_aestivum_IWGSC_RefSeq_v1.0_HC_genes```. Re-order the axes so that 7A is in the middle.
+Sign in to [https://plantinformatics.io](https://plantinformatics.io) and load the following datasets: chromosomes 6 and 8 from ```Oryza_sativa_IRGSP-1.0_genes``` and chr7A from ```Triticum_aestivum_IWGSC_RefSeq_v1.0_HC_genes```. Re-order the axes so that 7A is in the middle.
 
 ![Loading rice chromosomes 6 and 8 and wheat chromosome 7A, then moving the 7A axis between the two rice axes.](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/loading-rice-and-wheat-7a-axes.gif)
 

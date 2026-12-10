@@ -19,7 +19,11 @@ const server = given
   : spawn('node_modules/.bin/next', ['start', '-p', String(port)], { stdio: 'inherit' });
 
 try {
-  if (server) await waitFor(origin);
+  if (server) {
+    // give up if something else is already using the port
+    await new Promise((done) => setTimeout(done, 1500));
+    await waitFor(origin);
+  }
   const problems = await checkSite(origin, previous);
 
   for (const problem of problems) console.error(problem);
@@ -31,6 +35,7 @@ try {
 
 async function waitFor(url) {
   for (let attempt = 0; attempt < 60; attempt++) {
+    if (server.exitCode !== null) throw new Error('The site did not start');
     try {
       await fetch(url);
       return;

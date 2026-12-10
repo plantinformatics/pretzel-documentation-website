@@ -7,7 +7,8 @@ const media = { 'https://store.example/images/a.png': { width: 1, height: 1 } };
 test('images and downloads that follow the naming scheme are accepted', () => {
   for (const path of [
     'images/use-cases/visualising-qtls/qtl-track-on-axis.png',
-    'images/shared/axis-menu.gif',
+    'images/shared/axis-menu-v2.gif',
+    'images/shared/40k-array-markers.gif',
     'images/home/pretzel-overview.gif',
     'downloads/workshops/2026-abts/workshop-manual.pdf',
     'downloads/upload-templates/qtl-template.xlsx',
@@ -25,6 +26,10 @@ test('paths that break the naming scheme are refused', () => {
     'other/use-cases/page/a-name.png',
     'downloads/workshops/abts/manual.pdf',
     'images/use-cases/page/image-3.png',
+    'images/use-cases/page/3.png',
+    'images/use-cases/page/01-open.png',
+    'images/use-cases/page/figure-3.png',
+    'images/use-cases/page/step-3-open.png',
     'images/use-cases/page/a-name',
     'images/../secrets/a-name.png',
   ]) {
@@ -41,11 +46,19 @@ test('images from anywhere else are found, however they are written', () => {
     '![A](https://github.com/user-attachments/assets/1)',
     '<img width="4" src="https://example.org/b.png" />',
     '![C](./c.png "title")',
+    '![D [d] d](d.png)',
+    '<img src=e.png>',
+    '![F][f]',
+    '',
+    '[f]: f.png',
   ].join('\n');
-  assert.deepEqual(findStrayMedia(page, media), [
-    'https://github.com/user-attachments/assets/1',
+  assert.deepEqual(findStrayMedia(page, media).sort(), [
     './c.png',
+    'd.png',
+    'e.png',
+    'f.png',
     'https://example.org/b.png',
+    'https://github.com/user-attachments/assets/1',
   ]);
 });
 
@@ -62,6 +75,12 @@ test('ordinary links, comments and code samples are ignored', () => {
     '```md',
     '![A](https://example.org/a.png)',
     '```',
+    'Type `![A](https://example.org/a.png)` to add one.',
   ].join('\n');
   assert.deepEqual(findStrayMedia(page, media), []);
+});
+
+test('a link to our own store that was never uploaded is found', () => {
+  const url = 'https://abc.public.blob.vercel-storage.com/downloads/upload-templates/x.xlsx';
+  assert.deepEqual(findStrayMedia(`[X](${url})`, media), [url]);
 });

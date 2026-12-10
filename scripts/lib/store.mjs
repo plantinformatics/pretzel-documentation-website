@@ -10,6 +10,9 @@ const listFile = 'media.json';
  * An existing file is never replaced, because browsers keep copies for 30 days.
  */
 export async function store(path, content) {
+  // measured first, so that a file which isn't an image is never uploaded
+  const details = path.startsWith('images/') ? dimensions(content) : {};
+
   const { url } = await put(path, content, {
     access: 'public',
     addRandomSuffix: false,
@@ -18,7 +21,7 @@ export async function store(path, content) {
   });
 
   const media = JSON.parse(await readFile(listFile, 'utf8'));
-  media[url] = path.startsWith('images/') ? dimensions(content) : {};
+  media[url] = details;
   const sorted = Object.fromEntries(Object.entries(media).sort(([a], [b]) => (a < b ? -1 : 1)));
   await writeFile(listFile, `${JSON.stringify(sorted, null, 2)}\n`);
 
