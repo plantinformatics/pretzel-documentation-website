@@ -1,4 +1,5 @@
 {
   "title": "Lamington",
+  "root": true,
   "pages": ["setup", "..."]
 }
