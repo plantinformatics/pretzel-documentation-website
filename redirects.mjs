@@ -15,6 +15,8 @@ const moved = {
   '/Use-Cases/Finding-the-genomic-location-of-a-subset-of-markers/':
     '/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/',
   '/Basic-Functions/Axis-flip-orientation/': '/Basic-Functions/Axis-Title-menu-layout/',
+  // deprecated, so people can find it on GitHub instead
+  '/lamington/setup/': 'https://github.com/plantinformatics/lamington',
 };
 
 export const redirects = Object.entries(moved).map(([source, destination]) => ({
