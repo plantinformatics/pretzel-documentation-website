@@ -1,0 +1,64 @@
+---
+title: Genolink Home
+hideTitle: true
+full: true
+---
+
+import { Button, Buttons, FileLink, Funding, GuideLink, Hero, HeroText, News, NewsItem, Path, Paths } from '@/components/home';
+
+<Hero>
+  <HeroText>
+    # Find accessions and their genotypes
+
+    Genolink connects passport data from Genesys with genotype data in Gigwa, so you can search for accessions and get their genotypes in one place.
+
+    <Buttons>
+      <Button href="https://genolink.plantinformatics.io/" primary>Open Genolink</Button>
+      <Button href="/Genolink/user-guide/">Read the user guide</Button>
+    </Buttons>
+  </HeroText>
+
+  ![Genolink passport filters with wheat ticked under Crops, and the results table showing only matching wheat accessions](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-filters-wheat-crop.png)
+</Hero>
+
+<Paths>
+  <Path title="Find accessions" href="/Genolink/user-guide/search-accessions/" action="Searching Genolink">
+    Filter by crop, country, name or accession number.
+  </Path>
+  <Path title="Find genotyped accessions" href="/Genolink/user-guide/search-accessions/#filtering-for-genotyped-accessions" action="Check for genotype">
+    Show only accessions that have genotypes.
+  </Path>
+  <Path title="Get genotype data" href="/Genolink/user-guide/genotype-data/" action="Requesting genotypes">
+    Search by genomic region or marker name.
+  </Path>
+  <Path title="Export your results" href="/Genolink/user-guide/passport-data/#exporting-passport-data" action="Exporting data">
+    Download passport data as a TSV file, or genotypes as VCF.
+  </Path>
+</Paths>
+
+<News>
+  <NewsItem>
+    ## From our barley workshop, August 2026
+
+    <FileLink href="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/workshop-manual.pdf" type="PDF">Workshop manual</FileLink>
+
+    Learn when to use Genolink, Fairybread and Pretzel.
+
+    [All workshops →](../Workshops/workshops.mdx)
+  </NewsItem>
+  <NewsItem>
+    ## More help
+
+    <GuideLink href="/Basic-Functions/Genotype-tab/#viewing-passport-data-in-genolink">Open Genolink from Pretzel</GuideLink>
+    <GuideLink href="/Genolink/api/">Use the API</GuideLink>
+    <GuideLink href="/Genolink/user-guide/troubleshooting/">Fix a problem</GuideLink>
+
+    Can’t find something? [Email us](mailto:gabriel.keeble-gagnere@agriculture.vic.gov.au)
+  </NewsItem>
+</News>
+
+<Funding>
+  Developed by the [Australian Grains Genebank](https://agriculture.vic.gov.au/crops-and-horticulture/the-australian-grains-genebank) Strategic Partnership in collaboration with the Crop Trust. Please follow the Genesys terms and acknowledge Genesys when you use its data.
+
+  ![Logos of Agriculture Victoria and the Grains Research and Development Corporation](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg)
+</Funding>

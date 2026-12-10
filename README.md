@@ -1,4 +1,4 @@
-# Pretzel documentation website
+# Plantinformatics documentation website
 
 The source of [docs.plantinformatics.io](https://docs.plantinformatics.io), the documentation for Pretzel, an interactive web application for visualising and analysing genomics data. It covers:
 

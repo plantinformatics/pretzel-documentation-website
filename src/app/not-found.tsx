@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 className="text-2xl font-semibold">Page not found</h1>
       <p className="text-fd-muted-foreground">This page may have moved or been removed.</p>
       <Link href="/" className="font-medium text-fd-primary underline">
-        Go to the documentation home page
+        Go to the documentation
       </Link>
     </main>
   );

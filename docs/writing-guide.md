@@ -4,7 +4,7 @@ You can do everything here in your web browser, with a GitHub account.
 
 ## Edit a page
 
-1. Open the page on [docs.plantinformatics.io](https://docs.plantinformatics.io) and choose **Edit this page** at the bottom.
+1. Find the page in [`content/docs`](https://github.com/plantinformatics/pretzel-documentation-website/tree/main/content/docs) and choose the pencil icon (**Edit this file**). The folders match the page's address on the site.
 2. Make your changes. Pages are written in Markdown.
 3. Choose **Commit changes** and follow the prompts to open a pull request.
 
