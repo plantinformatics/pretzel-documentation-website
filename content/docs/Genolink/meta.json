@@ -1,5 +1,4 @@
 {
   "title": "Genolink",
-  "root": true,
   "pages": ["user-guide", "..."]
 }

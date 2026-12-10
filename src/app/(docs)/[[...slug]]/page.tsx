@@ -11,6 +11,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ComponentProps } from 'react';
 import { pageComponents } from '@/components/mdx';
+import { ProductHighlight } from '@/lib/products';
 import { editUrl } from '@/lib/site';
 import { source } from '@/lib/source';
 import { slugify } from '@/markdown/heading-slug.mjs';
@@ -29,6 +30,7 @@ export default async function Page(props: Props) {
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
+      <ProductHighlight slugs={page.slugs} />
       {!page.data.hideTitle && <DocsTitle id={slugify(page.data.title)}>{page.data.title}</DocsTitle>}
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
