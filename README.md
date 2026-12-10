@@ -7,6 +7,7 @@ The source of [docs.plantinformatics.io](https://docs.plantinformatics.io), the 
 - hosting your own Pretzel for private data
 - Lamington, a related tool that gives Core Hunter a graphical interface for creating genetic diversity sets
 - Genolink
+- Fairybread
 
 **Want to change a page?** See the [writing guide](docs/writing-guide.md). You don't need to install anything.
 

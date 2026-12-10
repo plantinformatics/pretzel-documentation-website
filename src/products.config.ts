@@ -1,4 +1,4 @@
-import { CakeSlice, Dna, Link2, type LucideIcon } from 'lucide-react';
+import { CakeSlice, ChartScatter, Dna, Link2, type LucideIcon } from 'lucide-react';
 
 export interface Product {
   name: string;
@@ -53,6 +53,14 @@ export const products: (Product | ComingSoonProduct)[] = [
     app: 'https://agg.plantinformatics.io/',
     repo: 'https://github.com/plantinformatics/pretzel',
   },
-  // once it has docs, replace `comingSoon` with the same details as the others
-  { name: 'Fairybread', comingSoon: true },
+  {
+    name: 'Fairybread',
+    description: 'Explore diversity in crop collections',
+    home: '/Fairybread/',
+    icon: ChartScatter,
+    color: { light: 'hsl(265, 60%, 45%)', dark: 'hsl(265, 85%, 78%)' },
+    app: 'https://fairybread.plantinformatics.io/',
+    repo: 'https://github.com/plantinformatics/fairybread',
+    folder: 'Fairybread',
+  },
 ];
