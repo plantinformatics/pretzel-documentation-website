@@ -1,58 +1,58 @@
----
-title: Plantinformatics Documentation
-hideTitle: true
----
-
 <Hero>
   <HeroText>
-    # Tools for exploring genebank diversity
+    # An ecosystem of connected digital tools
 
-    Find the right application for your question, and learn how to use it.
+    Learn how to unlock the genetic potential of the Australian Grains Genebank
   </HeroText>
 </Hero>
 
 <ProductCards>
-  <ProductCard name="Pretzel" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png" alt="Pretzel showing chromosome 5A alignments beside a colour-coded genotype table">
-    How do genomes, genetic maps, QTLs and genotypes line up?
-  </ProductCard>
   <ProductCard name="Genolink" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-filters-wheat-crop.png" alt="Genolink showing a list of wheat accessions">
-    Which accessions match what I need, and what are their genotypes?
+    Passport data from Genesys-PGR seamlessly connected to genotype data in Gigwa.
   </ProductCard>
   <ProductCard name="Fairybread" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/fairybread/user-guide/wheat-plot-and-table.png" alt="Fairybread showing a plot of wheat coloured by region, above a table of passport data">
-    How do the genotypes in a crop collection relate to each other?
+    Visualise genetic diversity for over 90,000 AGG accessions across wheat, barley, lentil, chickpea, field pea and lupin.
+  </ProductCard>
+  <ProductCard name="Pretzel" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png" alt="Pretzel showing chromosome 5A alignments beside a colour-coded genotype table">
+    Connect research and breeding knowledge to AGG genotypes.
   </ProductCard>
 </ProductCards>
 
 {/* Add a <Task> for each new guide. */}
 
 <Tasks title="What do you want to do?" text="Step-by-step guides for Genolink, Fairybread and Pretzel.">
-  <TaskGroup title="Find accessions">
-    <Task title="Search by crop, country, name or accession number" product="Genolink" href="/Genolink/user-guide/search-accessions/" />
-    <Task title="Show only accessions with genotypes" product="Genolink" href="/Genolink/user-guide/search-accessions/#filtering-for-genotyped-accessions" />
-    <Task title="Find accessions carrying a haplotype" product="Pretzel" href="/Pretzel/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/" />
-    <Task title="Summarise accessions for a set of SNPs" product="Pretzel" href="/Pretzel/Use-Cases/Creating-a-summary-of-accessions-for-a-known-set-of-SNPs/" />
+  <TaskGroup title="User Stories">
+    <Task title="User Story 1 - Identifying virus resistant PGRs using Pretzel" product="Pretzel" href="/Pretzel/User-Stories/User-story-1/" />
+    <Task title="User Story 2 - Filtering AGG wheat accessions for stripe rust resistance gene Yr34/Yr48" product="Pretzel" href="/Pretzel/User-Stories/User-story-2/" />
+    <Task title="User Story 3 - From SSRs to pan genomes with Pretzel: Two decades of wheat yield QTLs on chromosome 7A" product="Pretzel" href="/Pretzel/User-Stories/User-story-3/" />
+  </TaskGroup>
+  <TaskGroup title="Find accessions in the AGG">
+    <Task title="Find accessions based on passport data" product="Genolink" href="/Genolink/user-guide/search-accessions/" />
+    <Task title="Show only AGG accessions with genotypes" product="Genolink" href="/Genolink/user-guide/search-accessions/#filtering-for-genotyped-accessions" />
+    <Task title="Find accessions carrying a haplotype" product="Pretzel" href="/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/" />
+    <Task title="Summarise accessions for a set of SNPs" product="Pretzel" href="/Use-Cases/Creating-a-summary-of-accessions-for-a-known-set-of-SNPs/" />
   </TaskGroup>
   <TaskGroup title="Explore diversity">
     <Task title="Understand a PCA plot" product="Fairybread" href="/Fairybread/user-guide/read-the-plot/" />
-    <Task title="Colour a plot by country, or select part of it" product="Fairybread" href="/Fairybread/user-guide/explore-the-plot/" />
-    <Task title="Find my own genotypes on a plot" product="Fairybread" href="/Fairybread/user-guide/custom-list/" />
+    <Task title="Colour a plot by country, or select a region of the plot to visualise the passport data of accessions" product="Fairybread" href="/Fairybread/user-guide/explore-the-plot/" />
+    <Task title="Visualise a custom list of accessions in the context of the AGG collection" product="Fairybread" href="/Fairybread/user-guide/custom-list/" />
   </TaskGroup>
-  <TaskGroup title="Look at genomes">
-    <Task title="Find a marker or gene by its ID" product="Pretzel" href="/Pretzel/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/" />
-    <Task title="Find a marker or gene by its DNA sequence" product="Pretzel" href="/Pretzel/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/" />
-    <Task title="Visualise QTLs" product="Pretzel" href="/Pretzel/Use-Cases/Visualising-QTLs/" />
-    <Task title="Compare genome assemblies" product="Pretzel" href="/Pretzel/Use-Cases/Comparative-mapping-to-compare-assemblies/" />
-    <Task title="View genotypes in a genomic region" product="Pretzel" href="/Pretzel/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/" />
+  <TaskGroup title="Integrate genomics data">
+    <Task title="Find a marker or gene by its ID" product="Pretzel" href="/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/" />
+    <Task title="Find a marker or gene by its DNA sequence" product="Pretzel" href="/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/" />
+    <Task title="Visualise QTLs" product="Pretzel" href="/Use-Cases/Visualising-QTLs/" />
+    <Task title="Compare genome assemblies" product="Pretzel" href="/Use-Cases/Comparative-mapping-to-compare-assemblies/" />
+    <Task title="View genotypes in a genomic region" product="Pretzel" href="/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/" />
   </TaskGroup>
   <TaskGroup title="Get and share data">
     <Task title="Request genotypes by region or marker" product="Genolink" href="/Genolink/user-guide/genotype-data/" />
-    <Task title="Export genotypes as VCF" product="Genolink" href="/Genolink/user-guide/genotype-data/#exporting-to-vcf" />
+    <Task title="Export accession genotypes in VCF format" product="Genolink" href="/Genolink/user-guide/genotype-data/#exporting-to-vcf" />
     <Task title="Export passport data" product="Genolink" href="/Genolink/user-guide/passport-data/#exporting-passport-data" />
     <Task title="Export a plot, or share a link to it" product="Fairybread" href="/Fairybread/user-guide/export-and-share/" />
-    <Task title="Upload my own data" product="Pretzel" href="/Pretzel/Basic-Functions/Upload-tab/" />
+    <Task title="Upload my own data" product="Pretzel" href="/Basic-Functions/Upload-tab/" />
   </TaskGroup>
   <TaskGroup title="Build and host">
-    <Task title="Get data from a script with the API" product="Genolink" href="/Genolink/api/" />
-    <Task title="Host Pretzel for private data" product="Pretzel" href="/Pretzel/Self-Hosting/Quick-setup/" />
+    <Task title="Access Genolink through the API" product="Genolink" href="/Genolink/api/" />
+    <Task title="Host a local version of Pretzel for private data" product="Pretzel" href="/Self-Hosting/Quick-setup/" />
   </TaskGroup>
 </Tasks>
