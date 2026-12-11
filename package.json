@@ -18,6 +18,7 @@
     "upload": "bun scripts/upload.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "fumadocs-core": "16.20.2",
     "fumadocs-mdx": "16.1.0",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.2",
