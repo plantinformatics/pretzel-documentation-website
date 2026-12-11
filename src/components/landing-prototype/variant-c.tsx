@@ -28,7 +28,7 @@ const steps = [
     example: 'A worked example finds accessions with the Yr34/Yr48 stripe rust resistance haplotype.',
     text: 'Compare genomes, maps and QTLs to choose a region. Then find the accessions that match there.',
     image: { src: 'images/shared/yr34-yr48-haplotype-matches-chr5a.png', width: 1437, height: 923, alt: 'Pretzel’s chromosome 5A maps beside a table of genotypes' },
-    links: [['Find a haplotype', '/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/'], ['Visualise QTLs', '/Use-Cases/Visualising-QTLs/'], ['Learn the basics', '/Basic-Functions/']],
+    links: [['Find a haplotype', '/Pretzel/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/'], ['Visualise QTLs', '/Pretzel/Use-Cases/Visualising-QTLs/'], ['Learn the basics', '/Pretzel/Basic-Functions/']],
   },
 ];
 
