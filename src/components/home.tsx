@@ -2,6 +2,7 @@
 import Link from 'fumadocs-core/link';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { FunderLogos } from './shared';
 
 interface SectionProps {
   /** keeps old links to a heading on this page working */
@@ -130,14 +131,15 @@ export function GuideLink({ href, children }: LinkProps) {
   );
 }
 
-/** Who is behind a product, with their logos. */
+/** Who is behind a product, followed by their logos. */
 export function Funding({ id, children }: SectionProps) {
   return (
     <footer
       id={id}
-      className="not-prose mt-16 flex scroll-m-28 flex-col gap-6 border-t pt-8 text-sm text-fd-muted-foreground md:flex-row md:items-center md:justify-between [&_a]:underline [&_a]:underline-offset-4 [&_img]:w-72 [&_img]:rounded-none [&>p]:max-w-[52ch]"
+      className="not-prose mt-16 flex scroll-m-28 flex-col gap-6 border-t pt-8 text-sm text-fd-muted-foreground md:flex-row md:items-center md:justify-between [&_a]:underline [&_a]:underline-offset-4 [&>p]:max-w-[52ch]"
     >
       {children}
+      <FunderLogos />
     </footer>
   );
 }
