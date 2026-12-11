@@ -257,13 +257,5 @@
     "get-started-now",
     "funding"
   ],
-  "/lamington/setup/": [
-    "setup",
-    "what-is-lamington",
-    "prerequisites",
-    "setup_1",
-    "accessing-the-lamington-server",
-    "stopping-the-lamington-server",
-    "additional-run-options"
-  ]
+  "/lamington/setup/": "/plantinformatics/lamington"
 }

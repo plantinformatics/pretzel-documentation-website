@@ -5,8 +5,8 @@ The source of [docs.plantinformatics.io](https://docs.plantinformatics.io), the 
 - the core features of Pretzel
 - user stories and use cases, such as finding virus-resistant plant genetic resources and analysing wheat yield QTLs
 - hosting your own Pretzel for private data
-- Lamington, a related tool that gives Core Hunter a graphical interface for creating genetic diversity sets
 - Genolink
+- Fairybread
 
 **Want to change a page?** See the [writing guide](docs/writing-guide.md). You don't need to install anything.
 
@@ -60,4 +60,3 @@ These run on every pull request. Merging to `main` publishes the site.
     - Refers to the compose file as `docker-compose.yaml`, which doesn't match Quick setup.
     - The image reference `plantinformaticscollaboration/latest` is not valid; it should be `plantinformaticscollaboration/pretzel:<tag>`.
     - `$logDate` is used in the build command but never defined.
-- `content/docs/lamington/setup.md`: the expected "successful start" output includes `Failed with error: there is no package called 'plotly'`. Either the image is missing the package or the line should be removed from the example.

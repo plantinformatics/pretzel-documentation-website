@@ -1,0 +1,64 @@
+---
+title: Fairybread Home
+hideTitle: true
+full: true
+---
+
+import { Button, Buttons, FileLink, Funding, GuideLink, Hero, HeroText, News, NewsItem, Path, Paths } from '@/components/home';
+
+<Hero>
+  <HeroText>
+    # Explore the diversity in crop collections
+
+    Fairybread shows how genotypes relate to each other on a plot, next to where each one came from.
+
+    <Buttons>
+      <Button href="https://fairybread.plantinformatics.io/" primary>Open Fairybread</Button>
+      <Button href="/Fairybread/user-guide/">Read the user guide</Button>
+    </Buttons>
+  </HeroText>
+
+  ![Fairybread showing a plot of wheat coloured by region, above a table of passport data](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/fairybread/user-guide/wheat-plot-and-table.png)
+</Hero>
+
+<Paths>
+  <Path title="New to PCA?" href="/Fairybread/user-guide/read-the-plot/" action="Read the plot">
+    What the dots and axes mean.
+  </Path>
+  <Path title="Look closer" href="/Fairybread/user-guide/explore-the-plot/" action="Explore the plot">
+    Select part of the plot, or colour it by country and more.
+  </Path>
+  <Path title="Find your own genotypes" href="/Fairybread/user-guide/custom-list/" action="Custom List">
+    Paste a list and see where they are.
+  </Path>
+  <Path title="Use what you find" href="/Fairybread/user-guide/export-and-share/" action="Export and share">
+    Download a table or image, or share a link.
+  </Path>
+</Paths>
+
+<News>
+  <NewsItem>
+    ## From our barley workshop, August 2026
+
+    <FileLink href="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/workshop-manual.pdf" type="PDF">Workshop manual</FileLink>
+
+    Learn when to use Genolink, Fairybread and Pretzel.
+
+    [All workshops →](../Workshops/workshops.mdx)
+  </NewsItem>
+  <NewsItem>
+    ## More help
+
+    <GuideLink href="/Fairybread/user-guide/search-and-filter/">Search and filter</GuideLink>
+    <GuideLink href="/Fairybread/user-guide/plot-settings/">Change the plot's settings</GuideLink>
+    <GuideLink href="/Fairybread/user-guide/troubleshooting/">Fix a problem</GuideLink>
+
+    Can’t find something? [Email us](mailto:gabriel.keeble-gagnere@agriculture.vic.gov.au)
+  </NewsItem>
+</News>
+
+<Funding>
+  Funded by the [Australian Grains Genebank](https://agriculture.vic.gov.au/crops-and-horticulture/the-australian-grains-genebank) Strategic Partnership, a $30M joint investment by the Victorian State Government and the Grains Research and Development Corporation (GRDC). Please follow the [Genesys terms](https://www.genesys-pgr.org/content/legal/terms) and acknowledge Genesys when you use its data.
+
+  ![Logos of Agriculture Victoria and the Grains Research and Development Corporation](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg)
+</Funding>
