@@ -1,7 +1,7 @@
 import { source } from '@/lib/source';
 
 /** A page's text, for editing it in the page builder. */
-export async function GET(_: Request, { params }: RouteContext<'/api/builder/page/[...slug]'>) {
+export async function GET(_: Request, { params }: RouteContext<'/api/builder/page/[[...slug]]'>) {
   const page = source.getPage((await params).slug);
   if (!page) return new Response('Not found', { status: 404 });
 

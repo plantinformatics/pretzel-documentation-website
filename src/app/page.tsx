@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { MovedHeadings } from '@/components/moved-headings';
+import { PageContent } from '@/components/page-content';
 import { Footer, gutter, Header } from '@/components/site-header';
-import { TaskFinder } from '@/components/task-finder';
 import { findProduct } from '@/lib/products';
+import { source } from '@/lib/source';
 
 // this address used to be Pretzel's home page, and other sites link to its headings
 const movedHeadings = Object.fromEntries(
@@ -14,8 +16,14 @@ const movedHeadings = Object.fromEntries(
   ].map((id) => [id, `${findProduct().home}#${id}`]),
 );
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+const findPage = () => source.getPage([]) ?? notFound();
 
+export function generateMetadata(): Metadata {
+  const { title, description } = findPage().data;
+  return { title: { absolute: title }, ...(description && { description }), alternates: { canonical: '/' } };
+}
+
+/** The site's home page. Its contents are in `content/docs/index.mdx`. */
 export default async function Page({ searchParams }: PageProps<'/'>) {
   // PROTOTYPE: compare landing pages at /?variant=A, in development and Vercel previews
   if (process.env.NODE_ENV !== 'production' || process.env.VERCEL_ENV === 'preview') {
@@ -31,7 +39,9 @@ export default async function Page({ searchParams }: PageProps<'/'>) {
       <MovedHeadings moved={movedHeadings} />
       <Header />
       <main className={`${gutter} flex-1 py-10 md:py-14`}>
-        <TaskFinder />
+        <div className="prose max-w-none">
+          <PageContent page={findPage()} />
+        </div>
       </main>
       <Footer />
     </>
