@@ -1,18 +1,21 @@
 'use client';
 
+import { EditorSelection } from '@codemirror/state';
+import { EditorView } from '@codemirror/view';
 import Link from 'fumadocs-core/link';
 import { Bold, Heading2, List, ListOrdered, type LucideIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { type Block, blocks } from '@/builder/blocks';
 import { padBlock, toggleLines } from '@/builder/insert';
-import { draftPath, folderName, folderOf, listFolders, suggestFileName } from '@/builder/page-file';
+import { type Draft, draftPath, folderName, folderOf, listFolders, suggestFileName } from '@/builder/page-file';
 import type { PageInfo, Problem } from '@/builder/types';
 import { button, input, primaryButton } from './dialog';
 import { loadPage, newDraft, useDraft } from './draft';
 import { InsertDialog } from './insert-dialog';
-import { PreviewPane, usePreview } from './preview';
+import { findLayout, PreviewPane, usePreview } from './preview';
 import { PublishDialog } from './publish-dialog';
 import { SplitPane } from './split-pane';
+import { TextEditor } from './text-editor';
 
 const tools: [name: string, icon: LucideIcon, change: (text: string) => string][] = [
   ['Heading', Heading2, (text) => toggleLines(text || 'Heading', () => '## ', /^#+ /)],
@@ -30,7 +33,9 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
   const [selection, setSelection] = useState('');
   const [failed, setFailed] = useState('');
   const [loading, setLoading] = useState(false);
-  const editor = useRef<HTMLTextAreaElement>(null);
+  // goes up each time a page is opened, to start the editor again
+  const [opened, setOpened] = useState(0);
+  const editor = useRef<EditorView>(null);
 
   const problems = preview?.problems ?? [];
   const path = draftPath(draft);
@@ -48,42 +53,46 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
 
     const page = pages.find(({ path }) => path === chosen);
     setFailed('');
-    if (!page) return open(newDraft(folders[0]));
+    if (!page) return start(newDraft(folders[0]));
 
     setLoading(true);
     try {
-      open(await loadPage(page));
-      editor.current?.scrollTo(0, 0);
+      start(await loadPage(page));
     } catch {
       setFailed('That page couldn’t be opened. Check your internet connection and try again.');
     }
     setLoading(false);
   }
 
+  function start(draft: Draft) {
+    open(draft);
+    setOpened((count) => count + 1);
+  }
+
   /** Replace the selected text, in a way that can be undone. */
   function replaceSelection(change: (selected: string, before: string, after: string) => string, wholeLines = false) {
-    const area = editor.current;
-    if (!area) return;
-    const { value } = area;
-    let { selectionStart: start, selectionEnd: end } = area;
+    const view = editor.current;
+    if (!view) return;
+    const { state } = view;
+    let { from, to } = state.selection.main;
     if (wholeLines) {
-      start = value.lastIndexOf('\n', start - 1) + 1;
-      end = value.indexOf('\n', end) === -1 ? value.length : value.indexOf('\n', end);
+      from = state.doc.lineAt(from).from;
+      to = state.doc.lineAt(to).to;
     }
 
-    const text = change(value.slice(start, end), value.slice(0, start), value.slice(end));
-    area.focus();
-    area.setSelectionRange(start, end);
-    // the only way to add text that Undo can remove. It's deprecated, but browsers have nothing to replace it.
-    if (!document.execCommand('insertText', false, text)) {
-      area.setRangeText(text, start, end, 'end');
-      update({ body: area.value });
-    }
+    const text = change(state.sliceDoc(from, to), state.sliceDoc(0, from), state.sliceDoc(to));
+    view.dispatch({
+      changes: { from, to, insert: text },
+      selection: { anchor: from + text.length },
+      userEvent: 'input',
+      scrollIntoView: true,
+    });
+    view.focus();
   }
 
   function startInsert(block: Block) {
-    const area = editor.current;
-    setSelection(area?.value.slice(area.selectionStart, area.selectionEnd) ?? '');
+    const state = editor.current?.state;
+    setSelection(state?.sliceDoc(state.selection.main.from, state.selection.main.to) ?? '');
     setDialog(block);
   }
 
@@ -101,13 +110,15 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
   }
 
   function goToLine(line: number) {
-    const area = editor.current;
-    if (!area) return;
-    const lines = area.value.split('\n');
-    const start = lines.slice(0, line - 1).join('\n').length + (line > 1 ? 1 : 0);
-    area.focus();
-    area.setSelectionRange(start, start + (lines[line - 1]?.length ?? 0));
-    area.scrollTop = (area.scrollHeight / lines.length) * (line - 1) - area.clientHeight / 2;
+    const view = editor.current;
+    if (!view) return;
+    const { doc } = view.state;
+    const { from, to } = doc.line(Math.min(line, doc.lines));
+    view.dispatch({
+      selection: EditorSelection.single(from, to),
+      effects: EditorView.scrollIntoView(from, { y: 'center' }),
+    });
+    view.focus();
   }
 
   return (
@@ -233,13 +244,15 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
               ))}
             </div>
 
-            <textarea
+            <TextEditor
+              key={opened}
               ref={editor}
-              value={draft.body}
-              onChange={(event) => update({ body: event.target.value })}
-              aria-label="Page text"
-              placeholder="Write your page here, using Markdown. Use the buttons above to add images, cards and more."
-              className="min-h-72 flex-1 resize-none bg-fd-background p-4 font-mono text-sm leading-relaxed outline-none"
+              initial={draft.body}
+              pages={pages}
+              preview={preview}
+              label="Page text"
+              hint="Write your page here, using Markdown. Use the buttons above to add images, cards and more."
+              onChange={(body) => update({ body })}
             />
 
             <div aria-live="polite" className="max-h-48 overflow-y-auto">
@@ -257,7 +270,7 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
             )}
             <PreviewPane
               title={draft.title}
-              hideTitle={/^hideTitle: true/m.test(draft.settings)}
+              layout={findLayout(draft)}
               content={content}
             />
           </section>

@@ -1,10 +1,14 @@
+import { CompletionContext } from '@codemirror/autocomplete';
+import { EditorState } from '@codemirror/state';
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { blocks, type Field, type Values } from '../src/builder/blocks';
 import { compilePage } from '../src/builder/compile';
 import { padBlock, toggleLines } from '../src/builder/insert';
+import { pageLanguage } from '../src/builder/language';
 import { githubUrl, joinPage, splitPage, suggestFileName } from '../src/builder/page-file';
+import { createSuggestions } from '../src/builder/suggest';
 import { pageComponents } from '../src/components/mdx';
 
 const components = Object.keys(pageComponents);
@@ -129,4 +133,73 @@ test('blocks get blank lines around them', () => {
 test('list buttons turn lists on and off', () => {
   assert.equal(toggleLines('a\nb', (i) => `${i + 1}. `, /^\d+\. /), '1. a\n2. b');
   assert.equal(toggleLines('1. a\n2. b', (i) => `${i + 1}. `, /^\d+\. /), 'a\nb');
+});
+
+/** The coloured parts of a page, such as `PageTagName: Card`. */
+function parts(text: string) {
+  const found: string[] = [];
+  pageLanguage.language.parser.parse(text).iterate({
+    enter: ({ name, from, to }) => void (/^Page\w|^StrongEmphasis|^CodeBlock/.test(name) && found.push(`${name}: ${text.slice(from, to)}`)),
+  });
+  return found;
+}
+
+test('tags are coloured, with the Markdown inside them', () => {
+  assert.deepEqual(parts('<Card icon="book" items={["a > b", {c: 1}]}>\n    **Bold**\n</Card>').slice(1), [
+    'PageTagBracket: <',
+    'PageTagName: Card',
+    'PageTagSetting: icon',
+    'PageTagValue: "book"',
+    'PageTagSetting: items',
+    'PageTagValue: {["a > b", {c: 1}]}',
+    'PageTagBracket: >',
+    'StrongEmphasis: **Bold**',
+    'PageTag: </Card>',
+    'PageTagBracket: </',
+    'PageTagName: Card',
+    'PageTagBracket: >',
+  ]);
+  assert.deepEqual(parts('a < b, `<Card>` and {1}'), []);
+});
+
+test('callouts and hidden notes are coloured', () => {
+  assert.deepEqual(parts(':::note[Title]\n- Text\n:::'), ['PageCallout: :::note[Title]', 'PageCallout: :::']);
+  assert.deepEqual(parts('Text :::note'), []);
+  assert.deepEqual(parts('{/* <Task> */}'), ['PageNote: {/* <Task> */}']);
+});
+
+const suggest = createSuggestions({
+  pages: [
+    { title: 'Pretzel', url: '/Pretzel/' },
+    { title: 'Search for accessions', url: '/Genolink/user-guide/search-accessions/' },
+  ],
+  images: ['https://example.com/images/shared/wheat.png'],
+  components: ['Card', 'Cards'],
+  settings: { icon: ['book'] },
+  callouts: { note: 'Note' },
+});
+
+/** Where the suggestions start, and what they are, at the end of some text. */
+async function suggestions(text: string) {
+  const state = EditorState.create({ doc: text, extensions: pageLanguage });
+  const result = await suggest(new CompletionContext(state, text.length, false));
+  return result && `${text.slice(result.from)}: ${result.options.map(({ label }) => label).join(' ')}`;
+}
+
+test('links, images, tags and callouts have suggestions', async () => {
+  const search = '/Genolink/user-guide/search-accessions/';
+  assert.equal(await suggestions('[a]('), `: /Pretzel/ ${search}`);
+  assert.equal(await suggestions('[a](/Pre'), '/Pre: /Pretzel/');
+  assert.equal(await suggestions('[a](accessions'), `accessions: ${search}`);
+  assert.equal(await suggestions('<Card title="A" href="/gen'), `/gen: ${search}`);
+  assert.equal(await suggestions('![a](whe'), 'whe: wheat.png');
+  assert.equal(await suggestions('<Card icon="'), ': book');
+  assert.equal(await suggestions('<Ca'), 'Ca: Card Cards');
+  assert.equal(await suggestions(':::'), ': note');
+});
+
+test('ordinary text and code have no suggestions', async () => {
+  for (const text of ['Some text', '[a](/Pretzel/) more', '```\n<Ca', '[a](https://example.com', '<Card title="Pre']) {
+    assert.equal(await suggestions(text), null, text);
+  }
 });

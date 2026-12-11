@@ -14,8 +14,8 @@ const groups: { title: string; tasks: Task[] }[] = [
     tasks: [
       ['Search by crop, country, name or accession number', 'Genolink', '/Genolink/user-guide/search-accessions/'],
       ['Show only accessions with genotypes', 'Genolink', '/Genolink/user-guide/search-accessions/#filtering-for-genotyped-accessions'],
-      ['Find accessions carrying a haplotype', 'Pretzel', '/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/'],
-      ['Summarise accessions for a set of SNPs', 'Pretzel', '/Use-Cases/Creating-a-summary-of-accessions-for-a-known-set-of-SNPs/'],
+      ['Find accessions carrying a haplotype', 'Pretzel', '/Pretzel/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/'],
+      ['Summarise accessions for a set of SNPs', 'Pretzel', '/Pretzel/Use-Cases/Creating-a-summary-of-accessions-for-a-known-set-of-SNPs/'],
     ],
   },
   {
@@ -29,11 +29,11 @@ const groups: { title: string; tasks: Task[] }[] = [
   {
     title: 'Look at genomes',
     tasks: [
-      ['Find a marker or gene by its ID', 'Pretzel', '/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/'],
-      ['Find a marker or gene by its DNA sequence', 'Pretzel', '/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/'],
-      ['Visualise QTLs', 'Pretzel', '/Use-Cases/Visualising-QTLs/'],
-      ['Compare genome assemblies', 'Pretzel', '/Use-Cases/Comparative-mapping-to-compare-assemblies/'],
-      ['View genotypes in a genomic region', 'Pretzel', '/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/'],
+      ['Find a marker or gene by its ID', 'Pretzel', '/Pretzel/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/'],
+      ['Find a marker or gene by its DNA sequence', 'Pretzel', '/Pretzel/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/'],
+      ['Visualise QTLs', 'Pretzel', '/Pretzel/Use-Cases/Visualising-QTLs/'],
+      ['Compare genome assemblies', 'Pretzel', '/Pretzel/Use-Cases/Comparative-mapping-to-compare-assemblies/'],
+      ['View genotypes in a genomic region', 'Pretzel', '/Pretzel/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/'],
     ],
   },
   {
@@ -43,14 +43,14 @@ const groups: { title: string; tasks: Task[] }[] = [
       ['Export genotypes as VCF', 'Genolink', '/Genolink/user-guide/genotype-data/#exporting-to-vcf'],
       ['Export passport data', 'Genolink', '/Genolink/user-guide/passport-data/#exporting-passport-data'],
       ['Export a plot, or share a link to it', 'Fairybread', '/Fairybread/user-guide/export-and-share/'],
-      ['Upload my own data', 'Pretzel', '/Basic-Functions/Upload-tab/'],
+      ['Upload my own data', 'Pretzel', '/Pretzel/Basic-Functions/Upload-tab/'],
     ],
   },
   {
     title: 'Build and host',
     tasks: [
       ['Get data from a script with the API', 'Genolink', '/Genolink/api/'],
-      ['Host Pretzel for private data', 'Pretzel', '/Self-Hosting/Quick-setup/'],
+      ['Host Pretzel for private data', 'Pretzel', '/Pretzel/Self-Hosting/Quick-setup/'],
     ],
   },
 ];

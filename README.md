@@ -64,14 +64,14 @@ The events are listed in `src/lib/analytics.ts`. Our Vercel plan allows two prop
 
 ## Known content issues (to fix later)
 
-- `content/docs/Basic-Functions/Upload-tab.mdx`: in the supported datasets table, the `Map|DataName` row lists its data type as "Alignment".
-- `content/docs/Basic-Functions/Genotype-tab.mdx`: the "New feature in v3.9.0" callout says "Genotype data can now be viewed in the genotype table"; it should probably say passport data.
-- `content/docs/Basic-Functions/View-tab.mdx`: the QTL Controls section has headings with no content.
-- `content/docs/Self-Hosting/Quick-setup.mdx`:
+- `content/docs/Pretzel/Basic-Functions/Upload-tab.mdx`: in the supported datasets table, the `Map|DataName` row lists its data type as "Alignment".
+- `content/docs/Pretzel/Basic-Functions/Genotype-tab.mdx`: the "New feature in v3.9.0" callout says "Genotype data can now be viewed in the genotype table"; it should probably say passport data.
+- `content/docs/Pretzel/Basic-Functions/View-tab.mdx`: the QTL Controls section has headings with no content.
+- `content/docs/Pretzel/Self-Hosting/Quick-setup.mdx`:
     - The setup command creates `docker-compose.prod.yaml`, but the code block is titled `pretzel.compose.prod.yaml`.
     - The sample compose file pins `plantinformaticscollaboration/pretzel:v3.1.0`, while other pages describe v3.9 features.
     - The "Create Data directories" block is not valid syntax (`DATA_DIR= mongodb/db0`, missing space before `#`).
-- `content/docs/Self-Hosting/Extended-features.mdx`:
+- `content/docs/Pretzel/Self-Hosting/Extended-features.mdx`:
     - Refers to the compose file as `docker-compose.yaml`, which doesn't match Quick setup.
     - The image reference `plantinformaticscollaboration/latest` is not valid; it should be `plantinformaticscollaboration/pretzel:<tag>`.
     - `$logDate` is used in the build command but never defined.
