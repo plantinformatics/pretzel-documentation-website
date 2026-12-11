@@ -1,0 +1,120 @@
+import type { Expression, Program } from 'estree';
+import type { Root } from 'mdast';
+import { visit } from 'unist-util-visit';
+import type { VFile } from 'vfile';
+import type {} from 'mdast-util-mdx';
+import type { Problem } from './types';
+
+// HTML that pages can use. Anything else has a component or a Markdown equivalent.
+const htmlTags = ['a', 'br', 'code', 'details', 'em', 'kbd', 'strong', 'sub', 'summary', 'sup'];
+
+export class PageProblems extends Error {
+  constructor(public problems: Problem[]) {
+    super('The page has problems');
+  }
+}
+
+/**
+ * Only allow components from the list, with plain values. A page can't contain
+ * code, so previewing one never runs any.
+ */
+export function remarkCheckPage({ components }: { components: string[] }) {
+  return (tree: Root, file: VFile) => {
+    const problems: Problem[] = [];
+
+    visit(tree, (node) => {
+      const report = (message: string) =>
+        problems.push({ message, line: node.position?.start.line });
+
+      if (node.type === 'mdxjsEsm') {
+        report('Lines can’t start with “import” or “export”. Change the first word, or delete the line.');
+      }
+      if (node.type === 'mdxFlowExpression' || node.type === 'mdxTextExpression') {
+        // a hidden note, such as {/* note */}, has no code in it
+        if (node.data?.estree?.body.length !== 0) {
+          report('Curly brackets have a special meaning. To show one, type \\{ instead of {.');
+        }
+      }
+      if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
+        const { name } = node;
+        if (!name || !(components.includes(name) || htmlTags.includes(name))) {
+          report(
+            name
+              ? `There’s no block called <${name}>. Check its spelling and capital letters.`
+              : 'An empty <> tag isn’t allowed. To show the symbol, type \\<.',
+          );
+          return;
+        }
+        for (const attribute of node.attributes) {
+          if (attribute.type === 'mdxJsxExpressionAttribute') {
+            report(`<${name}> has a setting in curly brackets with no name.`);
+          } else if (/^on|^style$|^dangerously|^ref$/i.test(attribute.name)) {
+            report(`<${name}> can’t have the setting “${attribute.name}”.`);
+          } else if (
+            attribute.value &&
+            typeof attribute.value === 'object' &&
+            !isPlain(attribute.value.data?.estree)
+          ) {
+            report(`The setting “${attribute.name}” of <${name}> has to be plain text or a list.`);
+          }
+        }
+      }
+    });
+
+    if (problems.length > 0) throw new PageProblems(problems);
+    file.data.checked = true;
+  };
+}
+
+/** Whether a setting is only text, numbers and lists of them. */
+function isPlain(program?: Program | null) {
+  const [statement, ...others] = program?.body ?? [];
+  return others.length === 0 && statement?.type === 'ExpressionStatement' && plain(statement.expression);
+
+  function plain(node: Expression): boolean {
+    switch (node.type) {
+      case 'Literal':
+        return true;
+      case 'ArrayExpression':
+        return node.elements.every((item) => item && item.type !== 'SpreadElement' && plain(item));
+      case 'ObjectExpression':
+        return node.properties.every(
+          (property) =>
+            property.type === 'Property' &&
+            property.kind === 'init' &&
+            !property.computed &&
+            !property.method &&
+            !property.shorthand &&
+            plain(property.value as Expression),
+        );
+      default:
+        return false;
+    }
+  }
+}
+
+/** Explain a syntax error to someone who doesn't write code. */
+export function explain(reason: string): string {
+  const unclosed = /Expected a closing tag for `<(\S*)>`/.exec(reason);
+  if (unclosed) return `<${unclosed[1]}> is never closed. Add </${unclosed[1]}> after it.`;
+
+  const unopened = /Unexpected closing (?:tag `<\/(\S*)>`|slash)/.exec(reason);
+  if (unopened) {
+    return unopened[1]
+      ? `</${unopened[1]}> doesn’t match the tag before it. Check that every block is closed in order.`
+      : 'There’s a closing tag without an opening tag before it.';
+  }
+  if (/import\/exports/.test(reason)) {
+    return 'Lines can’t start with “import” or “export”. Change the first word, or delete the line.';
+  }
+  if (/expression|closing brace/.test(reason)) {
+    return 'Curly brackets have a special meaning. To show one, type \\{ instead of {.';
+  }
+  if (/in comment|`!`|before name/.test(reason)) {
+    return 'There’s a < that doesn’t start a block. To show one, type \\< instead. To hide a note, use {/* note */}.';
+  }
+  if (/name|attribute|tag|`>`/.test(reason)) {
+    return 'There’s a mistake in a tag here. Check its quotes and brackets, such as <Card title="Example">.';
+  }
+  return reason;
+}
