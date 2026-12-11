@@ -1,0 +1,781 @@
+{
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/upload-templates/alignment-template.xlsx": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/upload-templates/genetic-map-template.xlsx": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/upload-templates/qtl-template.xlsx": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/upload-templates/user-guides.xlsx": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2025-apbc/workshop-manual.pdf": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2025-apbc/workshop-materials.zip": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2025-iflrc/workshop-manual.pdf": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2025-iflrc/workshop-materials.zip": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/alignment-upload-template.xlsx": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/supplementary-file.txt": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/workshop-manual.pdf": {},
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/eye-icon-hides-dataset-features.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/eye-icon-shows-dataset-features.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/flip-genetic-map-axis.gif": {
+    "width": 1896,
+    "height": 939
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/flip-zoomed-axis-wheat-alignment.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/hide-feature-name-and-arrow.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/labelled-menu-controls.gif": {
+    "width": 1494,
+    "height": 441
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/remove-all-datasets.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/remove-one-dataset.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/rename-axis-with-text-bar.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/show-feature-arrow-from-band.gif": {
+    "width": 1896,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/split-axis-then-add-datasets.gif": {
+    "width": 1879,
+    "height": 889
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/zoom-before-checking-feature-counts.gif": {
+    "width": 1878,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/axis-title-menu-layout/zoom-from-histogram-to-fingerprint.gif": {
+    "width": 1897,
+    "height": 888
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/explore-tab/chromosome-axis-added-to-view.png": {
+    "width": 2910,
+    "height": 1520
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/explore-tab/chromosome-plus-buttons-highlighted.png": {
+    "width": 2910,
+    "height": 1534
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/explore-tab/dataset-expanded-to-chromosomes.png": {
+    "width": 2922,
+    "height": 1538
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/explore-tab/dataset-information-panel.png": {
+    "width": 2924,
+    "height": 1526
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/explore-tab/dataset-search-and-list.png": {
+    "width": 2928,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/features-tab/go-terms-in-gene-table.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/features-tab/load-barley-markers-on-axis.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/features-tab/load-wheat-genes-on-axis.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/features-tab/selected-markers-sorted-by-position.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/add-vcf-dataset-to-view.gif": {
+    "width": 2117,
+    "height": 1095
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/brush-axis-to-select-snps.gif": {
+    "width": 1814,
+    "height": 938
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/choose-colour-theme-button.png": {
+    "width": 3008,
+    "height": 1556
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/colour-coded-allele-matrix.png": {
+    "width": 1150,
+    "height": 1274
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/colour-theme-dropdown-options.png": {
+    "width": 1276,
+    "height": 1094
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/genolink-button-for-selected-samples.png": {
+    "width": 1422,
+    "height": 1480
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/haplotype-filter-status-message.png": {
+    "width": 3014,
+    "height": 1556
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/match-exact-alleles-filter.gif": {
+    "width": 1205,
+    "height": 622
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/matrix-heading-height-resize.gif": {
+    "width": 1814,
+    "height": 938
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/matrix-panel-width-resize.gif": {
+    "width": 1814,
+    "height": 938
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/order-samples-by-alt-allele.gif": {
+    "width": 1814,
+    "height": 938
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/passport-value-on-hover.png": {
+    "width": 1596,
+    "height": 1002
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/reorder-passport-fields-by-dragging.gif": {
+    "width": 1807,
+    "height": 934
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/resize-passport-field-rows.gif": {
+    "width": 1807,
+    "height": 934
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/select-passport-fields-dialog.gif": {
+    "width": 1807,
+    "height": 934
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/genotype-tab/select-samples-for-vcf-lookup.gif": {
+    "width": 1814,
+    "height": 938
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/adding-feature-to-search.gif": {
+    "width": 1899,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/blast-results-hit-selection.gif": {
+    "width": 1845,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/blast-search-inputs-and-filters.gif": {
+    "width": 1845,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/brushing-axis-between-features.gif": {
+    "width": 1899,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/feature-search-box-opened.gif": {
+    "width": 1899,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/feature-search-results-on-axes.gif": {
+    "width": 1899,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/search-tab/removing-feature-from-search.gif": {
+    "width": 1899,
+    "height": 915
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/upload-tab/excel-number-format-dropdown.png": {
+    "width": 1038,
+    "height": 296
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/upload-tab/metadata-fields-labelled-in-pretzel.png": {
+    "width": 1358,
+    "height": 677
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/axis-heading-size-slider.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/axis-ticks-outer-side-checkbox.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/axis-width-slider.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/binned-feature-counts-sliders.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/chart-bar-line-checkbox.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/only-chr-in-title-checkbox.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/outside-axis-margin-slider.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/path-opacity-slider.gif": {
+    "width": 1518,
+    "height": 1106
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/path-width-slider.gif": {
+    "width": 1518,
+    "height": 1106
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/show-axis-text-checkbox.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/show-zoom-reset-buttons-checkbox.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/ticks-number-slider.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/basic-functions/view-tab/ticks-text-size-slider.gif": {
+    "width": 1084,
+    "height": 791
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accession-file-choose-button.png": {
+    "width": 1916,
+    "height": 943
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accession-file-filter-results.png": {
+    "width": 1913,
+    "height": 946
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accession-numbers-typed-search.png": {
+    "width": 1915,
+    "height": 946
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accessions-selected-for-genotype-data.png": {
+    "width": 1911,
+    "height": 946
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/active-filters-and-total-accessions.png": {
+    "width": 1912,
+    "height": 947
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/advanced-name-alias-exact-match.png": {
+    "width": 1913,
+    "height": 945
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/check-for-genotype-filter.png": {
+    "width": 1911,
+    "height": 945
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/export-filtered-passport-data-button.png": {
+    "width": 1916,
+    "height": 942
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/export-vcf-button.png": {
+    "width": 1913,
+    "height": 942
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/filter-mode-dropdown.png": {
+    "width": 1910,
+    "height": 943
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/genotype-results-page-buttons.png": {
+    "width": 1913,
+    "height": 945
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/genotype-search-summary.png": {
+    "width": 1915,
+    "height": 943
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/gigwa-dataset-selection.png": {
+    "width": 1915,
+    "height": 950
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/gigwa-server-found.png": {
+    "width": 1916,
+    "height": 946
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/metadata-column-selection-dialog.png": {
+    "width": 1913,
+    "height": 952
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-export-field-selection.png": {
+    "width": 1916,
+    "height": 943
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-filters-wheat-crop.png": {
+    "width": 1912,
+    "height": 943
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/position-range-filter.png": {
+    "width": 1915,
+    "height": 945
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/variant-ids-filter.png": {
+    "width": 1913,
+    "height": 948
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/wild-text-search-leaf-or-pea.png": {
+    "width": 1907,
+    "height": 946
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg": {
+    "width": 638,
+    "height": 93
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/lamington/setup/lamington-histogram-tab.png": {
+    "width": 1619,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/self-hosting/quick-setup/docker-compose-containers-started.png": {
+    "width": 2892,
+    "height": 338
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/adding-features-from-axis-selection.gif": {
+    "width": 1910,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/agg-genotypes-sorted-by-haplotype.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/genotype-results-table.jpg": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/one-sample-selected.jpg": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/range-of-samples-selected.jpg": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/vcf-genotype-search-demo.gif": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/vcf-to-search-menu.jpg": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png": {
+    "width": 1437,
+    "height": 923
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/creating-a-summary-of-accessions-for-a-known-set-of-snps/marker-names-and-search-button.jpg": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/creating-a-summary-of-accessions-for-a-known-set-of-snps/search-tab-in-left-panel.jpg": {
+    "width": 1911,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/blast-output-tab.png": {
+    "width": 1223,
+    "height": 689
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/expand-blast-table-button.png": {
+    "width": 1910,
+    "height": 895
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/hit-checkboxes-in-blast-output.png": {
+    "width": 1908,
+    "height": 894
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/pasted-wapo1-sequence.png": {
+    "width": 1223,
+    "height": 691
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/raw-blast-output-table.png": {
+    "width": 1914,
+    "height": 897
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/reference-to-search-menu.png": {
+    "width": 1223,
+    "height": 691
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/scrolling-to-blast-search-box.png": {
+    "width": 1223,
+    "height": 686
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-a-marker-or-gene-on-a-genome-using-dna-sequence/search-tab-circled.png": {
+    "width": 1227,
+    "height": 690
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/copy-accessions-to-clipboard-button.png": {
+    "width": 1701,
+    "height": 841
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/defining-haplotype-by-clicking-alleles.gif": {
+    "width": 1198,
+    "height": 595
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/filter-by-defined-haplotype.gif": {
+    "width": 1027,
+    "height": 510
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/filtered-accession-genotypes-table.gif": {
+    "width": 1027,
+    "height": 510
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/searching-for-agg-wheat-dataset.gif": {
+    "width": 1027,
+    "height": 510
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/selecting-all-filtered-accessions.gif": {
+    "width": 1027,
+    "height": 510
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/selecting-end-of-chr5a.gif": {
+    "width": 1027,
+    "height": 510
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-genotyped-accessions-carrying-a-specific-haplotype/vcf-download-button.png": {
+    "width": 1703,
+    "height": 843
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-the-genomic-location-of-markers-or-genes-by-id/feature-names-beside-arrows.png": {
+    "width": 1808,
+    "height": 996
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-the-genomic-location-of-markers-or-genes-by-id/marker-names-in-feature-search.png": {
+    "width": 1810,
+    "height": 998
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-the-genomic-location-of-markers-or-genes-by-id/markers-located-on-chr1h.png": {
+    "width": 1811,
+    "height": 1000
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-the-genomic-location-of-markers-or-genes-by-id/matching-chromosome-add-button.png": {
+    "width": 1812,
+    "height": 997
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/finding-the-genomic-location-of-markers-or-genes-by-id/search-tab-highlighted.png": {
+    "width": 1810,
+    "height": 999
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/close-button-in-axis-menu.png": {
+    "width": 1799,
+    "height": 999
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/genotype-dataset-search-axis-title.png": {
+    "width": 1803,
+    "height": 999
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/genotypes-for-selected-samples.png": {
+    "width": 1802,
+    "height": 992
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/genotypes-tab-pop-out-button.png": {
+    "width": 1802,
+    "height": 989
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/open-axis-button-in-menu.png": {
+    "width": 1801,
+    "height": 999
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/sample-selection-vcf-lookup-dialog.png": {
+    "width": 1804,
+    "height": 998
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/selected-region-and-zoom-button.png": {
+    "width": 1801,
+    "height": 983
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/zoomed-region-with-selected-features.png": {
+    "width": 1801,
+    "height": 984
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/colour-qtls-by-trait.gif": {
+    "width": 1906,
+    "height": 1058
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/label-qtl-on-axis.gif": {
+    "width": 1906,
+    "height": 1058
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/qtl-intervals-on-chromosome-axis.png": {
+    "width": 1889,
+    "height": 1046
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/use-cases/visualising-qtls/watkins-gwas-dataset-search.png": {
+    "width": 1891,
+    "height": 1050
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/30k-snp-in-genotypes-table.png": {
+    "width": 2938,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/accessions-sorted-at-kasp-marker.png": {
+    "width": 2920,
+    "height": 1512
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/agg-accessions-sorted-at-snp.png": {
+    "width": 2940,
+    "height": 1530
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/axis-menu-invert-button.png": {
+    "width": 2940,
+    "height": 1530
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/axis-menu-split-button.png": {
+    "width": 2938,
+    "height": 1524
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-output-tab.png": {
+    "width": 2938,
+    "height": 1530
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-reference-genome-list.png": {
+    "width": 2940,
+    "height": 1526
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-results-table.png": {
+    "width": 2940,
+    "height": 1526
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-search-button.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-sequence-input.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/category-filter-in-explorer.png": {
+    "width": 3024,
+    "height": 1574
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/close-menu-after-inverting-axis.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/gene-annotation-track.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/genetic-map-aligned-to-assembly.png": {
+    "width": 2940,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/genotypes-tab-for-brushed-region.png": {
+    "width": 2940,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-30k-array-dataset.png": {
+    "width": 2940,
+    "height": 1530
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-anchored-snp-markers.png": {
+    "width": 2932,
+    "height": 1520
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-gene-annotation.png": {
+    "width": 2940,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-kasp-marker-positions.png": {
+    "width": 2940,
+    "height": 1522
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-ps-vi-qtl.png": {
+    "width": 2940,
+    "height": 1526
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/open-genotypes-dialog-icon.png": {
+    "width": 2940,
+    "height": 1526
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/outside-axis-margin-slider.png": {
+    "width": 2940,
+    "height": 1534
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/qtl-boxes-on-axis.png": {
+    "width": 2940,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/qtl-position-arrow.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/remove-wgs-dataset-button.png": {
+    "width": 2920,
+    "height": 1522
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/select-agg-samples.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/select-wgs-samples.png": {
+    "width": 2940,
+    "height": 1518
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/wgs-genotypes-loaded.png": {
+    "width": 2940,
+    "height": 1528
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/wgs-snp-track.png": {
+    "width": 2940,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/zoomed-view-around-gene.png": {
+    "width": 2940,
+    "height": 1532
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/zooming-in-on-blast-hit.png": {
+    "width": 2940,
+    "height": 1530
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/agg-vcf-lookup-of-281-samples.gif": {
+    "width": 1433,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/brush-region-and-view-snps.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/category-filter-in-explorer.png": {
+    "width": 3020,
+    "height": 1554
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/drag-axis-to-reorder.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/increase-distance-between-axes.gif": {
+    "width": 1424,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/increase-qtl-diamond-size.gif": {
+    "width": 1424,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-40k-markers.gif": {
+    "width": 1424,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-agg-genotypes.gif": {
+    "width": 1433,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-cheng-2024-qtls.gif": {
+    "width": 1424,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-genetic-maps-and-markers.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-tong-2024-qtls.gif": {
+    "width": 1424,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/load-wawht2046-and-split-axis.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/look-up-wawht2046-genotype.gif": {
+    "width": 1433,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/move-panel-to-right.gif": {
+    "width": 1424,
+    "height": 912
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/qtl-details-in-features-tab.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/search-for-yr34.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/sorting-accessions-by-ref-alt-clicks.gif": {
+    "width": 1433,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-2/zoom-to-end-of-5al.gif": {
+    "width": 1423,
+    "height": 931
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/arinalrfor-5b-7b-marker-alignment.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/cdc-landmark-chr2b-gene-annotation.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/dragging-axis-to-reorder-chromosomes.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/genome-metadata-in-dataset-tab.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/lancer-3dl-introgression-genes.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/lancer-and-iwgsc-3d-alignment.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/loading-rice-and-wheat-7a-axes.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/logging-in-and-opening-map-viewer.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/login-form-user-story-account.png": {
+    "width": 1401,
+    "height": 910
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/qtl-details-in-features-table.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/removing-ssr-map-splitting-7a.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/rice-apo-gene-feature-search.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/showing-yield-qtls-by-trait.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/ssr-genetic-to-physical-map.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/ten-wheat-genomes-sorted-genotypes.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/wapo1-blast-search-results.gif": {
+    "width": 1403,
+    "height": 929
+  },
+  "https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-3/zooming-to-wapo1-and-qtls.gif": {
+    "width": 1403,
+    "height": 929
+  }
+}

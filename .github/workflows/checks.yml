@@ -1,0 +1,39 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # the version is set by packageManager in package.json
+      - uses: oven-sh/setup-bun@v2
+      - id: install
+        run: bun install --frozen-lockfile
+
+      # each check runs even if an earlier one failed, so one run reports every problem
+      - run: bun run lint
+      - run: bun run types:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: bun run test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: bun run check:media
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - id: build
+        run: bun run build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: bun run check:urls
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
