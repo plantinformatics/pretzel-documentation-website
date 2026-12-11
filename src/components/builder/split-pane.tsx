@@ -3,7 +3,7 @@
 import { type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 
 const key = 'page-builder-split';
-const [least, middle, most] = [25, 50, 75];
+const [least, middle, most] = [20, 50, 80];
 const limit = (percent: number) => Math.min(most, Math.max(least, percent));
 
 /** Two panes with a divider to drag between them. On small screens, one is above the other. */

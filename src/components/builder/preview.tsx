@@ -3,6 +3,7 @@
 import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import { Component, type ComponentProps, type MouseEvent, type ReactNode, useEffect, useState } from 'react';
 import * as runtime from 'react/jsx-runtime';
+import type { Draft } from '@/builder/page-file';
 import type { Preview } from '@/builder/types';
 import { pageComponents } from '../mdx';
 
@@ -54,15 +55,29 @@ function draw(code: string): ReactNode {
   return page.default({ components });
 }
 
-export function PreviewPane({ title, hideTitle, content }: { title: string; hideTitle: boolean; content: ReactNode }) {
+interface Layout {
+  hideTitle: boolean;
+  /** as wide as the page is on the site, so that cards fit beside each other */
+  width: string;
+}
+
+export function findLayout({ path, settings }: Draft): Layout {
+  const full = /^full: true/m.test(settings);
+  return {
+    hideTitle: /^hideTitle: true/m.test(settings),
+    width: path === 'index.mdx' ? 'max-w-7xl' : full ? 'max-w-[1168px]' : 'max-w-[900px]',
+  };
+}
+
+export function PreviewPane({ title, layout: { hideTitle, width }, content }: { title: string; layout: Layout; content: ReactNode }) {
   return (
-    <article className="mx-auto flex w-full max-w-[900px] flex-col gap-4 p-6 md:p-8" onClickCapture={openElsewhere}>
+    <article className={`mx-auto flex w-full ${width} flex-col gap-4 p-6 md:p-8`} onClickCapture={openElsewhere}>
       {!hideTitle && (
         <h1 className="text-[1.75em] font-semibold">
           {title || <span className="text-fd-muted-foreground">Untitled page</span>}
         </h1>
       )}
-      <div className="prose flex-1">
+      <div className="prose max-w-none flex-1">
         <Lightbox>
           <Catch>{content}</Catch>
         </Lightbox>
