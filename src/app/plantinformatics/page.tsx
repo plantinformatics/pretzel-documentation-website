@@ -46,13 +46,6 @@ export default function PlantinformaticsPage() {
             Strategic Partnership, a joint investment by the Victorian State Government and the
             Grains Research and Development Corporation (GRDC).
           </p>
-          <Image
-            src="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg"
-            alt="Logos of Agriculture Victoria and the Grains Research and Development Corporation"
-            width={638}
-            height={93}
-            unoptimized
-          />
         </Funding>
       </div>
     </HomeLayout>

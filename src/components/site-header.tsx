@@ -3,7 +3,8 @@ import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slo
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import Image from 'next/image';
 import icon from '@/app/icon.svg';
-import { siteName } from '@/lib/site';
+import { contactEmail, siteName } from '@/lib/site';
+import { FunderLogos } from './shared';
 
 export const gutter = 'mx-auto w-full max-w-7xl px-5 md:px-8';
 
@@ -26,7 +27,7 @@ export function Header() {
 
 const footerLinks = [
   ['Workshops', '/Workshops/workshops/'],
-  ['Email us', 'mailto:gabriel.keeble-gagnere@agriculture.vic.gov.au'],
+  ['Email us', `mailto:${contactEmail}`],
   ['GitHub', 'https://github.com/plantinformatics'],
 ];
 
@@ -51,14 +52,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <Image
-          src="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg"
-          alt="Logos of Agriculture Victoria and the Grains Research and Development Corporation"
-          width={638}
-          height={93}
-          unoptimized
-          className="w-72"
-        />
+        <FunderLogos />
       </div>
     </footer>
   );

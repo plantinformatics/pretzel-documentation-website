@@ -15,6 +15,8 @@ export function createMarkdownOptions({ media }) {
     remarkHeadingOptions: { slug: createHeadingSlug() },
     // images live on Vercel Blob: their sizes come from media.json, not from the network
     remarkImageOptions: false,
+    // search shows the text of a contact link, as it does for other links
+    remarkStructureOptions: { filterElement: (node) => node.name !== 'ContactLink' },
     rehypeCodeOptions: { fallbackLanguage: 'plaintext' },
     remarkPlugins: (defaults) => [
       remarkPageTitle,

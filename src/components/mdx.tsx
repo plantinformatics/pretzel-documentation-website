@@ -3,6 +3,8 @@ import { Tab, Tabs, type TabProps } from 'fumadocs-ui/components/tabs';
 import defaultComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps, ReactNode } from 'react';
+import * as homeComponents from './home';
+import { ContactLink, FunderLogos } from './shared';
 
 /** Images open full-size when clicked. */
 function PageImage({ src, alt = '', width, height, ...props }: ComponentProps<'img'>) {
@@ -37,8 +39,12 @@ function KeptTab(props: TabProps) {
   return <Tab keepMounted {...props} />;
 }
 
+/** Every `.mdx` page can use these without importing them. They don't work in `.md` pages. */
 export const pageComponents = {
   ...defaultComponents,
+  ...homeComponents,
+  ContactLink,
+  FunderLogos,
   img: PageImage,
   CardAction,
   Tab: KeptTab,
