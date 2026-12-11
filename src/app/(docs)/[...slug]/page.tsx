@@ -5,18 +5,16 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
-  EditOnGitHub,
 } from 'fumadocs-ui/layouts/docs/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ComponentProps } from 'react';
 import { pageComponents } from '@/components/mdx';
 import { ProductHighlight } from '@/lib/products';
-import { editUrl } from '@/lib/site';
 import { source } from '@/lib/source';
 import { slugify } from '@/markdown/heading-slug.mjs';
 
-type Props = PageProps<'/[[...slug]]'>;
+type Props = PageProps<'/[...slug]'>;
 
 export default async function Page(props: Props) {
   const page = await findPage(props);
@@ -38,9 +36,6 @@ export default async function Page(props: Props) {
           <Content components={{ ...pageComponents, a: PageLink }} />
         </Lightbox>
       </DocsBody>
-      <EditOnGitHub className="w-fit mt-8" href={editUrl(page.path)}>
-        Edit this page
-      </EditOnGitHub>
     </DocsPage>
   );
 }
@@ -54,12 +49,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const page = await findPage(props);
-  const isHome = page.url === '/';
 
   return {
-    ...(!isHome && { title: page.data.title }),
+    title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: isHome ? '/' : `${page.url}/` },
+    alternates: { canonical: `${page.url}/` },
   };
 }
 

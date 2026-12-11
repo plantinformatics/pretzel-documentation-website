@@ -1,0 +1,63 @@
+---
+title: Pretzel Home
+hideTitle: true
+full: true
+---
+
+import { Button, Buttons, FileLink, Funding, GuideLink, Hero, HeroText, News, NewsItem, Path, Paths } from '@/components/home';
+
+<Hero>
+  <HeroText>
+    # Connect genomics data to breeding knowledge
+
+    Pretzel puts genomes, genetic maps, QTLs and genotypes side by side, so you can find the accessions you need.
+
+    <Buttons>
+      <Button href="https://agg.plantinformatics.io/" primary>Open Pretzel</Button>
+      <Button href="/User-Stories/User-story-3/">See a worked example</Button>
+    </Buttons>
+  </HeroText>
+
+  ![Pretzel showing chromosome 5A alignments beside a colour-coded genotype table](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png)
+</Hero>
+
+<Paths id="get-started-now">
+  <Path title="Learn the basics" href="/Basic-Functions/" action="Basic functions">
+    What each tab and panel does.
+  </Path>
+  <Path title="Do a specific task" href="/Use-Cases/" action="Use cases">
+    Step-by-step guides, from marker search to QTLs.
+  </Path>
+  <Path title="Follow real research" href="/User-Stories/" action="User stories">
+    Full worked examples in wheat and field pea.
+  </Path>
+  <Path title="Run your own" href="/Self-Hosting/Quick-setup/" action="Quick setup">
+    Host Pretzel for your private data.
+  </Path>
+</Paths>
+
+<News id="whats-new-in-pretzel">
+  <NewsItem id="22nd-australian-barley-technical-symposium-workshop-2026-notes">
+    ## From our barley workshop, August 2026
+
+    <FileLink href="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/workshop-manual.pdf" type="PDF">Workshop manual</FileLink>
+    <FileLink href="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/alignment-upload-template.xlsx" type="XLSX">Alignment upload template</FileLink>
+    <FileLink href="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/downloads/workshops/2026-abts/supplementary-file.txt" type="TXT">Supplementary file</FileLink>
+
+    [All workshops →](../Workshops/workshops.mdx)
+  </NewsItem>
+  <NewsItem id="new-use-cases-added">
+    ## New guides
+
+    <GuideLink href="/Use-Cases/Visualising-QTLs/">Visualise QTLs</GuideLink>
+    <GuideLink href="/Use-Cases/Comparative-mapping-to-compare-assemblies/">Compare genome assemblies</GuideLink>
+
+    Can’t find something? [Email us](mailto:gabriel.keeble-gagnere@agriculture.vic.gov.au)
+  </NewsItem>
+</News>
+
+<Funding id="funding">
+  Funded since 2022 through the [Australian Grains Genebank](https://agriculture.vic.gov.au/crops-and-horticulture/the-australian-grains-genebank) Strategic Partnership, a $30M joint investment by the Victorian State Government and the Grains Research and Development Corporation (GRDC) to unlock the genetic potential of plant genetic resources for Australian grain growers.
+
+  ![Logos of Agriculture Victoria and the Grains Research and Development Corporation](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg)
+</Funding>
