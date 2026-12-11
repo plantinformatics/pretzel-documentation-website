@@ -7,6 +7,7 @@ import { GuideContents } from './guide-contents';
 import * as homeComponents from './home';
 import { PageCard } from './page-card';
 import { ContactLink, FunderLogos } from './shared';
+import { Task, TaskGroup, Tasks } from './tasks';
 
 /** Images open full-size when clicked. */
 function PageImage({ src, alt = '', width, height, ...props }: ComponentProps<'img'>) {
@@ -66,6 +67,9 @@ export const pageComponents = {
   YouTube,
   img: PageImage,
   CardAction,
+  Task,
+  TaskGroup,
+  Tasks,
   Tab: KeptTab,
   Tabs,
 } satisfies MDXComponents;

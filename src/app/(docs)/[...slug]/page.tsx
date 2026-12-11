@@ -1,5 +1,3 @@
-import Link from 'fumadocs-core/link';
-import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import {
   DocsBody,
   DocsDescription,
@@ -8,8 +6,7 @@ import {
 } from 'fumadocs-ui/layouts/docs/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import type { ComponentProps } from 'react';
-import { pageComponents } from '@/components/mdx';
+import { PageContent } from '@/components/page-content';
 import { PageFeedback } from '@/components/page-feedback';
 import { ProductHighlight } from '@/lib/products';
 import { source } from '@/lib/source';
@@ -19,13 +16,7 @@ type Props = PageProps<'/[...slug]'>;
 
 export default async function Page(props: Props) {
   const page = await findPage(props);
-  const { body: Content, toc } = await page.data.load();
-
-  /** Links can name another page's file, which also works when reading on GitHub. */
-  function PageLink({ href, ...props }: ComponentProps<'a'>) {
-    const file = href && /^[\w-][^:?#]*\.mdx?(?=#|$)/.test(href) ? `./${href}` : href;
-    return <Link {...props} href={file && source.resolveHref(file, page)} />;
-  }
+  const { toc } = await page.data.load();
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
@@ -33,9 +24,7 @@ export default async function Page(props: Props) {
       {!page.data.hideTitle && <DocsTitle id={slugify(page.data.title)}>{page.data.title}</DocsTitle>}
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
-        <Lightbox>
-          <Content components={{ ...pageComponents, a: PageLink }} />
-        </Lightbox>
+        <PageContent page={page} />
       </DocsBody>
       {/* home pages hide their title, and have nothing to rate */}
       {!page.data.hideTitle && <PageFeedback key={page.url} page={page.url} />}
@@ -47,7 +36,8 @@ export default async function Page(props: Props) {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return source.generateParams();
+  // the site's home page has its own layout, in src/app/page.tsx
+  return source.generateParams().filter(({ slug }) => slug.length > 0);
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {

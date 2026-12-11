@@ -1,7 +1,9 @@
-/** The building blocks of each product's home page, such as `content/docs/Pretzel/index.mdx`. */
+/** The building blocks of home pages, such as `content/docs/index.mdx` and `content/docs/Pretzel/index.mdx`. */
 import Link from 'fumadocs-core/link';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import type { ReactNode } from 'react';
+import Image from 'next/image';
+import type { CSSProperties, ReactNode } from 'react';
+import { colorVariable, findProductByName } from '@/lib/products';
 import { FunderLogos } from './shared';
 
 interface SectionProps {
@@ -49,6 +51,60 @@ export function Button({ href, primary, children }: LinkProps & { primary?: bool
       {children}
       {primary && <ArrowUpRight className="size-4" aria-hidden />}
     </Link>
+  );
+}
+
+/** A row of our products. */
+export function ProductCards({ children }: SectionProps) {
+  return (
+    <div className="not-prose @container mt-12">
+      <ul className="grid gap-6 @4xl:grid-cols-3">{children}</ul>
+    </div>
+  );
+}
+
+/** A product from `src/products.config.ts`, with links to its docs and app. */
+export function ProductCard({ name, image, alt, children }: { name: string; image: string; alt: string; children?: ReactNode }) {
+  const product = findProductByName(name);
+  if (!product) throw new Error(`There's no product called ${name}`);
+
+  return (
+    <li
+      style={{ '--product': `var(${colorVariable(product)})` } as CSSProperties}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border bg-fd-card transition-colors hover:border-(--product)"
+    >
+      <div className="bg-(--product)/10 px-5 pt-5">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-t-lg border border-b-0">
+          <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 420px, 100vw" preload className="object-cover object-top" />
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h2 className="flex items-center gap-2.5 text-xl font-semibold">
+          <product.icon className="size-6 text-(--product)" aria-hidden />
+          {/* the whole card leads to the docs */}
+          <Link href={product.home} className="after:absolute after:inset-0">
+            {name}
+          </Link>
+        </h2>
+        <div className="mt-2 mb-5 text-fd-muted-foreground">{children}</div>
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
+          {product.app && (
+            <a
+              href={product.app}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-1 inline-flex items-center gap-2 rounded-lg bg-(--product) px-4 py-2.5 font-medium text-fd-background transition-opacity hover:opacity-90"
+            >
+              Open {name}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          )}
+          <span className="inline-flex items-center gap-1.5 font-medium text-(--product) group-hover:underline" aria-hidden>
+            Read the docs <ArrowRight className="size-4" />
+          </span>
+        </div>
+      </div>
+    </li>
   );
 }
 

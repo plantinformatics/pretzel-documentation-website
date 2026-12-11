@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function BuilderPage() {
   const pages = source
     .getPages()
-    .map(({ data, url, path }) => ({ title: data.title, url: `${url}/`, path }))
+    .map(({ data, url, path }) => ({ title: data.title, url: url === '/' ? url : `${url}/`, path }))
     .sort((a, b) => a.path.localeCompare(b.path));
 
   // a preview of a pull request saves to that pull request

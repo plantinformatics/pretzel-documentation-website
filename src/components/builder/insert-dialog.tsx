@@ -128,7 +128,7 @@ function FieldRow({ field, value, pages, onChange }: { field: Field; value: stri
         <datalist id={`${id}-pages`}>
           {pages.map(({ title, url, path }) => (
             <option key={url} value={url}>
-              {title} ({folderName(folderOf(path))})
+              {title} {folderOf(path) && `(${folderName(folderOf(path))})`}
             </option>
           ))}
         </datalist>

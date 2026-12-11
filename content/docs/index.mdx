@@ -1,0 +1,58 @@
+---
+title: Plantinformatics Documentation
+hideTitle: true
+---
+
+<Hero>
+  <HeroText>
+    # Tools for exploring genebank diversity
+
+    Find the right application for your question, and learn how to use it.
+  </HeroText>
+</Hero>
+
+<ProductCards>
+  <ProductCard name="Pretzel" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png" alt="Pretzel showing chromosome 5A alignments beside a colour-coded genotype table">
+    How do genomes, genetic maps, QTLs and genotypes line up?
+  </ProductCard>
+  <ProductCard name="Genolink" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-filters-wheat-crop.png" alt="Genolink showing a list of wheat accessions">
+    Which accessions match what I need, and what are their genotypes?
+  </ProductCard>
+  <ProductCard name="Fairybread" image="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/fairybread/user-guide/wheat-plot-and-table.png" alt="Fairybread showing a plot of wheat coloured by region, above a table of passport data">
+    How do the genotypes in a crop collection relate to each other?
+  </ProductCard>
+</ProductCards>
+
+{/* Add a <Task> for each new guide. */}
+
+<Tasks title="What do you want to do?" text="Step-by-step guides for Genolink, Fairybread and Pretzel.">
+  <TaskGroup title="Find accessions">
+    <Task title="Search by crop, country, name or accession number" product="Genolink" href="/Genolink/user-guide/search-accessions/" />
+    <Task title="Show only accessions with genotypes" product="Genolink" href="/Genolink/user-guide/search-accessions/#filtering-for-genotyped-accessions" />
+    <Task title="Find accessions carrying a haplotype" product="Pretzel" href="/Use-Cases/Finding-genotyped-accessions-carrying-a-specific-haplotype/" />
+    <Task title="Summarise accessions for a set of SNPs" product="Pretzel" href="/Use-Cases/Creating-a-summary-of-accessions-for-a-known-set-of-SNPs/" />
+  </TaskGroup>
+  <TaskGroup title="Explore diversity">
+    <Task title="Understand a PCA plot" product="Fairybread" href="/Fairybread/user-guide/read-the-plot/" />
+    <Task title="Colour a plot by country, or select part of it" product="Fairybread" href="/Fairybread/user-guide/explore-the-plot/" />
+    <Task title="Find my own genotypes on a plot" product="Fairybread" href="/Fairybread/user-guide/custom-list/" />
+  </TaskGroup>
+  <TaskGroup title="Look at genomes">
+    <Task title="Find a marker or gene by its ID" product="Pretzel" href="/Use-Cases/Finding-the-genomic-location-of-markers-or-genes-by-id/" />
+    <Task title="Find a marker or gene by its DNA sequence" product="Pretzel" href="/Use-Cases/Finding-a-marker-or-gene-on-a-genome-using-dna-sequence/" />
+    <Task title="Visualise QTLs" product="Pretzel" href="/Use-Cases/Visualising-QTLs/" />
+    <Task title="Compare genome assemblies" product="Pretzel" href="/Use-Cases/Comparative-mapping-to-compare-assemblies/" />
+    <Task title="View genotypes in a genomic region" product="Pretzel" href="/Use-Cases/Visualise-genotype-data-for-a-subset-of-accessions-around-specific-genomic-regions/" />
+  </TaskGroup>
+  <TaskGroup title="Get and share data">
+    <Task title="Request genotypes by region or marker" product="Genolink" href="/Genolink/user-guide/genotype-data/" />
+    <Task title="Export genotypes as VCF" product="Genolink" href="/Genolink/user-guide/genotype-data/#exporting-to-vcf" />
+    <Task title="Export passport data" product="Genolink" href="/Genolink/user-guide/passport-data/#exporting-passport-data" />
+    <Task title="Export a plot, or share a link to it" product="Fairybread" href="/Fairybread/user-guide/export-and-share/" />
+    <Task title="Upload my own data" product="Pretzel" href="/Basic-Functions/Upload-tab/" />
+  </TaskGroup>
+  <TaskGroup title="Build and host">
+    <Task title="Get data from a script with the API" product="Genolink" href="/Genolink/api/" />
+    <Task title="Host Pretzel for private data" product="Pretzel" href="/Self-Hosting/Quick-setup/" />
+  </TaskGroup>
+</Tasks>
