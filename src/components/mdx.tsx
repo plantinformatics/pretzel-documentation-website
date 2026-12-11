@@ -3,7 +3,9 @@ import { Tab, Tabs, type TabProps } from 'fumadocs-ui/components/tabs';
 import defaultComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps, ReactNode } from 'react';
+import { GuideContents } from './guide-contents';
 import * as homeComponents from './home';
+import { PageCard } from './page-card';
 import { ContactLink, FunderLogos } from './shared';
 
 /** Images open full-size when clicked. */
@@ -39,12 +41,29 @@ function KeptTab(props: TabProps) {
   return <Tab keepMounted {...props} />;
 }
 
-/** Every `.mdx` page can use these without importing them. They don't work in `.md` pages. */
+/** A YouTube video. The `id` is the last part of its address. */
+function YouTube({ id, title }: { id: string; title: string }) {
+  return (
+    <iframe
+      src={`https://www.youtube.com/embed/${id}`}
+      title={title}
+      loading="lazy"
+      allow="clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allowFullScreen
+    />
+  );
+}
+
+/** Pages can use these without importing them. */
 export const pageComponents = {
   ...defaultComponents,
   ...homeComponents,
   ContactLink,
   FunderLogos,
+  GuideContents,
+  Card: PageCard,
+  YouTube,
   img: PageImage,
   CardAction,
   Tab: KeptTab,

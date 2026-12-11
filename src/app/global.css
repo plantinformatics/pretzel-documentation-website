@@ -31,7 +31,7 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-/* video embeds pasted from YouTube have a fixed size */
+/* videos fill the width of the page */
 .prose iframe {
   width: 100%;
   height: auto;
