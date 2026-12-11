@@ -18,3 +18,9 @@ export function useMovedHeadings(moved: Record<string, string>) {
     return () => window.removeEventListener('hashchange', follow);
   }, []);
 }
+
+/** Headings that have all moved off this page. */
+export function MovedHeadings({ moved }: { moved: Record<string, string> }) {
+  useMovedHeadings(moved);
+  return Object.keys(moved).map((id) => <span key={id} id={id} />);
+}

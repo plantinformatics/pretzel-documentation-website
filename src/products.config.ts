@@ -6,6 +6,10 @@ export interface Product {
   description: string;
   /** its home page in the documentation */
   home: string;
+  /** what it helps people find out, on the Plantinformatics page */
+  question: string;
+  /** its picture on the Plantinformatics page */
+  screenshot: { src: string; alt: string; width: number; height: number };
   /** any icon from https://lucide.dev/icons */
   icon: LucideIcon;
   /** for the icon, and for links and highlights on the product's pages */
@@ -29,6 +33,13 @@ export const products: (Product | ComingSoonProduct)[] = [
     name: 'Genolink',
     description: 'Link passport and genotype data',
     home: '/Genolink/',
+    question: 'Which accessions match what I need, and what are their genotypes?',
+    screenshot: {
+      src: 'https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/passport-filters-wheat-crop.png',
+      alt: 'Genolink showing a list of wheat accessions',
+      width: 1912,
+      height: 943,
+    },
     icon: Link2,
     color: { light: 'hsl(190, 90%, 26%)', dark: 'hsl(180, 60%, 58%)' },
     app: 'https://genolink.plantinformatics.io/',
@@ -39,6 +50,13 @@ export const products: (Product | ComingSoonProduct)[] = [
     name: 'Pretzel',
     description: 'Explore and connect genomics data',
     home: '/Pretzel/',
+    question: 'How do genomes, genetic maps, QTLs and genotypes line up?',
+    screenshot: {
+      src: 'https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/shared/yr34-yr48-haplotype-matches-chr5a.png',
+      alt: 'Pretzel showing chromosome 5A alignments beside a colour-coded genotype table',
+      width: 1437,
+      height: 923,
+    },
     icon: Dna,
     color: { light: 'hsl(17, 100%, 36%)', dark: 'hsl(20, 100%, 63%)' },
     app: 'https://agg.plantinformatics.io/',
@@ -48,6 +66,13 @@ export const products: (Product | ComingSoonProduct)[] = [
     name: 'Fairybread',
     description: 'Explore diversity in crop collections',
     home: '/Fairybread/',
+    question: 'How do the genotypes in a crop collection relate to each other?',
+    screenshot: {
+      src: 'https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/fairybread/user-guide/wheat-plot-and-table.png',
+      alt: 'Fairybread showing a plot of wheat coloured by region, above a table of passport data',
+      width: 2880,
+      height: 1800,
+    },
     icon: ChartScatter,
     color: { light: 'hsl(265, 60%, 45%)', dark: 'hsl(265, 85%, 78%)' },
     app: 'https://fairybread.plantinformatics.io/',

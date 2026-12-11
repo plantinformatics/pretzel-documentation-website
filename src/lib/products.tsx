@@ -2,12 +2,12 @@ import type * as PageTree from 'fumadocs-core/page-tree';
 import { getLayoutTabs, type LayoutTab } from 'fumadocs-ui/layouts/shared';
 import { products, type ComingSoonProduct, type Product } from '@/products.config';
 
-const available = products.filter((product): product is Product => !('comingSoon' in product));
+export const available = products.filter((product): product is Product => !('comingSoon' in product));
 const upcoming = products.filter(
   (product): product is ComingSoonProduct => 'comingSoon' in product,
 );
 
-const colorVariable = (product: Product) => `--${product.name.toLowerCase()}-color`;
+export const colorVariable = (product: Product) => `--${product.name.toLowerCase()}-color`;
 
 /** The product whose pages are in a folder, or the main product. */
 export function findProduct(folder?: string): Product {
