@@ -1,7 +1,6 @@
 import { remarkDirectiveAdmonition } from 'fumadocs-core/mdx-plugins/remark-directive-admonition';
 import { createHeadingSlug, remarkPageTitle } from './heading-slug.mjs';
 import { calloutTypes, remarkBlockDirectives, remarkCallouts } from './remark-callouts.mjs';
-import { rehypeHtml } from './rehype-html.mjs';
 import { rehypeMediaSize } from './rehype-media-size.mjs';
 
 /**
@@ -25,6 +24,6 @@ export function createMarkdownOptions({ media }) {
       [remarkDirectiveAdmonition, { types: calloutTypes }],
       ...defaults,
     ],
-    rehypePlugins: (defaults) => [rehypeHtml, [rehypeMediaSize, { media }], ...defaults],
+    rehypePlugins: (defaults) => [[rehypeMediaSize, { media }], ...defaults],
   };
 }

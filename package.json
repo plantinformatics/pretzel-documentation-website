@@ -22,7 +22,6 @@
     "fumadocs-core": "16.20.2",
     "fumadocs-mdx": "16.1.0",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.2",
-    "hast-util-raw": "^9.2.2",
     "lucide-react": "^1.87.0",
     "mdast-util-directive": "^3.2.1",
     "micromark-extension-directive": "^4.0.0",

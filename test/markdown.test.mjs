@@ -1,3 +1,4 @@
+import { globSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { evaluate } from '@mdx-js/mdx';
@@ -10,9 +11,9 @@ import { createMarkdownOptions } from '../src/markdown/options.mjs';
 const media = { 'https://store.example/images/a.png': { width: 640, height: 480 } };
 
 /** Render a page the way the site does, with stand-ins for the UI components. */
-async function render(source, { format = 'md', title } = {}) {
+async function render(source, { title } = {}) {
   const options = await applyMdxPreset(createMarkdownOptions({ media }))();
-  const { default: Content } = await evaluate({ value: source, data: { frontmatter: { title } } }, { ...options, ...runtime, format });
+  const { default: Content } = await evaluate({ value: source, data: { frontmatter: { title } } }, { ...options, ...runtime, format: 'mdx' });
   const tag = (name) => {
     const Stub = (props) => createElement(name, { 'data-type': props.type }, props.children);
     return Stub;
@@ -60,18 +61,6 @@ test('repeated headings are numbered the MkDocs way', async () => {
   assert.match(html, /id="view-results".*id="view-results_1".*id="view-results_2"/s);
 });
 
-test('raw HTML in a plain Markdown page is rendered', async () => {
-  const html = await render('Go to <a href="https://x.org" target="_blank">x</a> now.\n\n<iframe src="https://www.youtube.com/embed/1" allowfullscreen></iframe>');
-  assert.match(html, /<a href="https:\/\/x\.org" target="_blank">x<\/a> now/);
-  assert.match(html, /<iframe src="https:\/\/www\.youtube\.com\/embed\/1" allowfullscreen=""><\/iframe>/i);
-});
-
-test('raw HTML does not break callouts or code titles on the same page', async () => {
-  const html = await render('a<br>b\n\n:::note\n\nhi\n\n:::\n\n```text title="Sample names"\nX\n```');
-  assert.match(html, /<aside/);
-  assert.match(html, /title="Sample names"/);
-});
-
 test('a managed image gets its dimensions so the page does not jump while loading', async () => {
   const html = await render('![A](https://store.example/images/a.png)');
   assert.match(html, /width="640" height="480"|height="480".*width="640"/);
@@ -83,4 +72,8 @@ test('a code block in an unfamiliar language still renders', async () => {
 
 test('a heading that repeats the page title is numbered after it', async () => {
   assert.match(await render('## Setup\n', { title: 'Setup' }), /id="setup_1"/);
+});
+
+test('every page is .mdx, because components do not work in .md pages', () => {
+  assert.deepEqual(globSync('content/docs/**/*.md'), []);
 });

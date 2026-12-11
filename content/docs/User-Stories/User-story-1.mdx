@@ -16,11 +16,11 @@ Overview of Key Steps To Visualise Results in Pretzel
 
 6. Examine PGRs from the AGG using the identified marker(s) to identify PGRs likely carrying the PSbMV resistance allele
 
-<!-- 
+{/* 
 Removed this video tutorial because the ways to access the datasets have changed.
 ## Video tutorial
 
-<iframe width="1020" height="630" src="https://www.youtube.com/embed/7bd6uX_NvZw?si=lrJGFGMdBA3akTV9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+<YouTube id="7bd6uX_NvZw" title="YouTube video player" /> */}
 
 ## Step by step instructions with screenshots
 
@@ -30,19 +30,27 @@ To quickly filter for all datasets used for this user story use the catagory dro
 
 In the 'Explorer' tab and Datasets box find
 
-    Field pea PSbMV QTL mapped in Kaspa x Yarrum
+```
+Field pea PSbMV QTL mapped in Kaspa x Yarrum
+```
 and select
 
-    Ps VI
+```
+Ps VI
+```
 ![The field pea PSbMV QTL dataset expanded in the Explorer tab, with the pointer on the button that loads Ps VI](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-ps-vi-qtl.png)
 
 
 In the same 'Explorer' tab and Datasets box find
 
-    Field pea genetic map SNP markers anchored to genome assembly (Cameor v1)
+```
+Field pea genetic map SNP markers anchored to genome assembly (Cameor v1)
+```
 and select 
 
-    chr1LG6
+```
+chr1LG6
+```
 ![The anchored SNP markers dataset expanded with chr1LG6 highlighted, beside the Ps VI axis and its three QTL boxes](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-anchored-snp-markers.png)
 
 ![Green lines join the Kaspa x Yarrum Ps VI axis to assembly chr1LG6, many crossing because the two run in opposite directions](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/genetic-map-aligned-to-assembly.png)
@@ -50,7 +58,9 @@ and select
 
 In the centre view click on the title of the axis at the top
 
-    Kaspa x Yarrum : Ps IV
+```
+Kaspa x Yarrum : Ps IV
+```
 This will bring up the axis title menu on screen. Click the middle button to invert the orientation of the axis
 ![The axis title menu open over the Kaspa x Yarrum Ps VI axis, with the middle button that inverts the axis highlighted](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/axis-menu-invert-button.png)
 To close this box press the top right "x" button 
@@ -65,7 +75,9 @@ An arrow should appear on left of the axis and click the arrow to bring the up n
 ### (Optional) Resize the display
 Navigate to the 'View' tab, scroll down till you find the slider titled 'Outside Axis Margin' and reduce this value to increase the distance between axes in the visualisation
 
-    Outside Axis Margin
+```
+Outside Axis Margin
+```
 ![The Outside Axis Margin slider highlighted in the View tab; the QTL is now labelled PSbMV_Y on the Ps VI axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/outside-axis-margin-slider.png)
 
 ### Displaying features within the axis
@@ -76,23 +88,31 @@ In the centre view click on the title of the right axis at the top to bring up t
 ### Load KASP marker positions in the genome assembly
 In the 'Explorer' tab and Datasets box find
 
-    Field pea KASP markers for PSbMV (Swisher 2020)
+```
+Field pea KASP markers for PSbMV (Swisher 2020)
+```
 and select 
 
-    chr1LG6
+```
+chr1LG6
+```
 ![The KASP markers dataset loaded for chr1LG6, with the marker position highlighted near the bottom of the split assembly axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-kasp-marker-positions.png)
 
 ### Locate sbm-1 gene in genome assembly using BLAST search
 Navigate to 'Search' tab, scroll down to DNA Sequence Blast Search and input the following text into the search box
 
-    >AY423375.2
-    GGAGAAAGAAACCGAGAGAGAGCAAAAATGGTTGTAGAAGAAACCCCCAAATCCATCATCACCGACGATCAAATCACAACAAACCCTAATCGCGTTATCGAAGACGACAACAATCTTGAAGAAGGAGAGATCCTCGATGAAGACGATTCCTCCGCCACTTCCAAACCCGTCGTCCACCAACCTCACCTCCTCGAGAATTCTTGGACTTTCTGGTTTGATACCCCCGCAGCAAAATCCAAACAAGCCGCTTGGGGTAGCTCAATGCGACCCATCTACACTTTCTCCACTGTTGAAGAGTTTTGGAGCATTTACAATAACATTCATCATCCTGGTAAGTTGGCTGTGGGAGCAGATTTCTATTGTTTCAAGCATAAAATTGAACCTAAATGGGAGGATCCCATTTGTGCTAATGGTGGGAAATGGACTGCGAACTATCCGAAGGGAAAATCTGATACCAGTTGGTTATACACGTTGTTGGCAATGATTGGAGAACAATTTGATCATGGAGATGAAATTTGCGGAGCGGTTGTGAATGTAAGGGGTAGGGCTGAGAAGATTTCTATTTGGACTAAGAATGCTTCAAATGAAGCTGCTCAGGTGAGCATTGGAAAACAGTGGAAGGAGTTTCTTGATTATAATGAGACCATGGGCTTTATATTTCATGATGATGCAAGGAAACTCGACAGAAATGCTAAAAACAAATATGTTGTGTGAACTGTATTGCGTTCTTACATGGTAGCAAACTAGCAATTGCATGAGATGCCTCTCCGATATTCAACATGTTGCTTAATGCTTTCTAAGCCTTTTAAATCTCGTATTGAGTAGTATTTCCAGATTTGTGTGCGGATAATCTTTTGACTGTAGACGATGTTTCATCAATAATAGAGTGATTTAGTCAAAAAAAAAA
+```
+>AY423375.2
+GGAGAAAGAAACCGAGAGAGAGCAAAAATGGTTGTAGAAGAAACCCCCAAATCCATCATCACCGACGATCAAATCACAACAAACCCTAATCGCGTTATCGAAGACGACAACAATCTTGAAGAAGGAGAGATCCTCGATGAAGACGATTCCTCCGCCACTTCCAAACCCGTCGTCCACCAACCTCACCTCCTCGAGAATTCTTGGACTTTCTGGTTTGATACCCCCGCAGCAAAATCCAAACAAGCCGCTTGGGGTAGCTCAATGCGACCCATCTACACTTTCTCCACTGTTGAAGAGTTTTGGAGCATTTACAATAACATTCATCATCCTGGTAAGTTGGCTGTGGGAGCAGATTTCTATTGTTTCAAGCATAAAATTGAACCTAAATGGGAGGATCCCATTTGTGCTAATGGTGGGAAATGGACTGCGAACTATCCGAAGGGAAAATCTGATACCAGTTGGTTATACACGTTGTTGGCAATGATTGGAGAACAATTTGATCATGGAGATGAAATTTGCGGAGCGGTTGTGAATGTAAGGGGTAGGGCTGAGAAGATTTCTATTTGGACTAAGAATGCTTCAAATGAAGCTGCTCAGGTGAGCATTGGAAAACAGTGGAAGGAGTTTCTTGATTATAATGAGACCATGGGCTTTATATTTCATGATGATGCAAGGAAACTCGACAGAAATGCTAAAAACAAATATGTTGTGTGAACTGTATTGCGTTCTTACATGGTAGCAAACTAGCAATTGCATGAGATGCCTCTCCGATATTCAACATGTTGCTTAATGCTTTCTAAGCCTTTTAAATCTCGTATTGAGTAGTATTTCCAGATTTGTGTGCGGATAATCTTTTGACTGTAGACGATGTTTCATCAATAATAGAGTGATTTAGTCAAAAAAAAAA
+```
 
 ![The sbm-1 sequence pasted into the DNA Sequence Blast Search box in the Search tab](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-sequence-input.png)
 
 Scroll down even further and select
 
-    Field pea reference genome (Cameor v1)
+```
+Field pea reference genome (Cameor v1)
+```
 
 ![The Reference to search drop-down list open, offering the field pea reference genome Cameor v1](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/blast-reference-genome-list.png)
 
@@ -122,11 +142,15 @@ Use Pretzel's zoom functions [Zooming the axis](../Basic-Functions/Axis-Title-me
 
 In the Explorer tab, find
 
-    Field pea reference genome annotation (Cameor v1)
+```
+Field pea reference genome annotation (Cameor v1)
+```
 
 and select
 
-    chr1LG6
+```
+chr1LG6
+```
 
 ![The reference genome annotation dataset expanded in the Explorer tab, with the button that loads chr1LG6 highlighted](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-gene-annotation.png)
 
@@ -134,11 +158,15 @@ and select
 
 In the Explorer tab, find
 
-    Field pea WGS genotype data for resistant and susceptible accessions
+```
+Field pea WGS genotype data for resistant and susceptible accessions
+```
 
 and select
 
-    chr1LG6
+```
+chr1LG6
+```
 
 ![The gene annotation shown as purple bars inside the chr1LG6 axis, one of them overlapping the BLAST hits](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/gene-annotation-track.png)
 
@@ -174,11 +202,15 @@ Click on the ALT column in line with the KASP marker (the dark purple square in 
 
 In the Explorer tab, find
 
-    Field pea AGG 30K genotype data sample
+```
+Field pea AGG 30K genotype data sample
+```
 
 and select
 
-    chr1LG6
+```
+chr1LG6
+```
 
 ![The AGG 30K genotype dataset loaded for chr1LG6, with its single SNP in the region highlighted inside the axis](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/user-stories/user-story-1/load-30k-array-dataset.png)
 

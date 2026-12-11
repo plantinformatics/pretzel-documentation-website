@@ -31,7 +31,7 @@ The Pretzel app's help icons link to particular pages and headings, so those lin
 
 ## Consequences
 
-- Writers can edit in plain `.md` files. Developers look after the `.mdx` pages: the home page, workshops and pages with tabs.
+- Writers edit pages in the browser. Pages were first a mix of `.md` and `.mdx`, but [are now all `.mdx`](0002-mdx-pages.md).
 - Writers need help from someone with Vercel access to publish a new image.
 - Pages contain Blob URLs, so leaving Vercel would mean rewriting them. A script could do this.
 - Heading links deliberately follow the same rule as Python-Markdown, which MkDocs used, so that old links keep working.

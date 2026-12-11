@@ -5,10 +5,10 @@ You can do everything here in your web browser, with a GitHub account.
 ## Edit a page
 
 1. Find the page in [`content/docs`](https://github.com/plantinformatics/pretzel-documentation-website/tree/main/content/docs) and choose the pencil icon (**Edit this file**). The folders match the page's address on the site.
-2. Make your changes. Pages are written in Markdown.
+2. Make your changes. Pages are written in Markdown, with a few [extras](#special-characters).
 3. Choose **Commit changes** and follow the prompts to open a pull request.
 
-Please leave files ending in `.mdx` to the developers. Ask them if one needs changing.
+Leave any lines with tags such as `<Cards>` as they are, unless you know how they work.
 
 ## Preview and publish
 
@@ -19,7 +19,7 @@ To publish, you need one approval and passing checks. Merge the pull request and
 ## Add a page
 
 1. In `content/docs`, open the folder for the section and choose **Add file**, then **Create new file**.
-2. Name it with hyphens instead of spaces, such as `Marker-search.md`. The file name becomes the page's address.
+2. Name it with hyphens instead of spaces, such as `Marker-search.mdx`. The file name becomes the page's address.
 3. Start the file with a title, then write the page. Use `##` for its main headings.
 
    ```md
@@ -32,7 +32,7 @@ To publish, you need one approval and passing checks. Merge the pull request and
    ## Before you start
    ```
 
-4. In the same folder, open `meta.json` and add the file name, without `.md`, where you want it in the menu. If you skip this, the page appears where the list has `"..."`.
+4. In the same folder, open `meta.json` and add the file name, without `.mdx`, where you want it in the menu. If you skip this, the page appears where the list has `"..."`.
 
 ## Callouts
 
@@ -50,7 +50,7 @@ You can use `note`, `info`, `tip`, `warning`, `danger` or `success`. The title i
 
 ## Code and sample data
 
-Put three backticks before and after. A language and a title are optional.
+Put three backticks before and after. Indenting the lines doesn't work. A language and a title are optional.
 
 ````md
 ```text title="Feature names"
@@ -59,12 +59,18 @@ marker_2
 ```
 ````
 
+## Special characters
+
+The symbols `<`, `{` and `}` have a special meaning. To show one as it is, put a `\` before it, such as `\<`. You don't need to inside code.
+
+To hide a note to other writers, use `{/* a note */}`.
+
 ## Links
 
 Link to another page by its file name. To link to a heading, add `#` and the heading in lowercase with hyphens.
 
 ```md
-[Search tab](Search-tab.md)
+[Search tab](Search-tab.mdx)
 [Split axis](../Basic-Functions/Axis-Title-menu-layout.mdx#split-axis)
 ```
 
@@ -80,10 +86,10 @@ Link to another page by its file name. To link to a heading, add `#` and the hea
 
 ## YouTube videos
 
-On YouTube choose **Share**, then **Embed**, and paste the code on its own line. Make sure it has a useful `title`:
+Use the last part of the video's address, after `v=`, as its `id`. Give it a useful `title`:
 
-```html
-<iframe width="1020" height="630" src="https://www.youtube.com/embed/VIDEO_ID" title="How to search for a marker" allowfullscreen></iframe>
+```mdx
+<YouTube id="Eg2wYKHsvN4" title="How to search for a marker" />
 ```
 
 ## Renaming pages and headings
