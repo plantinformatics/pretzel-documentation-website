@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import { globSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { blocks, type Field, type Values } from '../src/builder/blocks';
+import { compilePage } from '../src/builder/compile';
+import { padBlock, toggleLines } from '../src/builder/insert';
+import { githubUrl, joinPage, splitPage, suggestFileName } from '../src/builder/page-file';
+import { pageComponents } from '../src/components/mdx';
+
+const components = Object.keys(pageComponents);
+const pages = globSync('content/docs/**/*.mdx').map((path) => [path, readFileSync(path, 'utf8')]);
+const check = (body: string) => compilePage({ title: 'Test', body }, components);
+
+/** The problems with a page, with where they are. */
+async function problems(body: string) {
+  return (await check(body)).problems.map(({ line, message }) => `${line}: ${message}`).join('\n');
+}
+
+function findBlock(name: string) {
+  const block = blocks.find((block) => block.name === name);
+  assert.ok(block, name);
+  return block;
+}
+
+test('every published page can be opened in the builder', async () => {
+  for (const [path, text] of pages) {
+    const { title, body } = splitPage(text);
+    const preview = await compilePage({ title, body }, components);
+    assert.deepEqual({ path, ...preview, code: undefined }, { path, code: undefined, problems: [], warnings: [] });
+  }
+});
+
+test('opening and saving a page changes nothing', () => {
+  for (const [path, text] of pages) {
+    assert.equal(joinPage(splitPage(text)).trim(), text.trim().replace(/^(---\n[\s\S]*?\n---)\n+/, '$1\n\n'), path);
+  }
+});
+
+test('changing the title keeps the other settings', () => {
+  const page = splitPage("---\ntitle: 'It''s old'\nfull: true\n---\n\nText\n");
+  assert.equal(page.title, "It's old");
+  assert.equal(joinPage({ ...page, title: 'New: "$&"' }), '---\ntitle: "New: \\"$&\\""\nfull: true\n---\n\nText\n');
+});
+
+test('a new page gets a title', () => {
+  assert.equal(joinPage({ title: 'A', settings: '', body: 'B' }), '---\ntitle: "A"\n---\n\nB\n');
+});
+
+test('every block in the menu works, including with symbols in its text', async () => {
+  const fill = (fields: Field[], text: string): Values =>
+    Object.fromEntries(
+      fields.map(({ name, type, choices, initial }) => [
+        name,
+        choices ? Object.keys(choices)[0] : type === 'number' ? '2' : type === 'icon' ? 'book' : (type === 'page' || type === 'image' || type === 'file') ? '/Pretzel/' : (initial ?? text),
+      ]),
+    );
+  for (const block of blocks) {
+    for (const text of ['Plain', 'A "quoted" & [bracketed] title']) {
+      const items = Array.from({ length: block.items?.start ?? 0 }, () => fill(block.items!.fields, text));
+      const body = `Before\n\n${block.write(fill(block.fields, text), items)}\n\nAfter`;
+      assert.equal(await problems(body), '', `${block.name}:\n${body}`);
+    }
+  }
+});
+
+test('a video link becomes its id', () => {
+  const write = (link: string) => findBlock('Video').write({ link, title: 'T' }, []);
+  const video = '<YouTube id="Eg2wYKHsvN4" title="T" />';
+  assert.equal(write('https://www.youtube.com/watch?v=Eg2wYKHsvN4&t=3'), video);
+  assert.equal(write('https://youtu.be/Eg2wYKHsvN4?si=abc'), video);
+});
+
+test('mistakes are explained, with their line', async () => {
+  assert.match(await problems('Fine\n\nSet {x} here'), /^3: Curly brackets/);
+  assert.match(await problems('Open { here'), /^1: Curly brackets/);
+  assert.equal(await problems('P < 0.05'), '');
+  assert.match(await problems('if x <5'), /^1: There’s a </);
+  assert.match(await problems('<!-- note -->'), /^1: There’s a </);
+  assert.match(await problems('<Cards>\n\ntext'), /<Cards> is never closed/);
+  assert.match(await problems('text\n\n</Cards>'), /^3: .*closing tag/);
+  assert.match(await problems('<Cardz />'), /^1: There’s no block called <Cardz>/);
+  assert.match(await problems('import things from here'), /^1: Lines can’t start/);
+  assert.match(await problems('<Card title="a />'), /mistake in a tag/);
+});
+
+test('code never reaches the preview', async () => {
+  for (const body of [
+    'export const a = alert(1)',
+    '{alert(1)}',
+    '<Card title={alert(1)} />',
+    '<Card {...window} />',
+    '<Card title={`${alert(1)}`} />',
+    '<Card title={[...window]} />',
+    '<Card title={{ [alert(1)]: 1 }} />',
+    '<a onClick="alert(1)">x</a>',
+    '<script>alert(1)</script>',
+    '<iframe src="https://example.com" />',
+    '<include>../../package.json</include>',
+  ]) {
+    const { code, problems } = await check(body);
+    assert.equal(code, undefined, body);
+    assert.notEqual(problems.length, 0, body);
+  }
+});
+
+test('hidden notes and code samples can contain anything', async () => {
+  assert.equal(await problems('{/* {a} <b> */}\n\n`{a} <b>`\n\n```js\nimport a;\n{a}\n```'), '');
+});
+
+test('an image that is not in our store is a warning', async () => {
+  const { code, warnings } = await check('Text\n\n![A](https://github.com/user-attachments/assets/1)');
+  assert.ok(code);
+  assert.equal(warnings[0].line, 3);
+});
+
+test('file names and GitHub links follow our conventions', () => {
+  assert.equal(suggestFileName(' What’s a marker? (new) '), 'Whats-a-marker-new');
+  assert.match(githubUrl({ path: '', folder: 'Use-Cases', fileName: 'A' }, 'main'), /\/new\/main\/content\/docs\/Use-Cases\?filename=A\.mdx$/);
+  assert.match(githubUrl({ path: 'Use-Cases/A.mdx', folder: '', fileName: '' }, 'docs/x'), /\/edit\/docs\/x\/content\/docs\/Use-Cases\/A\.mdx$/);
+});
+
+test('blocks get blank lines around them', () => {
+  assert.equal(padBlock('', 'X', ''), 'X\n');
+  assert.equal(padBlock('a', 'X', 'b'), '\n\nX\n\n');
+  assert.equal(padBlock('a\n', 'X', '\nb'), '\nX\n');
+  assert.equal(padBlock('a\n\n', 'X', '\n\nb'), 'X');
+});
+
+test('list buttons turn lists on and off', () => {
+  assert.equal(toggleLines('a\nb', (i) => `${i + 1}. `, /^\d+\. /), '1. a\n2. b');
+  assert.equal(toggleLines('1. a\n2. b', (i) => `${i + 1}. `, /^\d+\. /), 'a\nb');
+});

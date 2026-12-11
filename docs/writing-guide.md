@@ -2,13 +2,17 @@
 
 You can do everything here in your web browser, with a GitHub account.
 
-## Edit a page
+## Write or edit a page
 
-1. Find the page in [`content/docs`](https://github.com/plantinformatics/pretzel-documentation-website/tree/main/content/docs) and choose the pencil icon (**Edit this file**). The folders match the page's address on the site.
-2. Make your changes. Pages are written in Markdown, with a few [extras](#special-characters).
-3. Choose **Commit changes** and follow the prompts to open a pull request.
+The easiest way is the [page builder](https://docs.plantinformatics.io/builder/). It shows how your page will look as you type, and points out mistakes.
 
-Leave any lines with tags such as `<Cards>` as they are, unless you know how they work.
+1. Choose a page to edit, or **New page**.
+2. Make your changes. Pages are written in Markdown, and the buttons add images, cards, tabs and other blocks for you.
+3. Choose **Publish** and follow the steps to open a pull request on GitHub.
+
+Your draft stays in your browser until you discard it or open another page. Leave any lines with tags such as `<Cards>` as they are, unless you know how they work.
+
+You can also edit a page on GitHub: find it in [`content/docs`](https://github.com/plantinformatics/pretzel-documentation-website/tree/main/content/docs), choose the pencil icon (**Edit this file**), then **Commit changes**.
 
 ## Preview and publish
 
@@ -16,23 +20,19 @@ Each pull request gets a **Vercel preview link**. Open it to see your changes on
 
 To publish, you need one approval and passing checks. Merge the pull request and the live site updates by itself. If a check fails and you aren't sure why, ask in the pull request.
 
-## Add a page
+## Where a new page goes
 
-1. In `content/docs`, open the folder for the section and choose **Add file**, then **Create new file**.
-2. Name it with hyphens instead of spaces, such as `Marker-search.mdx`. The file name becomes the page's address.
-3. Start the file with a title, then write the page. Use `##` for its main headings.
+- **Address:** comes from its section and file name. Use hyphens instead of spaces, such as `Marker-search`.
+- **Menu:** open `meta.json` in the same folder, and add the file name, without `.mdx`, where you want it. If you skip this, the page appears where the list has `"..."`.
+- **Title:** goes at the top of the file. The page builder adds it for you:
 
-   ```md
-   ---
-   title: Marker search
-   ---
+  ```md
+  ---
+  title: Marker search
+  ---
+  ```
 
-   Use marker search to find...
-
-   ## Before you start
-   ```
-
-4. In the same folder, open `meta.json` and add the file name, without `.mdx`, where you want it in the menu. If you skip this, the page appears where the list has `"..."`.
+Use `##` for the main headings.
 
 ## Callouts
 

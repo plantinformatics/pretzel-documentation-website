@@ -45,6 +45,7 @@ These run on every pull request. Merging to `main` publishes the site.
 | `src/app/`, `src/components/` | The site's layout and components |
 | `src/components/task-finder.tsx` | The tasks on the home page. Add a line when you add a guide. |
 | `src/app/plantinformatics/` | The Plantinformatics landing page |
+| `src/builder/`, `src/components/builder/` | The [page builder](https://docs.plantinformatics.io/builder/). Its Insert buttons are listed in `src/builder/blocks.ts`. |
 | `src/markdown/` | How Markdown becomes pages: callouts, heading links and images |
 | `scripts/`, `test/` | The upload command, checks and tests. `test/previous-site.json` lists the addresses that must keep working. |
 | `docs/` | Notes for people working on the site, including [why we chose Fumadocs, Vercel and Blob](docs/adr/0001-fumadocs-vercel-and-blob.md) |
