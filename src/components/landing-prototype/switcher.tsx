@@ -4,14 +4,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent } from 'react';
 
-export function Switcher({ current, names }: { current: string; names: string[][] }) {
+export function Switcher({ current, names, path = '/' }: { current: string; names: string[][]; path?: string }) {
   const router = useRouter();
   const index = names.findIndex(([key]) => key === current);
 
   const go = useEffectEvent((step: number) => move(step));
   function move(step: number) {
     const [key] = names[(index + step + names.length) % names.length];
-    router.replace(`/?variant=${key}`);
+    router.replace(`${path}?variant=${key}`);
   }
 
   useEffect(() => {

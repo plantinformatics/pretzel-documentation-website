@@ -16,7 +16,16 @@ export function generateMetadata(): Metadata {
  * The AGG Strategic Partnership's page. Its contents are in `content/docs/strategic-partnership.mdx`.
  * It isn't one of our products, so it has no sidebar, and only people given its address find it.
  */
-export default async function Page() {
+export default async function Page({ searchParams }: PageProps<'/strategic-partnership'>) {
+  // PROTOTYPE: compare layouts at ?variant=A to E, in development and Vercel previews
+  if (process.env.NODE_ENV !== 'production' || process.env.VERCEL_ENV === 'preview') {
+    const { variant } = await searchParams;
+    if (typeof variant === 'string') {
+      const { StrategicPartnershipPrototype } = await import('@/components/strategic-partnership-prototype');
+      return <StrategicPartnershipPrototype variant={variant} />;
+    }
+  }
+
   const page = findPage();
   const { toc } = await page.data.load();
   const sections = toc.filter(({ depth }) => depth === 2);
