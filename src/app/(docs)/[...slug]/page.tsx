@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation';
 import { PageContent } from '@/components/page-content';
 import { PageFeedback } from '@/components/page-feedback';
 import { ProductHighlight } from '@/lib/products';
-import { source } from '@/lib/source';
+import { source, standalonePages } from '@/lib/source';
 import { slugify } from '@/markdown/heading-slug.mjs';
 
 type Props = PageProps<'/[...slug]'>;
@@ -36,8 +36,8 @@ export default async function Page(props: Props) {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  // the site's home page has its own layout, in src/app/page.tsx
-  return source.generateParams().filter(({ slug }) => slug.length > 0);
+  // these have their own layouts, in src/app/page.tsx and src/app/strategic-partnership/page.tsx
+  return source.generateParams().filter(({ slug }) => slug.length > 0 && !standalonePages.has(slug.join('/')));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
