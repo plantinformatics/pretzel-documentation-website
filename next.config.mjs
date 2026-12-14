@@ -1,4 +1,5 @@
 import { createMDX } from 'fumadocs-mdx/next';
+import { hostRedirects, hostRewrites } from './hosts.mjs';
 import { redirects } from './redirects.mjs';
 
 const withMDX = createMDX();
@@ -11,7 +12,9 @@ const config = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'kyn4xxfhnpebbs3t.public.blob.vercel-storage.com' }],
   },
-  redirects: () => redirects,
+  // other domains go first, so their old addresses are sent straight to the docs site
+  redirects: () => [...hostRedirects, ...redirects],
+  rewrites: () => ({ beforeFiles: hostRewrites }),
 };
 
 export default withMDX(config);
