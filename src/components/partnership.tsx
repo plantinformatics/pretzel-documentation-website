@@ -2,7 +2,7 @@
  * The building blocks of the Strategic Partnership's page, `content/docs/strategic-partnership.mdx`.
  * The words and pictures stay in the page, so the builder can edit them. These only lay them out.
  */
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FolderGit2 } from 'lucide-react';
 import { Children, type CSSProperties, isValidElement, type ReactNode } from 'react';
 import { colorVariable, findProductByName } from '@/lib/products';
 
@@ -13,9 +13,6 @@ interface Props {
 /** Underlined links, for text outside `.prose`. Not headings, which link to themselves. */
 const links =
   "[&_a:not([href^='#'])]:font-medium [&_a:not([href^='#'])]:underline [&_a:not([href^='#'])]:decoration-fd-primary/50 [&_a:not([href^='#'])]:underline-offset-4 hover:[&_a:not([href^='#'])]:decoration-fd-primary";
-
-/** DOIs in a smaller, fixed-width font, so long ones fit. */
-const dois = "[&_a[href*='doi.org']]:font-mono [&_a[href*='doi.org']]:text-[0.85em] [&_a[href*='doi.org']]:break-all";
 
 /** The title and introduction, on a picture as wide as the screen. */
 export function Banner({ image, alt, children }: Props & { image: string; alt: string }) {
@@ -100,11 +97,25 @@ export function Crops({ children }: Props) {
   return <div className="not-prose mt-8 mb-16 grid gap-4 md:grid-cols-2">{children}</div>;
 }
 
-/** A crop's releases. Start each one with its date in bold, which goes on a line of its own. */
+/**
+ * A crop's releases, as a timeline. Start each one with its date in bold.
+ * Its links are DOIs: give each one the DOI itself as its text, such as `10.7910/DVN/CRSI0B`.
+ */
 export function Crop({ children }: Props) {
   return (
     <article
-      className={`rounded-xl border bg-fd-card p-5 text-sm ${links} ${dois} [&_h3]:text-lg [&_h3]:font-semibold [&>p]:mt-1 [&>p]:text-fd-muted-foreground [&>ul]:mt-4 [&>ul]:space-y-3 [&>ul>li]:border-s-2 [&>ul>li]:border-fd-primary [&>ul>li]:ps-3 [&>ul>li>strong:first-child]:block [&_ul_ul]:mt-2 [&_ul_ul]:list-disc [&_ul_ul]:space-y-1 [&_ul_ul]:ps-5`}
+      className={[
+        'rounded-2xl border bg-fd-card p-6 text-sm',
+        '[&_h3]:text-xl [&_h3]:font-semibold [&>p]:mt-1.5 [&>p]:text-fd-muted-foreground',
+        // a line down the side, with a dot for each release
+        '[&>ul]:mt-6 [&>ul]:ms-1 [&>ul]:space-y-6 [&>ul]:border-s-2 [&>ul]:border-fd-primary/20',
+        "[&>ul>li]:relative [&>ul>li]:ps-6 [&>ul>li]:before:absolute [&>ul>li]:before:-start-[7px] [&>ul>li]:before:top-1 [&>ul>li]:before:size-3 [&>ul>li]:before:rounded-full [&>ul>li]:before:border-2 [&>ul>li]:before:border-fd-card [&>ul>li]:before:bg-fd-primary [&>ul>li]:before:content-['']",
+        '[&>ul>li>strong:first-child]:mb-1 [&>ul>li>strong:first-child]:block [&>ul>li>strong:first-child]:text-xs [&>ul>li>strong:first-child]:font-semibold [&>ul>li>strong:first-child]:tracking-wide [&>ul>li>strong:first-child]:text-fd-primary [&>ul>li>strong:first-child]:uppercase',
+        // the datasets of a release, each in a box of its own
+        '[&_ul_ul]:mt-3 [&_ul_ul]:space-y-2 [&_ul_ul>li]:rounded-lg [&_ul_ul>li]:bg-fd-muted [&_ul_ul>li]:p-3',
+        // a DOI on a line of its own, as a button
+        "[&_li_a]:mt-2 [&_li_a]:flex [&_li_a]:w-fit [&_li_a]:items-center [&_li_a]:gap-2 [&_li_a]:rounded-md [&_li_a]:border [&_li_a]:bg-fd-background [&_li_a]:px-2 [&_li_a]:py-1 [&_li_a]:font-mono [&_li_a]:text-xs [&_li_a]:transition-colors hover:[&_li_a]:border-fd-primary hover:[&_li_a]:text-fd-primary [&_li_a]:before:font-sans [&_li_a]:before:text-[0.65rem] [&_li_a]:before:font-semibold [&_li_a]:before:text-fd-muted-foreground [&_li_a]:before:content-['DOI'] [&_li_a]:after:content-['↗']",
+      ].join(' ')}
     >
       {children}
     </article>
@@ -117,28 +128,58 @@ export function Tools({ children }: Props) {
 }
 
 /**
- * A tool, with its picture on top and a link to it at the bottom.
- * Our products, such as Pretzel, take their colour from `src/products.config.ts`.
+ * A tool, with its picture on top and links to it at the bottom, styled like the cards on the docs' home page.
+ * Our products, such as Pretzel, take their colour and icon from `src/products.config.ts`, and link to their docs.
+ * Other tools are grey, and their `href` is their code on GitHub.
  */
 export function Tool({ href, children }: Props & { href: string }) {
   // its heading is its name
-  const name = Children.toArray(children).find(isValidElement<{ children?: ReactNode }>)?.props.children;
+  const all = Children.toArray(children);
+  const heading = all.find(isValidElement<{ children?: ReactNode }>);
+  const rest = all.filter((child) => child !== heading);
+  const name = heading?.props.children;
   const product = typeof name === 'string' ? findProductByName(name) : undefined;
+  const color = product ? `var(${colorVariable(product)})` : 'var(--color-fd-muted-foreground)';
 
   return (
     <article
-      style={product ? ({ '--tool': `var(${colorVariable(product)})` } as CSSProperties) : undefined}
-      className={`group/tool flex flex-col gap-3 overflow-hidden rounded-xl border bg-fd-card p-5 text-sm ${links} [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-(--tool,inherit) [&_h4]:font-semibold [&>p:has(img)]:order-first [&>p:has(img)]:-mx-5 [&>p:has(img)]:-mt-5 [&_img]:aspect-[16/10] [&_img]:w-full [&_img]:rounded-none [&_img]:border-b [&_img]:object-cover [&_img]:object-top`}
+      style={{ '--tool': color } as CSSProperties}
+      className={[
+        'group/tool relative flex flex-col overflow-hidden rounded-2xl border bg-fd-card p-5 text-sm transition-colors hover:border-(--tool)',
+        links,
+        '[&_h3]:text-xl [&_h3]:font-semibold [&>p:not(:has(img))]:text-fd-muted-foreground [&>p:not(:has(img))]:mt-2',
+        // the picture, on a tint of the tool's colour
+        '[&>p:has(img)]:order-first [&>p:has(img)]:-mx-5 [&>p:has(img)]:-mt-5 [&>p:has(img)]:mb-5 [&>p:has(img)]:bg-(--tool)/10 [&>p:has(img)]:px-5 [&>p:has(img)]:pt-5',
+        '[&_img]:aspect-[16/9] [&_img]:w-full [&_img]:rounded-t-lg [&_img]:rounded-b-none [&_img]:border [&_img]:border-b-0 [&_img]:object-cover [&_img]:object-top',
+      ].join(' ')}
     >
-      {/* a pattern, for tools without a picture */}
-      <div
-        className="order-first -mx-5 -mt-5 aspect-[16/10] border-b group-has-[img]/tool:hidden"
-        style={{ background: 'repeating-linear-gradient(135deg, var(--color-fd-muted) 0 12px, transparent 12px 24px)' }}
-      />
-      {children}
-      <a href={href} className="mt-auto inline-flex items-center gap-1 !no-underline">
-        {href.replace(/^https:\/\/|\/$/g, '')} <ArrowUpRight className="size-4" aria-hidden />
-      </a>
+      {/* for tools without a picture */}
+      <div className="order-first -mx-5 -mt-5 mb-5 flex aspect-[16/9] items-center justify-center bg-(--tool)/10 group-has-[img]/tool:hidden">
+        <FolderGit2 className="size-12 text-(--tool) opacity-60" aria-hidden />
+      </div>
+      <div className="flex items-center gap-2.5">
+        {product && <product.icon className="size-6 shrink-0 text-(--tool)" aria-hidden />}
+        {heading}
+      </div>
+      {rest}
+      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5">
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          className={`inline-flex items-center gap-2 rounded-lg px-4 no-underline! py-2.5 font-medium transition ${
+            product ? 'bg-(--tool) text-fd-background hover:opacity-90' : 'border hover:bg-fd-muted'
+          }`}
+        >
+          {product ? `Open ${product.name}` : 'View on GitHub'}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+        {product && (
+          <a href={product.home} className="inline-flex items-center gap-1.5 font-medium text-(--tool) no-underline! hover:underline!">
+            Read the docs <ArrowRight className="size-4" aria-hidden />
+          </a>
+        )}
+      </div>
     </article>
   );
 }
