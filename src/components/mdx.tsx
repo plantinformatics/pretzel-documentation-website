@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { GuideContents } from './guide-contents';
 import * as homeComponents from './home';
 import { PageCard } from './page-card';
+import * as partnershipComponents from './partnership';
 import { ContactLink, FunderLogos } from './shared';
 import { Task, TaskGroup, Tasks } from './tasks';
 
@@ -60,6 +61,7 @@ function YouTube({ id, title }: { id: string; title: string }) {
 export const pageComponents = {
   ...defaultComponents,
   ...homeComponents,
+  ...partnershipComponents,
   ContactLink,
   FunderLogos,
   GuideContents,

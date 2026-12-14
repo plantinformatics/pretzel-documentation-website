@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageContent } from '@/components/page-content';
-import { Footer, gutter, Header } from '@/components/site-header';
+import { Footer } from '@/components/site-header';
 import { source } from '@/lib/source';
 
 // this page used to be its own site at https://agg.plantinformatics.io/strategic-partnership/
@@ -13,34 +13,17 @@ export function generateMetadata(): Metadata {
 }
 
 /**
- * The AGG Strategic Partnership's page. Its contents are in `content/docs/strategic-partnership.mdx`.
- * It isn't one of our products, so it has no sidebar, and only people given its address find it.
+ * The AGG Strategic Partnership's page. Its contents are in `content/docs/strategic-partnership.mdx`,
+ * laid out by the blocks in `src/components/partnership.tsx`.
+ * It isn't one of our products, so it has no sidebar or search, and only people given its address find it.
  */
-export default async function Page() {
-  const page = findPage();
-  const { toc } = await page.data.load();
-  const sections = toc.filter(({ depth }) => depth === 2);
-
+export default function Page() {
   return (
     <>
-      <Header />
-      <div className={`${gutter} flex-1 gap-12 py-10 md:py-14 xl:grid xl:grid-cols-[minmax(0,1fr)_14rem]`}>
-        <main className="prose max-w-none min-w-0">
-          <PageContent page={page} />
-        </main>
-        <nav aria-label="On this page" className="sticky top-8 self-start text-sm max-xl:hidden">
-          <p className="mb-3 font-medium">On this page</p>
-          <ul className="space-y-2 border-s ps-4 text-fd-muted-foreground">
-            {sections.map(({ url, title }) => (
-              <li key={url}>
-                <a href={url} className="hover:text-fd-foreground">
-                  {title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      {/* everything is in a column, except blocks marked as wide as the screen */}
+      <main className="prose max-w-none flex-1 pb-16 break-words [&>*]:mx-auto [&>*]:max-w-6xl [&>*]:px-6 [&>[data-bleed]]:max-w-none [&>[data-bleed]]:px-0">
+        <PageContent page={findPage()} />
+      </main>
       <Footer />
     </>
   );
