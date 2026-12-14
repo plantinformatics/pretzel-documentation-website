@@ -9,7 +9,14 @@ const findPage = () => source.getPage(['strategic-partnership']) ?? notFound();
 
 export function generateMetadata(): Metadata {
   const { title, description } = findPage().data;
-  return { title, description, alternates: { canonical: '/strategic-partnership/' } };
+  // the page stands on its own domain, so its title leaves off the docs site's name
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: '/strategic-partnership/' },
+    openGraph: { title, description, url: '/strategic-partnership/', siteName: title, type: 'website' },
+    twitter: { card: 'summary_large_image', title, description },
+  };
 }
 
 /**
