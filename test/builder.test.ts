@@ -178,7 +178,10 @@ const suggest = createSuggestions({
     { title: 'Pretzel', url: '/Pretzel/' },
     { title: 'Search for accessions', url: '/Genolink/user-guide/search-accessions/' },
   ],
-  images: ['https://example.com/images/shared/wheat.png'],
+  files: [
+    { name: 'shared/wheat', path: 'images/home/shared/wheat-v2.png' },
+    { name: '2026-abts/manual', path: 'downloads/workshops/2026-abts/manual.pdf' },
+  ],
   components: ['Card', 'Cards'],
   settings: { icon: ['book'] },
   callouts: { note: 'Note' },
@@ -193,11 +196,18 @@ async function suggestions(text: string) {
 
 test('links, images, tags and callouts have suggestions', async () => {
   const search = '/Genolink/user-guide/search-accessions/';
-  assert.equal(await suggestions('[a]('), `: /Pretzel/ ${search}`);
+  assert.equal(await suggestions('[a]('), `: /Pretzel/ ${search} 2026-abts/manual`);
   assert.equal(await suggestions('[a](/Pre'), '/Pre: /Pretzel/');
   assert.equal(await suggestions('[a](accessions'), `accessions: ${search}`);
   assert.equal(await suggestions('<Card title="A" href="/gen'), `/gen: ${search}`);
-  assert.equal(await suggestions('![a](whe'), 'whe: wheat.png');
+  assert.equal(await suggestions('![a](whe'), 'whe: shared/wheat');
+  assert.equal(await suggestions('![a](media:shared/w'), 'media:shared/w: shared/wheat');
+  assert.equal(await suggestions('![a](wheat-v2'), 'wheat-v2: shared/wheat');
+  assert.equal(await suggestions('![a](manual'), null);
+  assert.equal(await suggestions('<Tool name="A" image="'), ': shared/wheat');
+  assert.equal(await suggestions('<Logos src="'), ': shared/wheat');
+  assert.equal(await suggestions('[a](manual'), 'manual: 2026-abts/manual');
+  assert.equal(await suggestions('<Card href="media:2026'), 'media:2026: 2026-abts/manual');
   assert.equal(await suggestions('<Card icon="'), ': book');
   assert.equal(await suggestions('<Ca'), 'Ca: Card Cards');
   assert.equal(await suggestions(':::'), ': note');

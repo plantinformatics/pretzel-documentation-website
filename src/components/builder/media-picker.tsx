@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
+import { mediaAddress, nameIn } from '../../../scripts/lib/media.mjs';
 import { button, input } from './dialog';
 import { useMediaList } from './media-list';
 import { Upload } from './upload';
@@ -10,7 +11,7 @@ interface MediaPickerProps {
   /** the page it's for, in `content/docs` */
   path: string;
   value: string;
-  onChange: (url: string) => void;
+  onChange: (address: string) => void;
 }
 
 /** Upload an image or download, or choose one that's already on the site. */
@@ -23,8 +24,12 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
   useEffect(() => void refresh(), [refresh]);
 
   const folder = kind === 'image' ? 'images/' : 'downloads/';
-  const words = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
-  const found = files?.filter((file) => file.path.startsWith(folder) && words.every((word) => file.path.includes(word))) ?? [];
+  const words = query.toLowerCase().split(/[\s/-]+/).filter(Boolean);
+  const found =
+    files?.filter(({ name, path }) => path.startsWith(folder) && words.every((word) => `${mediaAddress(name)} ${path}`.includes(word))) ?? [];
+  // the address of a file can be pasted instead of its name
+  const chosen = files?.find(({ name, url }) => value === mediaAddress(name) || value.replace(/#.*$/, '') === url);
+  const image = chosen?.url ?? (nameIn(value) === undefined ? value : undefined);
 
   return (
     <div className="flex flex-col gap-2">
@@ -47,13 +52,11 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
       )}
       <div className="h-44 overflow-y-auto rounded-lg border p-1 text-sm">
         {found.map((file) => (
-          <label key={file.address} className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 hover:bg-fd-muted has-checked:bg-fd-primary/10">
-            <input type="radio" name={name} checked={value === file.address} onChange={() => onChange(file.address)} className="mt-1" />
+          <label key={file.name} className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 hover:bg-fd-muted has-checked:bg-fd-primary/10">
+            <input type="radio" name={name} checked={file === chosen} onChange={() => onChange(mediaAddress(file.name))} className="mt-1" />
             <span className="min-w-0 break-words">
-              {file.path.split('/').at(-1)}
-              <span className="block text-xs text-fd-muted-foreground">
-                {file.path.slice(folder.length).split('/').slice(0, -1).join(' / ').replaceAll('-', ' ')}
-              </span>
+              {file.name}
+              <span className="block text-xs text-fd-muted-foreground">{file.path.slice(folder.length)}</span>
             </span>
           </label>
         ))}
@@ -61,16 +64,16 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
           <p className="p-2 text-fd-muted-foreground">{files ? 'Nothing found. Try fewer words.' : 'Loading…'}</p>
         )}
       </div>
-      {kind === 'image' && value && (
+      {kind === 'image' && image && (
         // eslint-disable-next-line @next/next/no-img-element -- only shown while choosing
-        <img src={value} alt="The image you chose" className="max-h-48 rounded-lg border object-contain" />
+        <img src={image} alt="The image you chose" className="max-h-48 rounded-lg border object-contain" />
       )}
       <input
         type="url"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder={kind === 'image' ? 'Or paste the address of an image in our store' : 'Or paste a web address'}
-        aria-label="Web address"
+        placeholder={kind === 'image' ? 'Or type a name, or paste the address of an image in our store' : 'Or type a name, or paste a web address'}
+        aria-label="Name or web address"
         required
         className={input}
       />

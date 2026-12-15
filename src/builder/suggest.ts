@@ -2,12 +2,14 @@
 import { type Completion, type CompletionSource, pickedCompletion, snippetCompletion } from '@codemirror/autocomplete';
 import { syntaxTree } from '@codemirror/language';
 import type { EditorView } from '@codemirror/view';
+import { mediaAddress, nameIn } from '../../scripts/lib/media.mjs';
+import type { ListedFile } from '../media/list-files';
 import type { PageInfo } from './types';
 
 export interface Suggestions {
   pages: Pick<PageInfo, 'title' | 'url'>[];
-  /** addresses of the site's images */
-  images: string[];
+  /** the site's images and downloads */
+  files: Pick<ListedFile, 'name' | 'path'>[];
   components: string[];
   /** choices for a tag's settings, such as `icon` */
   settings: Record<string, string[]>;
@@ -19,21 +21,28 @@ interface Choice extends Completion {
   keywords?: string;
 }
 
-export function createSuggestions({ pages, images, components, settings, callouts }: Suggestions): CompletionSource {
+export function createSuggestions({ pages, files, components, settings, callouts }: Suggestions): CompletionSource {
   const pageChoices = (end: string) =>
     pages.map(({ title, url }): Choice => ({ label: url, detail: title, type: 'page', apply: addUpTo(url, end) }));
-  const imageChoices = (end: string) =>
-    images.map((url): Choice => {
-      const path = new URL(url).pathname.slice(1);
-      return { label: path.split('/').at(-1)!, keywords: path, detail: path.split('/').slice(1, -1).join(' / '), type: 'image', apply: addUpTo(url, end) };
-    });
+  const fileChoices = (folder: string, end: string) =>
+    files
+      .filter(({ path }) => path.startsWith(folder))
+      .map(({ name, path }): Choice => ({
+        label: name,
+        keywords: `${mediaAddress(name)} ${path}`,
+        detail: path.split('.').at(-1)!.toUpperCase(),
+        type: 'file',
+        apply: addUpTo(mediaAddress(name), end),
+      }));
+  const imageChoices = (end: string) => fileChoices('images/', end);
+  const linkChoices = (end: string) => [...pageChoices(end), ...fileChoices('downloads/', end)];
 
   /** What can go at the end of some text, where `typed` is the part to replace. */
   const contexts: [pattern: RegExp, choices: (match: RegExpExecArray) => Choice[]][] = [
     [/!\[[^\]]*\]\((?<typed>[^()\s]*)$/, () => imageChoices(')')],
-    [/\[[^\]]*\]\((?<typed>[^()\s]*)$/, () => pageChoices(')')],
-    [/<\w[^<>]*\shref="(?<typed>[^"\n]*)$/, () => pageChoices('"')],
-    [/<\w[^<>]*\simage="(?<typed>[^"\n]*)$/, () => imageChoices('"')],
+    [/\[[^\]]*\]\((?<typed>[^()\s]*)$/, () => linkChoices(')')],
+    [/<\w[^<>]*\shref="(?<typed>[^"\n]*)$/, () => linkChoices('"')],
+    [/<\w[^<>]*\s(?:image|src)="(?<typed>[^"\n]*)$/, () => imageChoices('"')],
     [
       /<\w[^<>]*\s(?<setting>\w+)="(?<typed>[^"\n]*)$/,
       ({ groups }) => (settings[groups!.setting] ?? []).map((name) => ({ label: name, apply: addUpTo(name, '"') })),
@@ -72,7 +81,8 @@ function findChoices(choices: Choice[], typed: string): Choice[] {
     const text = `${label} ${detail} ${keywords}`.toLowerCase();
     return words.every((word) => text.includes(word));
   });
-  const starts = ({ label }: Choice) => Number(label.toLowerCase().startsWith(query));
+  const start = nameIn(query) ?? query;
+  const starts = ({ label }: Choice) => Number(label.toLowerCase().startsWith(start));
   return matches.sort((a, b) => starts(b) - starts(a)).slice(0, 100);
 }
 

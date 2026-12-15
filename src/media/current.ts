@@ -8,7 +8,7 @@ export async function fetchRegistry(): Promise<Registry> {
   try {
     if (process.env.BLOB_READ_WRITE_TOKEN) return await loadRegistry();
 
-    const response = await fetch(site, { cache: 'no-store' });
+    const response = await fetch(site, { cache: 'no-store', signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`${site} answered ${response.status}`);
     return await response.json();
   } catch (error) {
@@ -25,10 +25,10 @@ let kept: { registry: Promise<Registry>; at: number } | undefined;
 /** A list from the last 30 seconds, or a newer one if any of these names isn't in it. */
 export async function recentRegistry(names: string[]): Promise<Registry> {
   if (kept && Date.now() - kept.at < keepFor) {
-    const { registry, at } = kept;
+    const { registry } = kept;
     const { files } = await registry;
-    // a name that's still missing a moment later doesn't exist, so don't ask each time
-    if (Date.now() - at < 2_000 || names.every((name) => Object.hasOwn(files, name))) return registry;
+    // a missing name may have been uploaded since, however recent this list is
+    if (names.every((name) => Object.hasOwn(files, name))) return registry;
   }
 
   const latest = { registry: fetchRegistry(), at: Date.now() };

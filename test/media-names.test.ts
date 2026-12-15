@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import { compilePage } from '../src/builder/compile';
 import { pageComponents } from '../src/components/mdx';
 import { findStrayMedia } from '../scripts/lib/find-media.mjs';
+import { recentRegistry } from '../src/media/current';
+import { listFiles } from '../src/media/list-files';
 import type { Registry } from '../src/media/types';
 
 const photo = 'https://store.example/images/photo-v2.png';
@@ -35,6 +37,7 @@ test('names work wherever a page can use an image or file', async () => {
     ['<Tool name="A" image="media:page/photo" />', photo],
     ['<Logos src={"media:page/photo"} alt="A" />', photo],
     ['<Tool items={[{ image: "media:page/photo" }]} />', photo],
+    ['<img srcSet="media:page/photo 1x, media:page/photo 2x" />', `${photo} 1x, ${photo} 2x`],
     ['| A |\n| --- |\n| ![A](media:page/photo) |', photo],
   ]) {
     const { code, problems } = await check(body);
@@ -66,4 +69,33 @@ test('without the list, only pages that use names have a problem', async () => {
   const offline = (body: string) => compilePage({ title: 'Test', body }, Object.keys(pageComponents));
   assert.deepEqual((await offline('Text')).problems, []);
   assert.match((await offline('Text\n\n![A](media:page/photo)')).problems[0].message, /list of images and files couldn’t be loaded/);
+});
+
+test('a file uploaded a moment after the list was loaded is found', async (context) => {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const realFetch = globalThis.fetch;
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  context.after(() => {
+    if (token) process.env.BLOB_READ_WRITE_TOKEN = token;
+    globalThis.fetch = realFetch;
+  });
+  const files: Registry['files'] = { 'page/old': { versions: [{ url: manual }] } };
+  let loads = 0;
+  globalThis.fetch = Object.assign(async () => (loads++, Response.json({ files })), { preconnect() {} });
+
+  await recentRegistry(['page/old']);
+  await recentRegistry(['page/old']);
+  assert.equal(loads, 1);
+
+  files['page/new'] = { versions: [{ url: photo }] };
+  assert.ok((await recentRegistry(['page/new'])).files['page/new']);
+  assert.equal(loads, 2);
+});
+
+test('the files to choose from have a name and their current address', () => {
+  const files = listFiles(registry);
+  assert.deepEqual(files, [
+    { name: 'page/manual', url: manual, path: 'downloads/manual.pdf' },
+    { name: 'page/photo', url: photo, path: 'images/photo-v2.png' },
+  ]);
 });

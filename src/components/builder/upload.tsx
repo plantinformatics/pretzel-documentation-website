@@ -6,7 +6,7 @@ import { type KeyboardEvent, useId, useRef, useState } from 'react';
 import { extensionOf, suggestUploadName, type UploadKind, uploadLimits, uploadPath, uploadTypes } from '@/builder/upload';
 import { addressOf } from '@/media/list-files';
 import type { FileVersion } from '@/media/types';
-import { pathProblem } from '../../../scripts/lib/media.mjs';
+import { mediaAddress, pathProblem } from '../../../scripts/lib/media.mjs';
 import { button, input, primaryButton } from './dialog';
 
 interface UploadProps {
@@ -65,8 +65,7 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
       });
       setFile(undefined);
       // first, as using the file closes this, and a problem couldn't be shown or fixed
-      await addToList({ path, url, ...size });
-      onUpload(addressOf({ url, ...size }));
+      if (!(await addToList({ path, url, ...size }))) onUpload(addressOf({ url, ...size }));
     } catch (error) {
       setMessage(explain(error));
     } finally {
@@ -74,16 +73,20 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
     }
   }
 
-  /** The file can be used without this, but nobody could find it in the search. */
+  /** Use the file by its name. It can be used without this, but only by its address, and nobody could find it in the search. */
   async function addToList(uploaded: { path: string } & FileVersion) {
     const { path, width, height } = uploaded;
     setMessage('Uploaded. Adding it to the search…');
-    const added = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
-      .then(({ ok }) => ok)
-      .catch(() => false);
-    setUnlisted(added ? undefined : uploaded);
-    setMessage(added ? 'Uploaded.' : 'Uploaded, and you can use it here. It couldn’t be added to the search, so others won’t find it yet.');
-    if (added) onListed();
+    const name = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
+      .then(async (response): Promise<string | undefined> => (response.ok ? (await response.json()).name : undefined))
+      .catch(() => undefined);
+    setUnlisted(name ? undefined : uploaded);
+    setMessage(name ? 'Uploaded.' : 'Uploaded, and you can use it here. It couldn’t be added to the search, so others won’t find it yet.');
+    if (!name) return false;
+
+    onUpload(mediaAddress(name));
+    onListed();
+    return true;
   }
 
   /** Enter uploads the file, rather than inserting the block. */

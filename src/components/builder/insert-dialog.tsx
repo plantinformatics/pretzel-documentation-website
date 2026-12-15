@@ -42,7 +42,7 @@ export function InsertDialog({ block, pages, path, selection, onInsert, onClose 
   }
 
   function setPart(id: number, name: string, value: string) {
-    setParts(parts.map((part) => (part.id === id ? { id, values: { ...part.values, [name]: value } } : part)));
+    setParts((parts) => parts.map((part) => (part.id === id ? { id, values: { ...part.values, [name]: value } } : part)));
   }
 
   return (
@@ -50,7 +50,7 @@ export function InsertDialog({ block, pages, path, selection, onInsert, onClose 
       <form onSubmit={submit} className="flex flex-col gap-5">
         <p className="text-sm text-fd-muted-foreground">{block.description}</p>
 
-        <Fields fields={fields} values={values} pages={pages} path={path} onChange={(name, value) => setValues({ ...values, [name]: value })} />
+        <Fields fields={fields} values={values} pages={pages} path={path} onChange={(name, value) => setValues((values) => ({ ...values, [name]: value }))} />
 
         {parts.map(({ id, values }, index) => (
           <fieldset key={id} className="flex flex-col gap-4 rounded-lg border p-4">

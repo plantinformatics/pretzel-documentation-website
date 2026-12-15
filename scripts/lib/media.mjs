@@ -3,6 +3,9 @@ export const storeHost = 'kyn4xxfhnpebbs3t.public.blob.vercel-storage.com';
 /** A file's address, from its path in our store. */
 export const storeAddress = (path) => `https://${storeHost}/${path}`;
 
+/** What to put in a page to use a file, from its name in the list. */
+export const mediaAddress = (name) => `media:${name}`;
+
 /** The name in an address such as `media:search-tab/search-results`. Other addresses don't have one. */
 export const nameIn = (url) => (url.startsWith('media:') ? url.slice('media:'.length) : undefined);
 

@@ -26,7 +26,7 @@ for await (const file of glob('content/docs/**/*.{md,mdx}')) {
 
 if (count > 0) {
   console.error(`\n${count} problems. Images and downloads have to be in our store.`);
-  console.error('See "Images" in docs/writing-guide.md.');
+  console.error('See "Images and downloads" in docs/writing-guide.md.');
   process.exitCode = 1;
 } else {
   console.log('Every image and download is in our store.');

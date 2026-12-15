@@ -18,6 +18,7 @@ A few people write pages, and they rarely upload at the same moment.
 - To save, write the next number without allowing overwrites. If someone else took that number first, load their list, make the change again and retry.
 - Each file has a permanent name, such as `search-tab/search-results`, and one or more versions. It can have an expiry date.
 - `/api/media/` gives the current list, without caching. Previews and the live site share it.
+- Pages can use a name instead of an address, such as `media:search-tab/search-results`. Each build looks up the current address and size, so readers don't depend on the list.
 - The store is public, so the list never contains people's names.
 
 Until the first save, the list is made from `media.json`.
@@ -37,4 +38,6 @@ We would move to Postgres if we needed to know who changed a file, or had many p
 - Nothing new to set up: it uses the Blob store and token we already have.
 - Every save keeps a full copy of the list. These are small, and show what changed.
 - Finding the current list means listing the numbered files, which needs the store's token. Everything else should read `/api/media/`.
+- A build can't finish if a page uses names and the list can't be loaded. Builds without the token, such as the checks on GitHub, read it from the live site.
+- Turbopack's cache is off for builds, as it would keep old addresses in pages that haven't changed.
 - `media.json` stays for now, because existing pages get their image sizes from it. `bun run upload` adds to both.

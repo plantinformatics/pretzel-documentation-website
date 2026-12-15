@@ -77,6 +77,14 @@ export function findMedia(tree) {
     if (nameIn(url) !== undefined || url.match(fileHosts) || (isImage && !/^(?:https?:)?\/\//i.test(url))) add(url, line, isImage, replace);
   };
 
+  // each part is changed separately, so the others have to be kept
+  const addSet = (srcset, line, replace) => {
+    const parts = srcset.split(',').map((part) => part.trim().split(/\s+/));
+    for (const part of parts) {
+      if (part[0]) add(part[0], line, true, (address) => replace(((part[0] = address), parts.map((part) => part.join(' ')).join(', '))));
+    }
+  };
+
   const pictured = new Set();
   visit(tree, 'imageReference', ({ identifier }) => void pictured.add(identifier));
 
@@ -100,7 +108,8 @@ export function findMedia(tree) {
         const line = attribute.position?.start.line ?? node.position?.start.line;
         for (const [name, value, replace] of settings(attribute)) {
           if (imageSettings.includes(name.toLowerCase())) {
-            for (const url of name.toLowerCase() === 'srcset' ? addresses(value) : [value]) add(url, line, true, replace);
+            if (name.toLowerCase() !== 'srcset') add(value, line, true, replace);
+            else addSet(value, line, replace);
           } else if (name === 'href') {
             addLink(value, line, replace);
           } else if (/^media:\S+$/.test(value) || value.match(fileHosts) || /^(?:(?:\w+:)?\/\/|\.{0,2}\/)\S*$/.test(value) && imageName.test(value)) {
@@ -136,6 +145,3 @@ function settings(attribute) {
   };
   return inside(name, value.data?.estree?.body[0]?.expression);
 }
-
-/** The addresses in a `srcset`, such as `small.png 1x, large.png 2x`. */
-const addresses = (srcset) => srcset.split(',').map((part) => part.trim().split(/\s+/)[0]).filter(Boolean);
