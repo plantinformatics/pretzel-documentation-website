@@ -7,12 +7,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { createMarkdownOptions } from '../src/markdown/options.mjs';
+import { storeHost } from '../scripts/lib/media.mjs';
 
-const media = { 'https://store.example/images/a.png': { width: 640, height: 480 } };
+const files = { 'page/a': { versions: [{ url: 'https://store.example/images/a.png', width: 640, height: 480 }] } };
 
 /** Render a page the way the site does, with stand-ins for the UI components. */
 async function render(source, { title } = {}) {
-  const options = await applyMdxPreset(createMarkdownOptions({ media, loadRegistry: async () => ({ files: {} }) }))();
+  const options = await applyMdxPreset(createMarkdownOptions({ loadRegistry: async () => ({ files }) }))();
   const { default: Content } = await evaluate({ value: source, data: { frontmatter: { title } } }, { ...options, ...runtime, format: 'mdx' });
   const tag = (name) => {
     const Stub = (props) => createElement(name, { 'data-type': props.type }, props.children);
@@ -62,8 +63,12 @@ test('repeated headings are numbered the MkDocs way', async () => {
 });
 
 test('a managed image gets its dimensions so the page does not jump while loading', async () => {
-  const html = await render('![A](https://store.example/images/a.png)');
+  const html = await render('![A](media:page/a)');
   assert.match(html, /width="640" height="480"|height="480".*width="640"/);
+});
+
+test('an address in our store stops the build, rather than losing the size of its image', async () => {
+  await assert.rejects(render(`![A](https://${storeHost}/images/shared/a.png#640x480)`), /isn’t in our list/);
 });
 
 test('a code block in an unfamiliar language still renders', async () => {

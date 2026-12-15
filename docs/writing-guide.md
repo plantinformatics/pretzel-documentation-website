@@ -94,7 +94,7 @@ Every image and file on the site has a permanent name. To use one, put `media:` 
 
 The page builder adds names for you. It also suggests them as you type a link or image, so you can search by typing part of a name. If a name doesn't exist, the page builder and the checks on your pull request show which line it's on.
 
-Full addresses from our file store still work. If one ends in numbers, such as `#1200x800`, keep them. They are the image's size.
+A name is the only way to use one of our files. An older draft may have a full address from our file store instead. The page builder and the checks show which name to use.
 
 Images from other sites stop the page being published, so upload a copy instead. You can still link to a PDF on another site, such as a journal paper.
 
@@ -132,7 +132,7 @@ Then, on the pull request's branch:
    ```
 
 2. Paste the Markdown it prints into the page, and describe the image.
-3. Commit the page **and `media.json`**. Run `bun run check:media` to check you got everything.
+3. Commit the page. Run `bun run check:media` to check you got everything.
 
 Where files go:
 
@@ -148,4 +148,4 @@ Where files go:
 
 Use lowercase words joined with hyphens. Describe what the image shows, without numbers for order: `search-results.png`, not `image-3.png`.
 
-Never replace a file, because browsers keep the old one for 30 days. Upload it as `search-results-v2.png` and change the link.
+Never replace a file, because browsers keep the old one for 30 days. Upload it as `search-results-v2.png` and use its new name in the page.

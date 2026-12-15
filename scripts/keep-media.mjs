@@ -6,15 +6,15 @@ import { glob, readFile } from 'node:fs/promises';
 import { findBuild, keepFiles } from '../src/media/keep.ts';
 import { siteMedia } from '../src/media/site-media.ts';
 import { findPageMedia } from './lib/find-media.mjs';
-import { nameIn, storeHost } from './lib/media.mjs';
+import { nameIn } from './lib/media.mjs';
 
 const build = findBuild(process.env);
 if (build) {
   const used = [...siteMedia];
   for await (const file of glob('content/docs/**/*.{md,mdx}')) {
     for (const { url } of findPageMedia(await readFile(file, 'utf8'))) {
-      // anything else is another site's, which the build refuses
-      if (nameIn(url) !== undefined || url.includes(storeHost)) used.push(url.split(/[?#]/)[0]);
+      // the build refuses anything else
+      if (nameIn(url) !== undefined) used.push(url);
     }
   }
 

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { compilePage } from '../src/builder/compile';
 import { pageComponents } from '../src/components/mdx';
 import { findStrayMedia } from '../scripts/lib/find-media.mjs';
+import { storeHost } from '../scripts/lib/media.mjs';
 import { recentRegistry } from '../src/media/current';
 import { listFiles } from '../src/media/list-files';
 import type { Registry } from '../src/media/types';
@@ -60,15 +61,30 @@ test('a name that does not exist is explained, with its line', async () => {
   assert.match(await problems('![A](media:constructor)'), /no image or file/);
 });
 
+test('an address in our store is refused, with the name to use', async () => {
+  const address = (path: string) => `https://${storeHost}/images/shared/${path}`;
+  const list: Registry = { files: { 'shared/results': { versions: [{ url: address('results.png') }, { url: address('results-v2.png') }] } } };
+
+  for (const url of [address('results-v2.png'), address('results.png'), address('results.png#1200x800'), `${address('results.png')}?download=1`]) {
+    const message = `3: Use media:shared/results instead of this address: ${url}`;
+    assert.equal(await problems(`Text\n\n![A](${url})`, list), message);
+    assert.equal(await problems(`Text\n\n[A](${url})`, list), message);
+    assert.equal(await problems(`Text\n\n<Tool name="A" image="${url}" />`, list), message);
+  }
+  assert.match(await problems(`![A](${address('other.png')}#4x3)`, list), /^1: This address isn’t in our list.*upload it.*or choose one/);
+});
+
 test('the GitHub check finds names that do not exist', () => {
-  const found = findStrayMedia('![A](media:page/photo) ![B](media:page/b)', {}, registry.files);
+  const found = findStrayMedia('![A](media:page/photo) ![B](media:page/b)', registry.files);
   assert.deepEqual(found.map(({ url }) => url), ['media:page/b']);
 });
 
-test('without the list, only pages that use names have a problem', async () => {
+test('without the list, only pages that use our files have a problem', async () => {
   const offline = (body: string) => compilePage({ title: 'Test', body }, Object.keys(pageComponents));
   assert.deepEqual((await offline('Text')).problems, []);
-  assert.match((await offline('Text\n\n![A](media:page/photo)')).problems[0].message, /list of images and files couldn’t be loaded/);
+  for (const image of ['media:page/photo', `https://${storeHost}/images/shared/a.png`]) {
+    assert.match((await offline(`Text\n\n![A](${image})`)).problems[0].message, /list of images and files couldn’t be loaded/);
+  }
 });
 
 test('a file uploaded a moment after the list was loaded is found', async (context) => {

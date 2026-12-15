@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { findStrayMedia } from '../scripts/lib/find-media.mjs';
 import { pathProblem, storeHost } from '../scripts/lib/media.mjs';
 
-const media = { 'https://store.example/images/a.png': { width: 1, height: 1 } };
+const ours = `https://${storeHost}/images/shared/a.png`;
+const files = { 'shared/a': { versions: [{ url: ours, width: 1, height: 1 }] } };
 
 test('images and downloads that follow the naming scheme are accepted', () => {
   for (const path of [
@@ -39,10 +40,11 @@ test('paths that break the naming scheme are refused', () => {
 });
 
 /** The addresses that would be refused in a page. */
-const stray = (page) => findStrayMedia(page, media).map(({ url }) => url);
+const stray = (page) => findStrayMedia(page, files).map(({ url }) => url);
 
-test('an image in the media list is fine', () => {
-  assert.deepEqual(stray('![A](https://store.example/images/a.png)'), []);
+test('an image used by its name is fine, but not by its address', () => {
+  assert.deepEqual(stray('![A](media:shared/a)'), []);
+  assert.deepEqual(stray(`![A](${ours})`), [ours]);
 });
 
 test('images from anywhere else are found, however they are written', () => {
@@ -52,7 +54,7 @@ test('images from anywhere else are found, however they are written', () => {
     '![C](./c.png "title")',
     '![D [d] d](d.png)',
     '![E](data:image/png;base64,AAAA)',
-    '![F][f] and <img srcSet="g.png 1x, https://store.example/images/a.png 2x" />',
+    '![F][f] and <img srcSet="g.png 1x, media:shared/a 2x" />',
     '',
     '[f]: https://example.org/f',
   ].join('\n');
@@ -79,7 +81,7 @@ test('images in component settings are found', () => {
 
 test('each one is found with its line, below the settings at the top', () => {
   const page = '---\ntitle: A\n---\n\nText\nand ![A](a.png)\n\n<Tool\n  name="A"\n  image="b.png"\n/>\n';
-  assert.deepEqual(findStrayMedia(page, media), [
+  assert.deepEqual(findStrayMedia(page, files), [
     { url: 'a.png', line: 6, isImage: true },
     { url: 'b.png', line: 10, isImage: true },
   ]);
@@ -97,8 +99,7 @@ test('files left on the old hosts are found', () => {
 });
 
 test('every address in a srcset is checked, with or without spaces', () => {
-  const ours = `https://${storeHost}/images/shared/a.png`;
-  assert.deepEqual(stray(`<img srcSet="${ours} 1x,b.png 2x" />`), ['b.png']);
+  assert.deepEqual(stray('<img srcSet="media:shared/a 1x,b.png 2x" />'), ['b.png']);
 });
 
 test('links to images on other sites are ordinary links', () => {
@@ -130,10 +131,5 @@ test('ordinary links, videos, hidden notes and code samples are ignored', () => 
 
 test('another Vercel Blob store is refused, even with a good name', () => {
   const url = 'https://abc.public.blob.vercel-storage.com/downloads/upload-templates/x.xlsx';
-  assert.deepEqual(stray(`[X](${url})`), [url]);
-});
-
-test('a file in our store that breaks the naming scheme is refused', () => {
-  const url = `https://${storeHost}/other/x.xlsx`;
   assert.deepEqual(stray(`[X](${url})`), [url]);
 });

@@ -30,9 +30,25 @@ These run on every pull request. Merging to `main` publishes the site.
 | `bun run lint` | Code style and common mistakes |
 | `bun run types:check` | TypeScript types |
 | `bun run test` | How we handle Markdown, and that the checks below work |
-| `bun run check:media` | Images and downloads are in our Vercel Blob store, and their names exist |
+| `bun run check:media` | Images and downloads are used by name, and their names exist |
 | `bun run build` | The site builds |
 | `bun run check:urls` | Old addresses, old headings and links between pages work. Build first. |
+
+## Files that the site uses
+
+Images and downloads can be set to be deleted on a date. Before each build on Vercel, `scripts/keep-media.mjs` protects the ones that the site uses:
+
+| Build | What happens |
+| --- | --- |
+| Preview | Files that have an expiry are kept for at least 30 more days. Permanent files aren't changed. |
+| Live site | Every version of each file becomes permanent, and stays that way even if it's removed from its page. |
+| Your computer, or the checks on GitHub | Nothing changes. |
+
+On Vercel, the build fails if a file is missing or can't be kept, and the live site stays as it was. If the message is about a problem with the store, try the build again.
+
+- **Files used in code:** if you use one outside `content/docs/`, add it to `src/media/site-media.ts`. A test checks this.
+- **Vercel settings:** "Automatically expose System Environment Variables" must stay on, as it's how a build knows it's on Vercel.
+- **Pull requests from forks:** Vercel waits for someone on our team to approve the build. Until then nothing protects the files, so they may be deleted during the review and need uploading again. An approved build probably gets our store's token, which can change or delete every file on the live site. **Read all the code in the pull request before you approve it.**
 
 ## Where things are
 
@@ -40,13 +56,12 @@ These run on every pull request. Merging to `main` publishes the site.
 | --- | --- |
 | `content/docs/` | The pages. Each folder's `meta.json` sets the menu order. |
 | `archive/` | Old pages, kept but not published |
-| `media.json` | Uploaded images and downloads, with image sizes. Updated by `bun run upload`. Files uploaded from the page builder are only in [the list in our Blob store](docs/adr/0003-media-list-in-blob.md). |
 | `redirects.mjs` | Old page addresses and where they go now |
 | `src/app/`, `src/components/` | The site's layout and components |
 | `content/docs/index.mdx` | The home page, which the page builder can open. Add a `<Task>` when you add a guide. |
 | `content/docs/strategic-partnership.mdx` | The AGG Strategic Partnership's page, at `/strategic-partnership/` and `strategic-partnership.plantinformatics.io` (see `hosts.mjs`). It isn't in the sidebar or search. Its blocks, such as `<Crop>` and `<Tool>`, are in `src/components/partnership.tsx`. |
 | `src/builder/`, `src/components/builder/` | The [page builder](https://docs.plantinformatics.io/builder/). Its Insert buttons are listed in `src/builder/blocks.ts`. It asks for the password in `UPLOAD_PASSWORD` on Vercel, and stays closed without one. Changing it signs everyone out. `bun run dev` doesn't need it. |
-| `src/media/` | The list of images and downloads. The page builder searches it, and each build uses it to turn names such as `media:search-tab/search-results` into addresses. It's kept in our Blob store, and anyone can read it at `/api/media/`. Without `BLOB_READ_WRITE_TOKEN`, builds and checks read it from the live site. |
+| `src/media/` | The list of images and downloads, with image sizes. The page builder and `bun run upload` add to it. The page builder also searches it, and each build uses it to turn names such as `media:search-tab/search-results` into addresses. It's kept in our Blob store, and anyone can read it at `/api/media/`. Without `BLOB_READ_WRITE_TOKEN`, builds and checks read it from the live site. |
 | `src/markdown/` | How Markdown becomes pages: callouts, heading links and images |
 | `scripts/`, `test/` | The upload command, checks and tests. `test/previous-site.json` lists the addresses that must keep working. |
 | `docs/` | Notes for people working on the site, including [why we chose Fumadocs, Vercel and Blob](docs/adr/0001-fumadocs-vercel-and-blob.md) |

@@ -69,7 +69,7 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
   const gone = new Set<string>();
   const versions = [...names].flatMap((name) => listed[name].versions.map(({ url }) => ({ name, url })));
   await eachSlowly(versions, wait, async ({ name, url }) => {
-    const file = await files.find(url);
+    const file = await retry(wait, () => files.find(url));
     if (file?.expires) expiring.add(name);
     if (file) return;
     gone.add(url);
@@ -115,15 +115,16 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
 /** Make a file last at least 30 more days, unless it's permanent or already will. */
 async function extend(url: string, files: FileStore, now: Date) {
   const enough = new Date(now.getTime() + previewDays * day);
+  const isKept = (file: { expires?: Date } | undefined) => file && (!file.expires || file.expires >= enough);
+
   const before = await files.find(url);
-  if (before && (!before.expires || before.expires >= enough)) return;
-
-  // the store counts whole days from the upload, not from now
-  const age = before ? Math.floor(now.getTime() / day) - Math.floor(before.uploaded.getTime() / day) : 0;
-  if (before) await files.setDays(url, age + previewDays);
-
-  const after = await files.find(url);
-  if (!after || (after.expires && after.expires < enough)) throw new Error(`This file couldn’t be kept for ${previewDays} days: ${url}`);
+  if (isKept(before)) return;
+  if (before) {
+    // the store counts whole days from the upload, not from now
+    const age = Math.floor(now.getTime() / day) - Math.floor(before.uploaded.getTime() / day);
+    await files.setDays(url, age + previewDays);
+  }
+  if (!isKept(await files.find(url))) throw new Error(`This file couldn’t be kept for ${previewDays} days: ${url}`);
 }
 
 async function makePermanent(url: string, files: FileStore) {

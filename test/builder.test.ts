@@ -12,7 +12,7 @@ import { createSuggestions } from '../src/builder/suggest';
 import { suggestUploadName, uploadKind, uploadPath } from '../src/builder/upload';
 import { pageComponents } from '../src/components/mdx';
 import type { Registry } from '../src/media/types';
-import { storeHost } from '../scripts/lib/media.mjs';
+import { mediaAddress, storeHost } from '../scripts/lib/media.mjs';
 
 const components = Object.keys(pageComponents);
 const pages = globSync('content/docs/**/*.mdx').map((path) => [path, readFileSync(path, 'utf8')]);
@@ -24,7 +24,7 @@ const registry: Registry = {
     ),
   ),
 };
-const check = (body: string) => compilePage({ title: 'Test', body }, components);
+const check = (body: string) => compilePage({ title: 'Test', body }, components, registry);
 
 /** The problems with a page, with where they are. */
 async function problems(body: string) {
@@ -66,7 +66,7 @@ test('every block in the menu works, including with symbols in its text', async 
     Object.fromEntries(
       fields.map(({ name, type, choices, initial }) => [
         name,
-        choices ? Object.keys(choices)[0] : type === 'number' ? '2' : type === 'icon' ? 'book' : type === 'image' ? `https://${storeHost}/images/shared/a.png` : type === 'page' || type === 'file' ? '/Pretzel/' : (initial ?? text),
+        choices ? Object.keys(choices)[0] : type === 'number' ? '2' : type === 'icon' ? 'book' : type === 'image' ? Object.keys(registry.files).map(mediaAddress)[0] : type === 'page' || type === 'file' ? '/Pretzel/' : (initial ?? text),
       ]),
     );
   for (const block of blocks) {
@@ -253,12 +253,4 @@ test('only images and documents can be uploaded', () => {
   assert.equal(uploadKind('downloads/shared/a.pdf'), 'file');
   assert.equal(uploadKind('downloads/shared/a.html'), undefined);
   assert.equal(uploadKind('other/a.png'), undefined);
-});
-
-test('an uploaded image gets its size from its address', async () => {
-  const url = `https://${storeHost}/images/shared/a.png`;
-  const { code, problems } = await check(`![A](${url}#120x80)`);
-  assert.deepEqual(problems, []);
-  assert.match(code!, new RegExp(`src: "${url}"`));
-  assert.match(code!, /width: "?120"?,\s*height: "?80"?/);
 });

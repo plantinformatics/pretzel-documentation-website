@@ -2,7 +2,7 @@ import { createProcessor } from '@mdx-js/mdx';
 import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
 import { visit } from 'unist-util-visit';
 import { remarkBlockDirectives } from '../../src/markdown/remark-callouts.mjs';
-import { isUploaded, nameIn } from './media.mjs';
+import { isInStore, mediaAddress, nameIn, storeAddress } from './media.mjs';
 
 // any Blob store, as well as the places files were kept before ours
 const fileHosts =
@@ -16,43 +16,52 @@ const parser = createProcessor({ remarkPlugins: [remarkGfm, remarkBlockDirective
 
 /**
  * @typedef {{ url: string, line?: number, isImage: boolean }} Media
- * @typedef {Record<string, { width?: number, height?: number }>} MediaSizes
  * @typedef {import('../../src/media/types').Registry['files']} Files
  */
 
 /**
- * Images and downloads in a page that aren't in our Blob store, or whose name isn't in the list.
+ * Images and downloads in a page that aren't used by a name in the list.
  *
  * @param {string} page
- * @param {MediaSizes} media
- * @param {Files} [files]
+ * @param {Files} files
  */
-export const findStrayMedia = (page, media, files) => strayMedia(parse(page), media, files);
+export const findStrayMedia = (page, files) => strayMedia(parse(page), files);
 
 /** Every image and download in a page. @param {string} page */
 export const findPageMedia = (page) => listMedia(parse(page));
 
 /**
- * Images and downloads in a page that were uploaded from the page builder.
- *
- * @param {string} page
- * @param {MediaSizes} media
- */
-export const findUploadedMedia = (page, media) =>
-  listMedia(parse(page)).filter(({ url }) => !Object.hasOwn(media, url) && isUploaded(url));
-
-/**
  * The same as `findStrayMedia`, for a page that has already been parsed.
  *
  * @param {import('mdast').Root} tree
- * @param {MediaSizes} media
- * @param {Files} [files]
+ * @param {Files} files
  */
-export const strayMedia = (tree, media, files = {}) =>
-  listMedia(tree).filter(({ url }) => {
-    const name = nameIn(url);
-    return name === undefined ? !Object.hasOwn(media, url) && !isUploaded(url) : !Object.hasOwn(files, name);
-  });
+export const strayMedia = (tree, files) =>
+  listMedia(tree).filter(({ url }) => !Object.hasOwn(files, nameIn(url) ?? ''));
+
+/**
+ * Why a page can't use a name, or an address in our store. It's `undefined` if the name is in the list,
+ * or the address is for another site.
+ *
+ * @param {string} url
+ * @param {Files} files
+ */
+export function mediaProblem(url, files) {
+  const name = nameIn(url);
+  if (name !== undefined) {
+    return Object.hasOwn(files, name)
+      ? undefined
+      : `There’s no image or file called “${name}”. Check its spelling, or find it with the Image or Download button in the page builder.`;
+  }
+  if (!isInStore(url)) return;
+
+  // without endings such as an image's size, which some older drafts have
+  const address = storeAddress(new URL(url, 'https://example.org').pathname.slice(1));
+  const listed = Object.keys(files).find((name) => files[name].versions.some((version) => version.url === address));
+  return listed === undefined
+    ? `This address isn’t in our list of images and files: ${url} – upload it with the Image or Download button in the page builder, or choose one there.`
+    : `Use ${mediaAddress(listed)} instead of this address: ${url}`;
+}
 
 function parse(page) {
   // the settings at the top aren't Markdown, but their lines still count
