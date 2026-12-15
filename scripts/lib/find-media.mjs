@@ -29,6 +29,9 @@ const parser = createProcessor({ remarkPlugins: [remarkGfm, remarkBlockDirective
  */
 export const findStrayMedia = (page, media, files) => strayMedia(parse(page), media, files);
 
+/** Every image and download in a page. @param {string} page */
+export const findPageMedia = (page) => listMedia(parse(page));
+
 /**
  * Images and downloads in a page that were uploaded from the page builder.
  *

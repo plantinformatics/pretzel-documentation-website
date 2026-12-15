@@ -28,16 +28,40 @@ export async function loadRegistry(store: RegistryStore = blobStore): Promise<Re
 
 /** Add an uploaded file to the list, and give its permanent name. */
 export async function addFile(file: FileVersion, store: RegistryStore = blobStore): Promise<string> {
+  let name!: string;
+  await save(({ files }) => {
+    const existing = Object.entries(files).find(([, { versions }]) => versions.some(({ url }) => url === file.url));
+    name = existing?.[0] ?? nameFor(file.url, files);
+    return existing ? files : { ...files, [name]: { versions: [file] } };
+  }, store);
+  return name;
+}
+
+/**
+ * Note when files will be deleted, or that they won't be if there's no date. A file that's
+ * already permanent stays permanent. Nothing is saved if nothing changed.
+ *
+ * @returns the current list
+ */
+export function setExpiries(expiries: Map<string, string | undefined>, store: RegistryStore = blobStore): Promise<Registry> {
+  return save(({ files }) => {
+    const changed = [...expiries].filter(([name, date]) => files[name]?.expires && files[name].expires !== date);
+    if (changed.length === 0) return files;
+    // JSON leaves out an expiry that's undefined
+    return { ...files, ...Object.fromEntries(changed.map(([name, expires]) => [name, { ...files[name], expires }])) };
+  }, store);
+}
+
+/** Save a change to the list, unless it gives back the same files. */
+async function save(change: (registry: Registry) => Registry['files'], store: RegistryStore): Promise<Registry> {
   for (let attempt = 0; attempt < attempts; attempt++) {
     const { number, registry } = await loadLatest(store);
+    const files = change(registry);
+    if (files === registry.files) return registry;
 
-    const existing = Object.entries(registry.files).find(([, { versions }]) => versions.some(({ url }) => url === file.url));
-    if (existing) return existing[0];
-
-    const name = nameFor(file.url, registry.files);
-    const files = { ...registry.files, [name]: { versions: [file] } };
+    const changed = { ...registry, files };
     const path = `${folder}${String(number + 1).padStart(6, '0')}.json`;
-    if (await store.create(path, JSON.stringify({ ...registry, files }))) return name;
+    if (await store.create(path, JSON.stringify(changed))) return changed;
 
     // someone else saved first, so make the change again to their list
     await new Promise((done) => setTimeout(done, Math.random() * 50 * attempt));
