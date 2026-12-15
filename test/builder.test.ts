@@ -215,6 +215,9 @@ test('tabs with the same title are explained, as they stop the page working', as
 
 test('uploads are kept with their page, or shared if it has no folder', () => {
   assert.equal(uploadPath('image', 'Pretzel/Basic-Functions/Search-tab.mdx', 'Search results', 'png'), 'images/basic-functions/search-tab/search-results.png');
+  assert.equal(uploadPath('image', 'Genolink/user-guide/troubleshooting.mdx', 'A', 'png'), 'images/genolink-user-guide/troubleshooting/a.png');
+  assert.equal(uploadPath('image', 'Fairybread/user-guide/troubleshooting.mdx', 'A', 'png'), 'images/fairybread-user-guide/troubleshooting/a.png');
+  assert.equal(uploadPath('image', 'Genolink/index.mdx', 'A', 'png'), 'images/shared/a.png');
   assert.equal(uploadPath('image', 'Genolink/user-guide/index.mdx', 'A', 'png'), 'images/genolink/user-guide/a.png');
   assert.equal(uploadPath('image', 'index.mdx', 'A', 'png'), 'images/shared/a.png');
   assert.equal(uploadPath('file', 'Pretzel/Use-Cases/.mdx', 'A', 'pdf'), 'downloads/pretzel/use-cases/a.pdf');
