@@ -36,7 +36,7 @@ These run on every pull request. Merging to `main` publishes the site.
 
 ## Files that the site uses
 
-Images and downloads can be set to be deleted on a date. Before each build on Vercel, `scripts/keep-media.mjs` protects the ones that the site uses:
+Uploads from the page builder are deleted after 7 days unless something uses them. Files that were in the store before this, and files from `bun run upload`, are permanent. Before each build on Vercel, `scripts/keep-media.mjs` protects the ones that the site uses:
 
 | Build | What happens |
 | --- | --- |

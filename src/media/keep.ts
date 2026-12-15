@@ -4,31 +4,20 @@
  *
  * A mistake here deletes images from the live site, and they can't be brought back. If in doubt, a file is kept.
  */
-import { BlobNotFoundError, head, setTtl } from '@vercel/blob';
 import { nameIn } from '../../scripts/lib/media.mjs';
-import { loadRegistry, type RegistryStore, setExpiries } from './registry';
+import { blobFiles, day, extend, makePermanent } from './files';
+import { loadRegistry, setExpiries, type Stores } from './registry';
 import type { Registry } from './types';
 
-/** The files themselves. The list is kept separately. */
-export interface FileStore {
-  /** When a file was uploaded and when it will be deleted, or `undefined` if it isn't there. */
-  find(url: string): Promise<{ uploaded: Date; expires?: Date } | undefined>;
-  /** Delete a file this many days after its upload, or never if it's `null`. */
-  setDays(url: string, days: number | null): Promise<void>;
-}
-
-interface Stores {
-  files?: FileStore;
-  list?: RegistryStore;
-  now?: Date;
+interface Options extends Stores {
   /** how long to wait between requests, in milliseconds */
   wait?: number;
 }
 
 type Build = 'production' | 'preview';
 
-const day = 24 * 60 * 60 * 1000;
 const previewDays = 30;
+const mayHaveExpired = 'It may have been deleted, because no pull request used it in time. If so, upload it again.';
 
 /**
  * Which kind of Vercel build this is, or `undefined` for a build anywhere else, which mustn't change files.
@@ -49,7 +38,7 @@ export function findBuild({ VERCEL, VERCEL_ENV, VERCEL_URL }: Record<string, str
  * @param used names such as `media:search-tab/search-results`, or addresses in our store
  * @returns the names of the files it changed
  */
-export async function keepFiles(build: Build, used: string[], { files = blobFiles, list, now = new Date(), wait = 200 }: Stores = {}) {
+export async function keepFiles(build: Build, used: string[], { files = blobFiles, list, now = new Date(), wait = 200 }: Options = {}): Promise<string[]> {
   const { files: listed } = await loadRegistry(list);
   const problems: string[] = [];
 
@@ -58,7 +47,7 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
   for (const media of new Set(used)) {
     const name = nameIn(media) ?? Object.keys(listed).find((name) => listed[name].versions.some(({ url }) => url === media));
     if (name === undefined || !Object.hasOwn(listed, name)) {
-      problems.push(`${media} isn’t in the list of images and files`);
+      problems.push(`${media} isn’t in the list of images and files. ${mayHaveExpired}`);
     } else {
       names.add(name);
       needed.add(nameIn(media) === undefined ? media : listed[name].versions.at(-1)!.url);
@@ -73,7 +62,7 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
     if (file?.expires) expiring.add(name);
     if (file) return;
     gone.add(url);
-    if (needed.has(url)) problems.push(`${name} isn’t in our file store: ${url}`);
+    if (needed.has(url)) problems.push(`${name} isn’t in our file store: ${url} – ${mayHaveExpired}`);
     else console.warn(`An old version of ${name} isn’t in our file store: ${url}`);
   });
   if (problems.length > 0) throw new Error(`Some images or files can’t be kept:\n${problems.join('\n')}`);
@@ -90,8 +79,9 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
     return changing;
   }
 
+  const enough = new Date(now.getTime() + previewDays * day);
   const temporary = changing.filter((name) => listed[name].expires);
-  const failure = await eachSlowly(urlsIn(listed, temporary), wait, (url) => extend(url, files, now)).then(
+  const failure = await eachSlowly(urlsIn(listed, temporary), wait, (url) => extend(url, enough, files)).then(
     () => undefined,
     (error) => ({ error }),
   );
@@ -108,29 +98,15 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
     // only permanent if every version is
     expiries.set(name, (dates.at(-1) ?? dates.find(Boolean))?.toISOString());
   });
-  await setExpiries(expiries, list);
+  const saved = await setExpiries(expiries, list);
+
+  // someone may have been replacing a file at the same time, with a version that this hasn't kept, or an earlier date
+  const isKept = (name: string) => {
+    const file = saved[name];
+    return !file?.expires || (new Date(file.expires) >= enough && file.versions.at(-1)!.url === listed[name].versions.at(-1)!.url);
+  };
+  if (!changing.every(isKept)) await keepFiles(build, used, { files, list, now, wait });
   return changing.filter((name) => !expiries.has(name) || expiries.get(name) !== listed[name].expires);
-}
-
-/** Make a file last at least 30 more days, unless it's permanent or already will. */
-async function extend(url: string, files: FileStore, now: Date) {
-  const enough = new Date(now.getTime() + previewDays * day);
-  const isKept = (file: { expires?: Date } | undefined) => file && (!file.expires || file.expires >= enough);
-
-  const before = await files.find(url);
-  if (isKept(before)) return;
-  if (before) {
-    // the store counts whole days from the upload, not from now
-    const age = Math.floor(now.getTime() / day) - Math.floor(before.uploaded.getTime() / day);
-    await files.setDays(url, age + previewDays);
-  }
-  if (!isKept(await files.find(url))) throw new Error(`This file couldn’t be kept for ${previewDays} days: ${url}`);
-}
-
-async function makePermanent(url: string, files: FileStore) {
-  if ((await files.find(url))?.expires) await files.setDays(url, null);
-  const after = await files.find(url);
-  if (!after || after.expires) throw new Error(`This file couldn’t be kept for good: ${url}`);
 }
 
 async function retry<T>(wait: number, action: () => Promise<T>) {
@@ -158,18 +134,3 @@ async function eachSlowly<T>(items: T[], wait: number, action: (item: T) => Prom
 }
 
 const sleep = (time: number) => new Promise((done) => setTimeout(done, time));
-
-const blobFiles: FileStore = {
-  async find(url) {
-    try {
-      const { uploadedAt, expiresAt } = await head(url);
-      return { uploaded: uploadedAt, expires: expiresAt };
-    } catch (error) {
-      if (error instanceof BlobNotFoundError) return;
-      throw error;
-    }
-  },
-  async setDays(url, days) {
-    await setTtl(url, { ttlDays: days });
-  },
-};

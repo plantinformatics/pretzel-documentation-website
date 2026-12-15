@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import { compilePage } from '@/builder/compile';
+import type { Preview } from '@/builder/types';
 import { pageComponents } from '@/components/mdx';
 import { recentRegistry } from '@/media/current';
+import { findExpiring } from '@/media/expiry';
 
 const pageSchema = z.object({ title: z.string().max(500), body: z.string().max(200_000) });
 
@@ -16,5 +18,6 @@ export async function POST(request: Request) {
     console.error(error);
     return undefined;
   });
-  return Response.json(await compilePage(page.data, Object.keys(pageComponents), registry));
+  const preview = await compilePage(page.data, Object.keys(pageComponents), registry);
+  return Response.json({ ...preview, warnings: registry && findExpiring(page.data.body, registry) } satisfies Preview);
 }
