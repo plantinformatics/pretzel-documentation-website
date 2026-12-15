@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import media from '../media.json';
 import { storeHost } from '../scripts/lib/media.mjs';
 import { addFile, loadRegistry, type RegistryStore } from '../src/media/registry';
 
 const address = (path: string) => `https://${storeHost}/${path}`;
 
-/** A store that's slow enough for two people to save at once. */
+/** A store with an empty list, that's slow enough for two people to save at once. */
 function createStore() {
-  const files = new Map<string, string>();
+  const files = new Map([['registry/000001.json', '{"files":{}}']]);
   const pause = () => new Promise((done) => setTimeout(done, 1));
   const store: RegistryStore = {
     async list() {
@@ -29,18 +28,11 @@ function createStore() {
   return { files, store };
 }
 
-test('the first list has every file in media.json, each with its own name', async () => {
-  const { files } = await loadRegistry(createStore().store);
-  const versions = Object.values(files).map(({ versions }) => versions[0]);
-  assert.equal(versions.length, Object.keys(media).length);
-  assert.deepEqual(Object.fromEntries(versions.map(({ url, ...size }) => [url, size])), media);
-});
-
 test('an uploaded file is in the list, named after its page and what it shows', async () => {
   const { files, store } = createStore();
   const name = await addFile({ url: address('images/a-section/new-page/new-results.png'), width: 4, height: 3 }, store);
   assert.equal(name, 'new-page/new-results');
-  assert.deepEqual([...files.keys()], ['registry/000001.json']);
+  assert.deepEqual([...files.keys()], ['registry/000001.json', 'registry/000002.json']);
   assert.deepEqual((await loadRegistry(store)).files[name].versions, [
     { url: address('images/a-section/new-page/new-results.png'), width: 4, height: 3 },
   ]);
@@ -59,7 +51,7 @@ test('adding the same file again changes nothing', async () => {
   const { files, store } = createStore();
   const file = { url: address('images/one/new-page/a.png') };
   assert.equal(await addFile(file, store), await addFile(file, store));
-  assert.equal(files.size, 1);
+  assert.equal(files.size, 2);
 });
 
 test('files saved at the same time are all kept', async () => {
@@ -70,7 +62,7 @@ test('files saved at the same time are all kept', async () => {
   const list = await loadRegistry(store);
   for (const name of names) assert.ok(list.files[name], name);
   assert.equal(new Set(names).size, 5);
-  assert.equal(files.size, 5);
+  assert.equal(files.size, 6);
 });
 
 test('the highest number is the current list, and saving keeps what it does not know about', async () => {
@@ -91,5 +83,13 @@ test('a list that cannot be loaded is an error, not an empty list', async () => 
   const broken = { ...store, list: () => Promise.reject(new Error('offline')) };
   await assert.rejects(loadRegistry(broken), /offline/);
   await assert.rejects(addFile({ url: address('images/one/new-page/a.png') }, broken), /offline/);
+  assert.equal(files.size, 1);
+});
+
+test('a store with no list is an error, as saving an empty one would lose every name', async () => {
+  const { files, store } = createStore();
+  files.clear();
+  await assert.rejects(loadRegistry(store), /no list/);
+  await assert.rejects(addFile({ url: address('images/one/new-page/a.png') }, store), /no list/);
   assert.equal(files.size, 0);
 });

@@ -1,13 +1,10 @@
-import { readFile, writeFile } from 'node:fs/promises';
 import { put } from '@vercel/blob';
 import { imageSize } from 'image-size';
 import { addFile } from '../../src/media/registry.ts';
 import { storeAddress } from './media.mjs';
 
-const listFile = 'media.json';
-
 /**
- * Put a file in the Blob store, and add it to media.json and the list that the page builder searches.
+ * Put a file in the Blob store, and add it to the list. Gives its permanent name.
  *
  * An existing file is never replaced, because browsers keep copies for 30 days.
  */
@@ -22,19 +19,12 @@ export async function store(path, content) {
     allowOverwrite: false,
     multipart: content.length > 5_000_000,
   }).catch(async (error) => {
-    // carry on if this is the same file again, as it may not have reached the lists last time
+    // carry on if this is the same file again, as it may not have reached the list last time
     const existing = await fetch(url);
     if (!existing.ok || !content.equals(Buffer.from(await existing.arrayBuffer()))) throw error;
   });
 
-  const media = JSON.parse(await readFile(listFile, 'utf8'));
-  media[url] = details;
-  const sorted = Object.fromEntries(Object.entries(media).sort(([a], [b]) => (a < b ? -1 : 1)));
-  await writeFile(listFile, `${JSON.stringify(sorted, null, 2)}\n`);
-
-  await addFile({ url, ...details });
-
-  return url;
+  return addFile({ url, ...details });
 }
 
 function dimensions(content) {

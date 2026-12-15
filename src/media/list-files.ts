@@ -1,4 +1,4 @@
-import type { FileVersion, Registry } from './types';
+import type { Registry } from './types';
 
 export interface ListedFile {
   /** its permanent name, such as `search-tab/search-results` */
@@ -17,9 +17,4 @@ export function listFiles({ files }: Registry): ListedFile[] {
       return { name, url, path: new URL(url).pathname.slice(1) };
     })
     .sort((a, b) => (a.path < b.path ? -1 : 1));
-}
-
-/** An address for a file that has no name yet, with an image's size at the end so the page can leave room for it. */
-export function addressOf({ url, width, height }: FileVersion) {
-  return width && height ? `${url}#${width}x${height}` : url;
 }
