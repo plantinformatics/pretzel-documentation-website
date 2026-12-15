@@ -35,7 +35,7 @@ export function usePreview(title: string, body: string) {
         if (preview.code) setContent(draw(preview.code));
       } catch {
         if (request.signal.aborted) return;
-        setPreview({ problems: [{ message: 'The preview isn’t working. Check your internet connection.' }], warnings: [] });
+        setPreview({ problems: [{ message: 'The preview isn’t working. Check your internet connection.' }] });
       }
     }, 400);
 

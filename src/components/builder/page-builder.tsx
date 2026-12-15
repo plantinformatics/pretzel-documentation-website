@@ -257,7 +257,6 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
 
             <div aria-live="polite" className="max-h-48 overflow-y-auto">
               <Problems title="Fix before publishing" problems={problems} onGo={goToLine} className="bg-red-500/10" />
-              <Problems title="Check before publishing" problems={preview?.warnings ?? []} onGo={goToLine} className="bg-yellow-500/10" />
               {changed && <Problems title="Before you publish" problems={missing.map((message) => ({ message }))} onGo={goToLine} className="bg-fd-muted" />}
               {failed && <Problems title="Something went wrong" problems={[{ message: failed }]} onGo={goToLine} className="bg-red-500/10" />}
             </div>

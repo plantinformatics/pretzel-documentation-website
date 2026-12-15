@@ -32,7 +32,7 @@ test('every published page can be opened in the builder', async () => {
   for (const [path, text] of pages) {
     const { title, body } = splitPage(text);
     const preview = await compilePage({ title, body }, components);
-    assert.deepEqual({ path, ...preview, code: undefined }, { path, code: undefined, problems: [], warnings: [] });
+    assert.deepEqual({ path, ...preview, code: undefined }, { path, code: undefined, problems: [] });
   }
 });
 
@@ -57,7 +57,7 @@ test('every block in the menu works, including with symbols in its text', async 
     Object.fromEntries(
       fields.map(({ name, type, choices, initial }) => [
         name,
-        choices ? Object.keys(choices)[0] : type === 'number' ? '2' : type === 'icon' ? 'book' : (type === 'page' || type === 'image' || type === 'file') ? '/Pretzel/' : (initial ?? text),
+        choices ? Object.keys(choices)[0] : type === 'number' ? '2' : type === 'icon' ? 'book' : type === 'image' ? `https://${storeHost}/images/shared/a.png` : type === 'page' || type === 'file' ? '/Pretzel/' : (initial ?? text),
       ]),
     );
   for (const block of blocks) {
@@ -113,10 +113,13 @@ test('hidden notes and code samples can contain anything', async () => {
   assert.equal(await problems('{/* {a} <b> */}\n\n`{a} <b>`\n\n```js\nimport a;\n{a}\n```'), '');
 });
 
-test('an image that is not in our store is a warning', async () => {
-  const { code, warnings } = await check('Text\n\n![A](https://github.com/user-attachments/assets/1)');
-  assert.ok(code);
-  assert.equal(warnings[0].line, 3);
+test('images and files from elsewhere are explained, with their line', async () => {
+  const image = /^3: This image isn’t in our image store.*“Upload an image”/;
+  assert.match(await problems('Text\n\n![A](https://github.com/user-attachments/assets/1)'), image);
+  assert.match(await problems('Text\n\n<img src="https://example.org/a.png" />'), image);
+  assert.match(await problems('Text\n\n<Tool name="A" image="https://example.org/a" />'), image);
+  assert.match(await problems('[A](https://abc.public.blob.vercel-storage.com/downloads/shared/a.pdf)'), /^1: This file isn’t in our file store.*“Upload a file”/);
+  assert.equal(await problems('[Paper](https://journal.example/a.pdf)'), '');
 });
 
 test('file names and GitHub links follow our conventions', () => {
@@ -235,8 +238,8 @@ test('only images and documents can be uploaded', () => {
 
 test('an uploaded image gets its size from its address', async () => {
   const url = `https://${storeHost}/images/shared/a.png`;
-  const { code, warnings } = await check(`![A](${url}#120x80)`);
-  assert.deepEqual(warnings, []);
+  const { code, problems } = await check(`![A](${url}#120x80)`);
+  assert.deepEqual(problems, []);
   assert.match(code!, new RegExp(`src: "${url}"`));
   assert.match(code!, /width: "?120"?,\s*height: "?80"?/);
 });
