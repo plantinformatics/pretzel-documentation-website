@@ -6,6 +6,7 @@ import * as runtime from 'react/jsx-runtime';
 import type { Draft } from '@/builder/page-file';
 import type { Preview } from '@/builder/types';
 import { pageComponents } from '../mdx';
+import { useVisits } from './visits';
 
 const components = {
   ...pageComponents,
@@ -13,10 +14,11 @@ const components = {
   a: (props: ComponentProps<'a'>) => <a {...props} />,
 };
 
-/** Draw a page, shortly after it stops changing. Keeps the last version that worked. */
+/** Draw a page, shortly after it stops changing or someone comes back to it. Keeps the last version that worked. */
 export function usePreview(title: string, body: string) {
   const [preview, setPreview] = useState<Preview>();
   const [content, setContent] = useState<ReactNode>();
+  const visits = useVisits();
 
   useEffect(() => {
     const request = new AbortController();
@@ -43,7 +45,7 @@ export function usePreview(title: string, body: string) {
       clearTimeout(timer);
       request.abort();
     };
-  }, [title, body]);
+  }, [title, body, visits]);
 
   return { preview, content };
 }

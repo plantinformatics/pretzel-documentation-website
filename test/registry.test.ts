@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { storeHost } from '../scripts/lib/media.mjs';
-import { addFile, CannotReplace, loadRegistry, type RegistryStore, replaceFile, restoreVersion } from '../src/media/registry';
+import type { FileStore } from '../src/media/files';
+import * as registry from '../src/media/registry';
+import { CannotSave, loadRegistry, type RegistryStore } from '../src/media/registry';
+import type { FileVersion } from '../src/media/types';
 
 const address = (path: string) => `https://${storeHost}/${path}`;
+
+// every file here is permanent. See `expiry.test.ts` for others.
+const files: FileStore = { find: async () => ({ uploaded: new Date(0) }), setDays: () => Promise.reject(new Error('This shouldn’t change')) };
+const addFile = async (file: FileVersion, list: RegistryStore) => (await registry.addFile(file, { list, files })).name;
+const replaceFile = (name: string, file: FileVersion, list: RegistryStore) => registry.replaceFile(name, file, { list, files });
+const restoreVersion = (name: string, url: string, list: RegistryStore) => registry.restoreVersion(name, url, { list, files });
 
 /** A store with an empty list, that's slow enough for two people to save at once. */
 function createStore() {
@@ -150,7 +159,7 @@ test('a replacement needs a name that exists and the same kind of file', async (
   const saved = files.size;
 
   for (const name of ['new-page/phto', 'constructor']) {
-    await assert.rejects(replaceFile(name, photo('-v2'), store), (error) => error instanceof CannotReplace && error.message.includes(`“${name}”`));
+    await assert.rejects(replaceFile(name, photo('-v2'), store), (error) => error instanceof CannotSave && error.message.includes(`“${name}”`));
   }
   const sheet = { url: address('downloads/one/new-page/manual.xlsx') };
   await assert.rejects(replaceFile(image, sheet, store), /only be replaced with an image/);
@@ -232,9 +241,9 @@ test('no version is lost when people put back and replace the same file at once'
 test('only a version of the same file can be put back', async () => {
   const { files, store, name, other } = await createVersions();
   const saved = files.size;
-  await assert.rejects(restoreVersion(other, photo('').url, store), (error) => error instanceof CannotReplace && /version/.test(error.message));
+  await assert.rejects(restoreVersion(other, photo('').url, store), (error) => error instanceof CannotSave && /version/.test(error.message));
   for (const missing of ['new-page/phto', 'constructor']) {
-    await assert.rejects(restoreVersion(missing, photo('').url, store), (error) => error instanceof CannotReplace && error.message.includes(`“${missing}”`));
+    await assert.rejects(restoreVersion(missing, photo('').url, store), (error) => error instanceof CannotSave && error.message.includes(`“${missing}”`));
   }
   assert.equal(files.size, saved);
   assert.equal((await versionsOf(name, store)).length, 3);

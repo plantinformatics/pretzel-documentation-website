@@ -2,6 +2,7 @@
 
 import { createContext, type ReactNode, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type ListedFile, listFiles } from '@/media/list-files';
+import { useVisits } from './visits';
 
 interface MediaList {
   /** nothing until the list has loaded */
@@ -29,7 +30,8 @@ export function MediaListProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  useEffect(() => void refresh(), [refresh]);
+  const visits = useVisits();
+  useEffect(() => void refresh(), [refresh, visits]);
 
   const list = useMemo(() => ({ files, failed, refresh }), [files, failed, refresh]);
   return <MediaListContext value={list}>{children}</MediaListContext>;

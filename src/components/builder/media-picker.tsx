@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useId, useState } from 'react';
+import { expiryNote } from '@/media/expiry';
 import { mediaAddress } from '../../../scripts/lib/media.mjs';
 import { button, input } from './dialog';
 import { useMediaList } from './media-list';
@@ -57,6 +58,7 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
             <span className="min-w-0 break-words">
               {file.name}
               <span className="block text-xs text-fd-muted-foreground">{file.path.slice(folder.length)}</span>
+              {file.expires && <span className="block text-xs">{expiryNote(file.expires)}</span>}
             </span>
           </label>
         ))}

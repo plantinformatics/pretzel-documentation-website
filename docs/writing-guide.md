@@ -96,7 +96,28 @@ The page builder adds names for you. It also suggests them as you type a link or
 
 A name is the only way to use one of our files. An older draft may have a full address from our file store instead. The page builder and the checks show which name to use.
 
-Images from other sites stop the page being published, so upload a copy instead. You can still link to a PDF on another site, such as a journal paper.
+### New uploads are deleted if no pull request uses them
+
+There's no delete button. Instead, a file you upload in the page builder is deleted after 7 days unless a pull request uses it:
+
+| When | How long the file is kept |
+| --- | --- |
+| You upload it | 7 days |
+| You open a pull request with a page that uses it | At least 30 days from then. Each change to the pull request starts the 30 days again. |
+| The pull request is merged | For good, even if it's later removed from the page |
+| The pull request is closed without merging | Until the date it already has |
+
+Opening a pull request is what keeps a file, because the preview of your page has to build. A draft isn't enough, as it's only in your browser.
+
+The page builder shows the date when you upload a file and when you search for one, such as "Deleted on 23 December unless you open a pull request". Files are usually deleted that morning, Melbourne time. If you have a draft open, or come back to one, it warns you about files that go within 2 days, and shows an error for any that have gone.
+
+If a file was deleted, upload it again. You can use the same name. Deleted files can't be brought back, so keep your own copy until the page is published.
+
+Files that are already on the site are never deleted this way.
+
+### Images from other sites
+
+These stop the page being published, so upload a copy instead. You can still link to a PDF on another site, such as a journal paper.
 
 ### Replace an image or file
 
@@ -108,6 +129,8 @@ You can change an image or file on every page that uses it, without editing the 
 4. Choose the new file, then **Replace it on the live site**.
 
 This changes the live site in a few minutes, without a review. The name stays the same, and the old file is kept. An image can only be replaced with an image, and a file with a file, but the type can change, such as PNG to JPG or PDF to XLSX. If a link says "PDF", remember to change it.
+
+If the old file is permanent, so is the new one. If it's a new upload that can still be deleted, all its versions are kept until the latest date that any of them has.
 
 ### Put back an earlier version
 
@@ -169,5 +192,7 @@ Where files go:
 | Upload template | `downloads/upload-templates/<file>` |
 
 Use lowercase words joined with hyphens. Describe what the image shows, without numbers for order: `search-results.png`, not `image-3.png`.
+
+Files from the upload command are kept for good, even if no page uses them.
 
 The upload command can't replace a file, because browsers keep the old one for 30 days. Use the [page builder](#replace-an-image-or-file) instead.

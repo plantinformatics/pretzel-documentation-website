@@ -4,7 +4,7 @@ import { uploadKind } from '@/builder/upload';
 import { canUseBuilder } from '@/lib/builder-access';
 import { refuse, signedOut, uploadedSchema } from '@/lib/builder-api';
 import { startRebuild } from '@/lib/rebuild';
-import { CannotReplace, exists, replaceFile } from '@/media/registry';
+import { CannotSave, replaceFile } from '@/media/registry';
 
 const replacementSchema = uploadedSchema.extend({ name: z.string().max(300) });
 
@@ -20,10 +20,9 @@ export async function PUT(request: Request) {
   const { name, path, ...size } = replacement.data;
 
   try {
-    if (!(await exists(path))) return refuse('That file isn’t in our file store.', 404);
     await replaceFile(name, { url: storeAddress(path), ...size });
   } catch (error) {
-    if (error instanceof CannotReplace) return refuse(error.message, 409);
+    if (error instanceof CannotSave) return refuse(error.message, 409);
     console.error('Could not replace a file', error);
     return refuse('The file couldn’t be replaced. Try again.', 503);
   }

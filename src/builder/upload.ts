@@ -10,6 +10,9 @@ export const uploadTypes: Record<UploadKind, string[]> = {
 /** in megabytes */
 export const uploadLimits: Record<UploadKind, number> = { image: 20, file: 200 };
 
+/** how long a new upload is kept, unless a pull request uses it */
+export const uploadDays = 7;
+
 const slug = (text: string) =>
   text
     .normalize('NFKD')

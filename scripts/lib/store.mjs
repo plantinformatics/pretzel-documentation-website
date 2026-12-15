@@ -4,7 +4,8 @@ import { addFile } from '../../src/media/registry.ts';
 import { storeAddress } from './media.mjs';
 
 /**
- * Put a file in the Blob store, and add it to the list. Gives its permanent name.
+ * Put a file in the Blob store, and add it to the list. It's permanent, unlike uploads from the page builder.
+ * Gives its permanent name, and when it will be deleted if it was already uploaded in the page builder.
  *
  * An existing file is never replaced, because browsers keep copies for 30 days.
  */

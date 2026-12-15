@@ -1,9 +1,9 @@
 import { generateClientTokenFromReadWriteToken } from '@vercel/blob/client';
 import { storeAddress } from '../../../../../scripts/lib/media.mjs';
-import { uploadKind, uploadLimits } from '@/builder/upload';
+import { uploadDays, uploadKind, uploadLimits } from '@/builder/upload';
 import { canUseBuilder } from '@/lib/builder-access';
 import { refuse, signedOut, uploadedSchema, uploadSchema } from '@/lib/builder-api';
-import { addFile, exists } from '@/media/registry';
+import { addFile, CannotSave } from '@/media/registry';
 
 /**
  * Let the page builder put one file in our Blob store. The browser sends the file straight
@@ -25,13 +25,15 @@ export async function POST(request: Request) {
     addRandomSuffix: false,
     // browsers keep files for 30 days, so one is never replaced
     allowOverwrite: false,
+    // until a build uses the file. A replacement for a permanent file is made permanent when it's saved in the list.
+    ttlDays: uploadDays,
     maximumSizeInBytes: uploadLimits[kind] * 1_000_000,
     validUntil: Date.now() + 60 * 60 * 1000,
   });
   return Response.json({ token });
 }
 
-/** Add a file to the list once the browser has sent it, so that everyone can find it. Gives its permanent name. */
+/** Add a file to the list once the browser has sent it, so that everyone can find it. Gives its permanent name, and when it will be deleted. */
 export async function PUT(request: Request) {
   if (!(await canUseBuilder())) return signedOut();
 
@@ -40,9 +42,9 @@ export async function PUT(request: Request) {
   const { path, ...size } = uploaded.data;
 
   try {
-    if (!(await exists(path))) return refuse('That file isn’t in our file store.', 404);
-    return Response.json({ name: await addFile({ url: storeAddress(path), ...size }) });
+    return Response.json(await addFile({ url: storeAddress(path), ...size }));
   } catch (error) {
+    if (error instanceof CannotSave) return refuse(error.message, 409);
     console.error('Could not add to the list of files', error);
     return refuse('The list of files couldn’t be saved.', 503);
   }

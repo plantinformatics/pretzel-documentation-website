@@ -48,7 +48,7 @@ export function mediaProblem(url, files) {
   if (name !== undefined) {
     return Object.hasOwn(files, name)
       ? undefined
-      : `There’s no image or file called “${name}”. Check its spelling, or find it with the Image or Download button in the page builder.`;
+      : `There’s no image or file called “${name}”. Check its spelling. If it was uploaded but no pull request used it in time, it has been deleted, so upload it again with the Image or Download button in the page builder.`;
   }
   if (!isInStore(url)) return;
 

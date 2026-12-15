@@ -108,10 +108,31 @@ test('a file uploaded a moment after the list was loaded is found', async (conte
   assert.equal(loads, 2);
 });
 
+test('a file that has expired since the list was loaded can’t be used, and the message says why', async (context) => {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const realFetch = globalThis.fetch;
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  context.after(() => {
+    if (token) process.env.BLOB_READ_WRITE_TOKEN = token;
+    globalThis.fetch = realFetch;
+    context.mock.timers.reset();
+  });
+  context.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-22T23:59:50Z') });
+  const files: Registry['files'] = { 'page/draft': { versions: [{ url: photo }], expires: '2026-12-23T00:00:00.000Z' } };
+  globalThis.fetch = Object.assign(async () => Response.json({ files }), { preconnect() {} });
+  assert.equal(await problems('![A](media:page/draft)', await recentRegistry(['page/draft'])), '');
+
+  // the live site no longer lists it
+  delete files['page/draft'];
+  context.mock.timers.setTime(Date.parse('2026-12-23T00:00:05Z'));
+  const list = await recentRegistry(['page/draft']);
+  assert.match(await problems('Text\n\n![A](media:page/draft)', list), /^3: .*“page\/draft”.*no pull request used it in time.*upload it again/);
+});
+
 test('the files to choose from have a name, their current address and whether they have other versions', () => {
   const files = listFiles(registry);
   assert.deepEqual(files, [
-    { name: 'page/manual', url: manual, path: 'downloads/manual.pdf', hasOthers: false },
-    { name: 'page/photo', url: photo, path: 'images/photo-v2.png', hasOthers: true },
+    { name: 'page/manual', url: manual, path: 'downloads/manual.pdf', hasOthers: false, expires: undefined },
+    { name: 'page/photo', url: photo, path: 'images/photo-v2.png', hasOthers: true, expires: undefined },
   ]);
 });

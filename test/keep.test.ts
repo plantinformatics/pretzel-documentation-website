@@ -2,66 +2,9 @@ import assert from 'node:assert/strict';
 import { glob, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { storeAddress } from '../scripts/lib/media.mjs';
-import { type FileStore, findBuild, keepFiles } from '../src/media/keep';
-import type { RegistryStore } from '../src/media/registry';
-import type { Registry } from '../src/media/types';
+import { findBuild, keepFiles } from '../src/media/keep';
 import { usedInCode } from '../src/media/uses';
-
-const day = 24 * 60 * 60 * 1000;
-const now = new Date('2026-12-15T05:30:00Z');
-const in30Days = '2027-01-15T00:00:00.000Z';
-const soon = '2026-12-20T00:00:00.000Z';
-const later = '2027-03-01T00:00:00.000Z';
-
-interface Stored {
-  uploaded: string;
-  expires?: string;
-}
-type Hooks = Partial<Record<'find' | 'setDays' | 'load' | 'create', (url: string) => unknown>>;
-
-/** A file store and list that work like the real ones. Hooks run before a step, to let something else happen first. */
-function createStores(stored: Record<string, Stored>, files: Registry['files'], hooks: Hooks = {}) {
-  const changes: string[] = [];
-  const lists = new Map([['registry/000001.json', JSON.stringify({ files })]]);
-
-  const fileStore: FileStore = {
-    async find(url) {
-      await hooks.find?.(url);
-      const file = stored[url];
-      return file && { uploaded: new Date(file.uploaded), expires: file.expires ? new Date(file.expires) : undefined };
-    },
-    async setDays(url, days) {
-      await hooks.setDays?.(url);
-      if (!stored[url]) throw new Error('The requested blob does not exist');
-      if (days !== null && !(Number.isInteger(days) && days >= 1 && days <= 730)) throw new Error('ttlDays must be between 1 and 730');
-      changes.push(`${url} ${days}`);
-      const uploaded = Math.floor(Date.parse(stored[url].uploaded) / day);
-      stored[url].expires = days === null ? undefined : new Date((uploaded + days + 1) * day).toISOString();
-    },
-  };
-  const list: RegistryStore = {
-    async list() {
-      await hooks.load?.('');
-      return [...lists.keys()];
-    },
-    read: async (path) => lists.get(path)!,
-    async create(path, text) {
-      await hooks.create?.(path);
-      if (lists.has(path)) return false;
-      lists.set(path, text);
-      return true;
-    },
-  };
-  return {
-    stored,
-    changes,
-    lists,
-    stores: { files: fileStore, list, now, wait: 0 },
-    listed: (): Registry['files'] => JSON.parse([...lists.values()].at(-1)!).files,
-  };
-}
-
-const file = (expires: string | undefined, ...urls: string[]) => ({ versions: urls.map((url) => ({ url })), ...(expires && { expires }) });
+import { createStores, file, in30Days, later, soon } from './stores';
 
 test('only builds on Vercel change files', () => {
   assert.equal(findBuild({}), undefined);
@@ -253,7 +196,8 @@ test('a preview build undoes its change even if its check afterwards fails', asy
 });
 
 test('changes that others make to the list are kept', async () => {
-  const all = createStores({ a: { uploaded: '2026-12-14T00:00:00Z', expires: soon } }, { 'page/a': file(soon, 'a') }, {
+  const a = { uploaded: '2026-12-14T00:00:00Z', expires: soon };
+  const all = createStores({ a, a2: { ...a } }, { 'page/a': file(soon, 'a') }, {
     create() {
       if (all.lists.size > 1) return;
       all.lists.set('registry/000002.json', JSON.stringify({ files: { 'page/a': file(soon, 'a', 'a2'), 'page/new': file(undefined, 'new') } }));
@@ -261,6 +205,7 @@ test('changes that others make to the list are kept', async () => {
   });
   await keepFiles('preview', ['media:page/a'], all.stores);
   assert.deepEqual(all.listed(), { 'page/a': file(in30Days, 'a', 'a2'), 'page/new': file(undefined, 'new') });
+  assert.equal(all.stored.a2.expires, in30Days, 'the new version is kept too');
 });
 
 test('every file that the site’s own code uses is kept', async () => {

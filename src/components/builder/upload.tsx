@@ -2,6 +2,7 @@
 
 import { type KeyboardEvent, useId, useState } from 'react';
 import { extensionOf, suggestUploadName, type UploadKind, uploadPath } from '@/builder/upload';
+import { expiryNote } from '@/media/expiry';
 import { mediaAddress, pathProblem } from '../../../scripts/lib/media.mjs';
 import { button, input, primaryButton } from './dialog';
 import { FileChooser, type SentFile, useSendFile } from './send-file';
@@ -45,15 +46,15 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
     const { path, width, height } = uploaded;
     setListing(true);
     setMessage('Uploaded. Adding it to the list…');
-    const name = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
-      .then(async (response): Promise<string | undefined> => (response.ok ? (await response.json()).name : undefined))
+    const listed = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
+      .then(async (response): Promise<{ name: string; expires?: string } | undefined> => (response.ok ? await response.json() : undefined))
       .catch(() => undefined);
     setListing(false);
-    setUnlisted(name ? undefined : uploaded);
-    setMessage(name ? 'Uploaded.' : 'Uploaded, but it couldn’t be added to the list, so you can’t use it yet.');
-    if (!name) return;
+    setUnlisted(listed ? undefined : uploaded);
+    if (!listed) return setMessage('Uploaded, but it couldn’t be added to the list, so you can’t use it yet.');
 
-    onUpload(mediaAddress(name));
+    setMessage(listed.expires ? `Uploaded. ${expiryNote(listed.expires)}.` : 'Uploaded.');
+    onUpload(mediaAddress(listed.name));
     onListed();
   }
 
