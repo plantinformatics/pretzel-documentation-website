@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "bun scripts/keep-media.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "types:check": "next typegen && tsc --noEmit",

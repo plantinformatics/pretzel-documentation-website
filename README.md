@@ -34,6 +34,22 @@ These run on every pull request. Merging to `main` publishes the site.
 | `bun run build` | The site builds |
 | `bun run check:urls` | Old addresses, old headings and links between pages work. Build first. |
 
+## Files that the site uses
+
+Images and downloads can be set to be deleted on a date. Before each build on Vercel, `scripts/keep-media.mjs` protects the ones that the site uses:
+
+| Build | What happens |
+| --- | --- |
+| Preview | Files that have an expiry are kept for at least 30 more days. Permanent files aren't changed. |
+| Live site | Every version of each file becomes permanent, and stays that way even if it's removed from its page. |
+| Your computer, or the checks on GitHub | Nothing changes. |
+
+On Vercel, the build fails if a file is missing or can't be kept, and the live site stays as it was. If the message is about a problem with the store, try the build again.
+
+- **Files used in code:** if you use one outside `content/docs/`, add it to `usedInCode` in `src/media/uses.ts`. A test checks this.
+- **Vercel settings:** "Automatically expose System Environment Variables" must stay on, as it's how a build knows it's on Vercel.
+- **Pull requests from forks:** Vercel waits for someone on our team to approve the build. Until then nothing protects the files, so they may be deleted during the review and need uploading again. An approved build probably gets our store's token, which can change or delete every file on the live site. **Read all the code in the pull request before you approve it.**
+
 ## Where things are
 
 | Path | What it is |

@@ -22,6 +22,7 @@ A few people write pages, and they rarely upload at the same moment.
 - To replace a file, put the new one at a new address and add it as the last version of the same name, then rebuild the site with a deploy hook. The old file isn't overwritten, because browsers keep copies for 30 days. Its type can change, but an image stays an image, as pages show images and link to files.
 - To put back an earlier version, move it to the end of that name's versions, in a new list. We don't go back to an old list, as that would lose changes to other files. Every version is kept, so this can be undone too.
 - The order of the versions only says which is current. The page builder gets their dates from the store, so the list doesn't need them.
+- A file can be set to be deleted on a date. Builds on Vercel protect the files that the site uses: a preview build keeps them for at least 30 more days, and a live build keeps every version of them for good, even if they're later removed from their page. That way, undoing a change or rolling back still works.
 - The store is public, so the list never contains people's names.
 
 ## Alternatives considered
@@ -43,3 +44,6 @@ We would move to Postgres if we needed to know who changed a file, or had many p
 - Turbopack's cache is off for builds, as it would keep old addresses in pages that haven't changed.
 - A page with an address from our store is refused, as its image's size wouldn't be known. The message gives the name to use.
 - Without a numbered file, loading the list is an error. An empty list would break every page, and saving it would lose every name.
+- A build on Vercel fails if a file it uses is missing or can't be kept. A failed live build leaves the live site as it was. A preview that passes means that its files will last through the review.
+- The store can't refuse an expiry for a file that has just become permanent. So a live build marks files as permanent in the list first, and a preview build checks the list again after its change and undoes it if needed. If a preview build is stopped between those two steps, a permanent file could be left with an expiry. The next live build removes it if a page still uses the file.
+- Local builds have the live site's token but aren't on Vercel, so they never change files.
