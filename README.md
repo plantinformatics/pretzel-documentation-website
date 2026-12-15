@@ -40,12 +40,12 @@ These run on every pull request. Merging to `main` publishes the site.
 | --- | --- |
 | `content/docs/` | The pages. Each folder's `meta.json` sets the menu order. |
 | `archive/` | Old pages, kept but not published |
-| `media.json` | Uploaded images and downloads, with image sizes. Updated by `bun run upload`. |
+| `media.json` | Uploaded images and downloads, with image sizes. Updated by `bun run upload`. Files uploaded from the page builder aren't listed. |
 | `redirects.mjs` | Old page addresses and where they go now |
 | `src/app/`, `src/components/` | The site's layout and components |
 | `content/docs/index.mdx` | The home page, which the page builder can open. Add a `<Task>` when you add a guide. |
 | `content/docs/strategic-partnership.mdx` | The AGG Strategic Partnership's page, at `/strategic-partnership/` and `strategic-partnership.plantinformatics.io` (see `hosts.mjs`). It isn't in the sidebar or search. Its blocks, such as `<Crop>` and `<Tool>`, are in `src/components/partnership.tsx`. |
-| `src/builder/`, `src/components/builder/` | The [page builder](https://docs.plantinformatics.io/builder/). Its Insert buttons are listed in `src/builder/blocks.ts`. |
+| `src/builder/`, `src/components/builder/` | The [page builder](https://docs.plantinformatics.io/builder/). Its Insert buttons are listed in `src/builder/blocks.ts`. It asks for the password in `UPLOAD_PASSWORD` on Vercel, and stays closed without one. Changing it signs everyone out. `bun run dev` doesn't need it. |
 | `src/markdown/` | How Markdown becomes pages: callouts, heading links and images |
 | `scripts/`, `test/` | The upload command, checks and tests. `test/previous-site.json` lists the addresses that must keep working. |
 | `docs/` | Notes for people working on the site, including [why we chose Fumadocs, Vercel and Blob](docs/adr/0001-fumadocs-vercel-and-blob.md) |

@@ -1,13 +1,21 @@
 /** Check that every image and download in the pages is in our Blob store. */
 import { glob, readFile } from 'node:fs/promises';
-import { findStrayMedia } from './lib/media.mjs';
+import { findStrayMedia, findUploadedMedia } from './lib/media.mjs';
 
 const media = JSON.parse(await readFile('media.json', 'utf8'));
 let count = 0;
 
 for await (const file of glob('content/docs/**/*.{md,mdx}')) {
-  for (const url of findStrayMedia(await readFile(file, 'utf8'), media)) {
+  const page = await readFile(file, 'utf8');
+  for (const url of findStrayMedia(page, media)) {
     console.error(`${file}: ${url}`);
+    count++;
+  }
+  // these aren't in media.json, so ask the store
+  for (const url of findUploadedMedia(page, media)) {
+    const { ok, status } = await fetch(url, { method: 'HEAD' });
+    if (ok) continue;
+    console.error(`${file}: ${url} (not found in the store: ${status})`);
     count++;
   }
 }

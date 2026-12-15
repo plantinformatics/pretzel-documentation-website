@@ -9,7 +9,9 @@ import { padBlock, toggleLines } from '../src/builder/insert';
 import { pageLanguage } from '../src/builder/language';
 import { githubUrl, joinPage, splitPage, suggestFileName } from '../src/builder/page-file';
 import { createSuggestions } from '../src/builder/suggest';
+import { suggestUploadName, uploadKind, uploadPath } from '../src/builder/upload';
 import { pageComponents } from '../src/components/mdx';
+import { storeHost } from '../scripts/lib/media.mjs';
 
 const components = Object.keys(pageComponents);
 const pages = globSync('content/docs/**/*.mdx').map((path) => [path, readFileSync(path, 'utf8')]);
@@ -60,7 +62,7 @@ test('every block in the menu works, including with symbols in its text', async 
     );
   for (const block of blocks) {
     for (const text of ['Plain', 'A "quoted" & [bracketed] title']) {
-      const items = Array.from({ length: block.items?.start ?? 0 }, () => fill(block.items!.fields, text));
+      const items = Array.from({ length: block.items?.start ?? 0 }, (_, index) => fill(block.items!.fields, `${text} ${index + 1}`));
       const body = `Before\n\n${block.write(fill(block.fields, text), items)}\n\nAfter`;
       assert.equal(await problems(body), '', `${block.name}:\n${body}`);
     }
@@ -202,4 +204,36 @@ test('ordinary text and code have no suggestions', async () => {
   for (const text of ['Some text', '[a](/Pretzel/) more', '```\n<Ca', '[a](https://example.com', '<Card title="Pre']) {
     assert.equal(await suggestions(text), null, text);
   }
+});
+
+test('tabs with the same title are explained, as they stop the page working', async () => {
+  const tabs = (...titles: string[]) => findBlock('Tabs').write({}, titles.map((title) => ({ title, text: 'Text' })));
+  assert.equal(await problems(tabs('One', 'Two')), '');
+  assert.match(await problems(`Text\n\n${tabs('test', 'test')}`), /^3: Two tabs are called “test”/);
+  assert.match(await problems(tabs('Step 1', 'step  1')), /^1: Two tabs/);
+});
+
+test('uploads are kept with their page, or shared if it has no folder', () => {
+  assert.equal(uploadPath('image', 'Pretzel/Basic-Functions/Search-tab.mdx', 'Search results', 'png'), 'images/basic-functions/search-tab/search-results.png');
+  assert.equal(uploadPath('image', 'Genolink/user-guide/index.mdx', 'A', 'png'), 'images/genolink/user-guide/a.png');
+  assert.equal(uploadPath('image', 'index.mdx', 'A', 'png'), 'images/shared/a.png');
+  assert.equal(uploadPath('file', 'Pretzel/Use-Cases/.mdx', 'A', 'pdf'), 'downloads/pretzel/use-cases/a.pdf');
+  assert.equal(uploadPath('file', 'Workshops/workshops.mdx', 'Manual', 'pdf'), 'downloads/shared/manual.pdf');
+  assert.equal(suggestUploadName('Search results (2).PNG'), 'search-results-2');
+  assert.equal(suggestUploadName('Screenshot 2026-12-15 at 1.39.52 pm.png'), '');
+});
+
+test('only images and documents can be uploaded', () => {
+  assert.equal(uploadKind('images/shared/a.png'), 'image');
+  assert.equal(uploadKind('downloads/shared/a.pdf'), 'file');
+  assert.equal(uploadKind('downloads/shared/a.html'), undefined);
+  assert.equal(uploadKind('other/a.png'), undefined);
+});
+
+test('an uploaded image gets its size from its address', async () => {
+  const url = `https://${storeHost}/images/shared/a.png`;
+  const { code, warnings } = await check(`![A](${url}#120x80)`);
+  assert.deepEqual(warnings, []);
+  assert.match(code!, new RegExp(`src: "${url}"`));
+  assert.match(code!, /width: "?120"?,\s*height: "?80"?/);
 });

@@ -12,6 +12,8 @@ import { MediaPicker } from './media-picker';
 interface InsertDialogProps {
   block: Block;
   pages: PageInfo[];
+  /** where the page will be, in `content/docs` */
+  path: string;
   /** what's selected in the page */
   selection: string;
   onInsert: (text: string) => void;
@@ -19,7 +21,7 @@ interface InsertDialogProps {
 }
 
 /** Fill in a block's details, and add it to the page. */
-export function InsertDialog({ block, pages, selection, onInsert, onClose }: InsertDialogProps) {
+export function InsertDialog({ block, pages, path, selection, onInsert, onClose }: InsertDialogProps) {
   const start = (fields: Field[]): Values =>
     Object.fromEntries(
       fields.map(({ name, initial = '', choices, fromSelection }) => [
@@ -48,14 +50,14 @@ export function InsertDialog({ block, pages, selection, onInsert, onClose }: Ins
       <form onSubmit={submit} className="flex flex-col gap-5">
         <p className="text-sm text-fd-muted-foreground">{block.description}</p>
 
-        <Fields fields={fields} values={values} pages={pages} onChange={(name, value) => setValues({ ...values, [name]: value })} />
+        <Fields fields={fields} values={values} pages={pages} path={path} onChange={(name, value) => setValues({ ...values, [name]: value })} />
 
         {parts.map(({ id, values }, index) => (
           <fieldset key={id} className="flex flex-col gap-4 rounded-lg border p-4">
             <legend className="px-1 text-sm font-semibold">
               {items!.name} {index + 1}
             </legend>
-            <Fields fields={items!.fields} values={values} pages={pages} onChange={(name, value) => setPart(id, name, value)} />
+            <Fields fields={items!.fields} values={values} pages={pages} path={path} onChange={(name, value) => setPart(id, name, value)} />
             {parts.length > 1 && (
               <button type="button" className={`${button} self-start`} onClick={() => setParts(parts.filter((part) => part.id !== id))}>
                 <Trash2 className="size-4" aria-hidden /> Remove {items!.name.toLowerCase()} {index + 1}
@@ -90,16 +92,32 @@ interface FieldsProps {
   fields: Field[];
   values: Values;
   pages: PageInfo[];
+  path: string;
   onChange: (name: string, value: string) => void;
 }
 
-function Fields({ fields, values, pages, onChange }: FieldsProps) {
+function Fields({ fields, values, pages, path, onChange }: FieldsProps) {
   return fields.map((field) => (
-    <FieldRow key={field.name} field={field} value={values[field.name]} pages={pages} onChange={(value) => onChange(field.name, value)} />
+    <FieldRow
+      key={field.name}
+      field={field}
+      value={values[field.name]}
+      pages={pages}
+      path={path}
+      onChange={(value) => onChange(field.name, value)}
+    />
   ));
 }
 
-function FieldRow({ field, value, pages, onChange }: { field: Field; value: string; pages: PageInfo[]; onChange: (value: string) => void }) {
+interface FieldRowProps {
+  field: Field;
+  value: string;
+  pages: PageInfo[];
+  path: string;
+  onChange: (value: string) => void;
+}
+
+function FieldRow({ field, value, pages, path, onChange }: FieldRowProps) {
   const id = useId();
   const { label, hint, type = 'text', choices, optional, pattern } = field;
   const common = {
@@ -134,8 +152,8 @@ function FieldRow({ field, value, pages, onChange }: { field: Field; value: stri
         </datalist>
       </>
     ),
-    image: () => <MediaPicker kind="image" value={value} onChange={onChange} />,
-    file: () => <MediaPicker kind="file" value={value} onChange={onChange} />,
+    image: () => <MediaPicker kind="image" path={path} value={value} onChange={onChange} />,
+    file: () => <MediaPicker kind="file" path={path} value={value} onChange={onChange} />,
   };
   const grouped = type === 'image' || type === 'file';
   const name = (
