@@ -8,6 +8,7 @@ The easiest way is the [page builder](https://docs.plantinformatics.io/builder/)
 
 1. Choose a page to edit, or **New page**.
 2. Make your changes. Pages are written in Markdown, and the buttons add images, cards, tabs and other blocks for you.
+   To indent, select the lines and press Tab. Shift+Tab moves them back. To leave the text box with the keyboard, press Escape and then Tab.
 3. Choose **Publish** and follow the steps to open a pull request on GitHub.
 
 Your draft stays in your browser until you discard it or open another page. Leave any lines with tags such as `<Cards>` as they are, unless you know how they work.
@@ -76,13 +77,17 @@ Link to another page by its file name. To link to a heading, add `#` and the hea
 
 ## Images
 
-**Draft:** drag the image into GitHub's editor. Between the square brackets, describe what it shows, for people who can't see it:
+In the [page builder](https://docs.plantinformatics.io/builder/), choose **Image**, then **Upload an image**. Give it a name and describe what it shows, for people who can't see it. The first upload asks for a password, which the docs team can give you. Use **Download** to upload other files, such as a PDF.
+
+Don't change the numbers at the end of an uploaded image's address, such as `#1200x800`. They are its size.
+
+If you don't have the password, drag the image into GitHub's editor instead:
 
 ```md
 ![The Search tab with three markers selected](https://github.com/user-attachments/...)
 ```
 
-**Final:** the media check fails until someone with Vercel access moves the image to our image store. Ask for this in your pull request, and suggest [a name](#for-whoever-uploads-images).
+The media check then fails until someone with Vercel access moves the image to our image store. Ask for this in your pull request, and suggest [a name](#for-whoever-uploads-images).
 
 ## YouTube videos
 
@@ -127,6 +132,8 @@ Where files go:
 | Image on one page | `images/<section>/<page>/<what-it-shows>.<ext>` |
 | Image on several pages | `images/shared/<what-it-shows>.<ext>` |
 | Image on the home page | `images/home/...` |
+| File on one page | `downloads/<section>/<page>/<file>` |
+| File on several pages | `downloads/shared/<file>` |
 | Workshop file | `downloads/workshops/<year>-<event>/<file>` |
 | Upload template | `downloads/upload-templates/<file>` |
 

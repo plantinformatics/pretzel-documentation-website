@@ -1,11 +1,14 @@
 import { visit } from 'unist-util-visit';
+import { sizeInAddress } from '../../scripts/lib/media.mjs';
 
 /** Give images their size up front, so linked headings don't move as images load. */
 export function rehypeMediaSize({ media }) {
   return (tree) => {
     visit(tree, { tagName: 'img' }, (node) => {
-      const size = media[node.properties.src];
+      const { src } = node.properties;
+      const size = media[src] ?? sizeInAddress(String(src));
       if (!size?.width) return;
+      node.properties.src = String(src).replace(/#.*$/, '');
       node.properties.width = size.width;
       node.properties.height = size.height;
     });

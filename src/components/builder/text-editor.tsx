@@ -1,7 +1,8 @@
 'use client';
 
 import { autocompletion } from '@codemirror/autocomplete';
-import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
+import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import { indentUnit } from '@codemirror/language';
 import { setDiagnostics } from '@codemirror/lint';
 import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/search';
 import { EditorState } from '@codemirror/state';
@@ -99,7 +100,10 @@ export function TextEditor({ ref, initial, pages, preview, label, hint, onChange
             pageLanguage,
             pageColors,
             autocompletion({ override: [suggestionsFor(pages)], icons: false }),
-            keymap.of([...searchKeymap, ...historyKeymap, ...defaultKeymap]),
+            // enough to put a list inside a numbered one
+            indentUnit.of('    '),
+            // Escape then Tab leaves the text box, for people who use a keyboard to get around
+            keymap.of([...searchKeymap, ...historyKeymap, ...defaultKeymap, indentWithTab]),
             placeholder(hint),
             EditorView.contentAttributes.of({ 'aria-label': label, spellcheck: 'true', autocorrect: 'on', autocapitalize: 'sentences' }),
             EditorView.updateListener.of((update) => {

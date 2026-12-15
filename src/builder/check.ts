@@ -1,8 +1,8 @@
 import type { Expression, Program } from 'estree';
 import type { Root } from 'mdast';
+import type { MdxJsxFlowElement, MdxJsxTextElement } from 'mdast-util-mdx';
 import { visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
-import type {} from 'mdast-util-mdx';
 import type { Problem } from './types';
 
 // HTML that pages can use. Anything else has a component or a Markdown equivalent.
@@ -45,6 +45,7 @@ export function remarkCheckPage({ components }: { components: string[] }) {
           );
           return;
         }
+        if (name === 'Tabs') checkTabs(node, report);
         for (const attribute of node.attributes) {
           if (attribute.type === 'mdxJsxExpressionAttribute') {
             report(`<${name}> has a setting in curly brackets with no name.`);
@@ -64,6 +65,24 @@ export function remarkCheckPage({ components }: { components: string[] }) {
     if (problems.length > 0) throw new PageProblems(problems);
     file.data.checked = true;
   };
+}
+
+/** Tabs are told apart by their titles, so two the same would stop the page working. */
+function checkTabs(tabs: MdxJsxFlowElement | MdxJsxTextElement, report: (message: string) => void) {
+  const items = tabs.attributes.find((attribute) => attribute.type === 'mdxJsxAttribute' && attribute.name === 'items');
+  if (!items?.value || typeof items.value !== 'object') return;
+  const [statement] = items.value.data?.estree?.body ?? [];
+  if (statement?.type !== 'ExpressionStatement' || statement.expression.type !== 'ArrayExpression') return;
+
+  const used = new Set<string>();
+  for (const item of statement.expression.elements) {
+    if (item?.type !== 'Literal') continue;
+    const title = String(item.value);
+    // the tabs ignore capitals and the size of spaces too
+    const key = title.toLowerCase().replace(/\s+/g, '-');
+    if (used.has(key)) report(`Two tabs are called “${title}”. Give each tab a different title, here and in its <Tab> below.`);
+    used.add(key);
+  }
 }
 
 /** Whether a setting is only text, numbers and lists of them. */

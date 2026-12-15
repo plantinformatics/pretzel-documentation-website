@@ -282,6 +282,7 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
         <InsertDialog
           block={dialog}
           pages={pages}
+          path={path}
           selection={selection}
           onInsert={(text) => insert(dialog, text)}
           onClose={() => setDialog(undefined)}

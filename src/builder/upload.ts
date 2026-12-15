@@ -1,0 +1,45 @@
+import { pathProblem } from '../../scripts/lib/media.mjs';
+
+export type UploadKind = 'image' | 'file';
+
+export const uploadTypes: Record<UploadKind, string[]> = {
+  image: ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'],
+  file: ['pdf', 'xlsx', 'xls', 'csv', 'tsv', 'txt', 'docx', 'pptx', 'zip', 'gz', 'json', 'vcf'],
+};
+
+/** in megabytes */
+export const uploadLimits: Record<UploadKind, number> = { image: 20, file: 200 };
+
+const slug = (text: string) =>
+  text
+    .normalize('NFKD')
+    .replace(/[̀-ͯ'’]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export function extensionOf(fileName: string) {
+  return /\.([^./]+)$/.exec(fileName)?.[1].toLowerCase() ?? '';
+}
+
+/** Where to keep a file for a page, such as `images/basic-functions/search-tab/results.png`. */
+export function uploadPath(kind: UploadKind, page: string, name: string, extension: string) {
+  const root = kind === 'image' ? 'images' : 'downloads';
+  const file = `${slug(name)}.${extension}`;
+  const folders = page.replace(/(\/?index)?\.mdx$/, '').split('/').map(slug).filter(Boolean).slice(-2);
+  const folder = [root, ...folders].join('/');
+  // some pages, such as the home page, have no folder of their own
+  return pathProblem(`${folder}/a.${extension}`) ? `${root}/shared/${file}` : `${folder}/${file}`;
+}
+
+/** A name to start from, or nothing if the file's own name doesn't say what it is. */
+export function suggestUploadName(fileName: string) {
+  const name = slug(fileName.replace(/\.[^.]*$/, ''));
+  return pathProblem(`images/shared/${name}.png`) ? '' : name;
+}
+
+/** What kind of upload a path is for, or `undefined` if it isn't allowed. */
+export function uploadKind(path: string): UploadKind | undefined {
+  const kind = path.startsWith('images/') ? 'image' : 'file';
+  return !pathProblem(path) && uploadTypes[kind].includes(extensionOf(path)) ? kind : undefined;
+}

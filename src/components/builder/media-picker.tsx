@@ -3,12 +3,21 @@
 import { useId, useState } from 'react';
 import media from '../../../media.json';
 import { input } from './dialog';
+import { Upload } from './upload';
 
 // the part of each address that says what it is, such as images/shared/example.png
 const files = Object.keys(media).map((url) => ({ url, name: new URL(url).pathname.slice(1) }));
 
-/** Choose an image or download that's already on the site. */
-export function MediaPicker({ kind, value, onChange }: { kind: 'image' | 'file'; value: string; onChange: (url: string) => void }) {
+interface MediaPickerProps {
+  kind: 'image' | 'file';
+  /** the page it's for, in `content/docs` */
+  path: string;
+  value: string;
+  onChange: (url: string) => void;
+}
+
+/** Upload an image or download, or choose one that's already on the site. */
+export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
   const [query, setQuery] = useState('');
   const name = useId();
 
@@ -18,11 +27,12 @@ export function MediaPicker({ kind, value, onChange }: { kind: 'image' | 'file';
 
   return (
     <div className="flex flex-col gap-2">
+      <Upload kind={kind} page={path} onUpload={onChange} />
       <input
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder={kind === 'image' ? 'Search the site’s images' : 'Search the site’s files'}
+        placeholder={kind === 'image' ? 'Or search the site’s images' : 'Or search the site’s files'}
         aria-label={kind === 'image' ? 'Search the site’s images' : 'Search the site’s files'}
         className={input}
       />
