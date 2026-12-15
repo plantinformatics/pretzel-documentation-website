@@ -6,7 +6,7 @@ Accepted, 2026-12-15
 
 ## Context
 
-The page builder lets people search the site's images and downloads. The list was `media.json` in this repository, so a file uploaded from the page builder couldn't be found until a developer added it and the site was deployed.
+The page builder lets people search the site's images and downloads. The list was a file in this repository, so a file uploaded from the page builder couldn't be found until a developer added it and the site was deployed.
 
 A few people write pages, and they rarely upload at the same moment.
 
@@ -18,16 +18,14 @@ A few people write pages, and they rarely upload at the same moment.
 - To save, write the next number without allowing overwrites. If someone else took that number first, load their list, make the change again and retry.
 - Each file has a permanent name, such as `search-tab/search-results`, and one or more versions. It can have an expiry date.
 - `/api/media/` gives the current list, without caching. Previews and the live site share it.
-- Pages can use a name instead of an address, such as `media:search-tab/search-results`. Each build looks up the current address and size, so readers don't depend on the list.
+- Pages use names, such as `media:search-tab/search-results`, and never addresses. Each build looks up the current address and size, so readers don't depend on the list.
 - The store is public, so the list never contains people's names.
-
-Until the first save, the list is made from `media.json`.
 
 ## Alternatives considered
 
 | Alternative | Notes |
 | --- | --- |
-| `media.json` in this repository | Needs a commit and a deploy for each upload. |
+| A file in this repository | Needs a commit and a deploy for each upload. |
 | One JSON file that's overwritten | Browsers and the CDN could show an old copy, and an earlier list couldn't be recovered. |
 | Postgres | Another service to pay for and look after, for about 200 files. |
 
@@ -40,4 +38,5 @@ We would move to Postgres if we needed to know who changed a file, or had many p
 - Finding the current list means listing the numbered files, which needs the store's token. Everything else should read `/api/media/`.
 - A build can't finish if a page uses names and the list can't be loaded. Builds without the token, such as the checks on GitHub, read it from the live site.
 - Turbopack's cache is off for builds, as it would keep old addresses in pages that haven't changed.
-- `media.json` stays for now, because a page that uses an address instead of a name gets its image sizes from it. `bun run upload` adds to both.
+- A page with an address from our store is refused, as its image's size wouldn't be known. The message gives the name to use.
+- Without a numbered file, loading the list is an error. An empty list would break every page, and saving it would lose every name.

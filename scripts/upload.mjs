@@ -4,7 +4,7 @@
  *   bun run upload <file or web address> <path in the store>
  */
 import { readFile } from 'node:fs/promises';
-import { pathProblem } from './lib/media.mjs';
+import { mediaAddress, pathProblem } from './lib/media.mjs';
 import { store } from './lib/store.mjs';
 
 const [from, path] = process.argv.slice(2);
@@ -19,13 +19,13 @@ if (!process.env.BLOB_READ_WRITE_TOKEN) {
 }
 
 const content = await read(from);
-const url = await store(path, content).catch((error) => {
+const name = await store(path, content).catch((error) => {
   if (!/already exists/.test(error.message)) throw error;
-  fail('There is already a file with that name. Add "-v2" to the name, and change the link in the page.');
+  fail('There is already a file with that name. Add "-v2" to the name, and use the new one in the page.');
 });
 
-console.log('\nUploaded. Paste this into the page, and commit media.json with it:\n');
-console.log(path.startsWith('images/') ? `![Describe what it shows](${url})` : `[Link text](${url})`);
+console.log('\nUploaded. Paste this into the page:\n');
+console.log(path.startsWith('images/') ? `![Describe what it shows](${mediaAddress(name)})` : `[Link text](${mediaAddress(name)})`);
 
 async function read(location) {
   if (!/^https?:/.test(location)) return readFile(location);

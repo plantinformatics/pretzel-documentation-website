@@ -1,7 +1,6 @@
 import { compile } from '@mdx-js/mdx';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { createMarkdownOptions } from '../markdown/options.mjs';
-import media from '../../media.json';
 import type { Registry } from '../media/types';
 import { explain, PageProblems, remarkCheckPage } from './check';
 import type { Preview } from './types';
@@ -17,14 +16,14 @@ export async function compilePage(
 ): Promise<Preview> {
   try {
     const { remarkPlugins, ...options } = await applyMdxPreset({
-      ...createMarkdownOptions({ media, loadRegistry: async () => registry ?? { files: {} } }),
+      ...createMarkdownOptions({ loadRegistry: async () => registry ?? { files: {} } }),
       remarkStructureOptions: false, // only needed for search
     })();
     const page = await compile(
       { value: body, data: { frontmatter: { title } } },
       {
         ...options,
-        remarkPlugins: [[remarkCheckPage, { components, media, files: registry?.files }], ...(remarkPlugins ?? [])],
+        remarkPlugins: [[remarkCheckPage, { components, files: registry?.files }], ...(remarkPlugins ?? [])],
         outputFormat: 'function-body',
       },
     );

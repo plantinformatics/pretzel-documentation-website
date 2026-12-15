@@ -20,7 +20,9 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
   const id = useId();
   const { file, choose, send, progress, message, setMessage } = useSendFile(kind);
   const [name, setName] = useState('');
+  /** in the store, but not in the list yet */
   const [unlisted, setUnlisted] = useState<SentFile>();
+  const [listing, setListing] = useState(false);
   const uploading = progress !== undefined;
 
   function start(file: File) {
@@ -41,10 +43,12 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
   /** Give the file its name. Pages can't use it without one. */
   async function addToList(uploaded: SentFile) {
     const { path, width, height } = uploaded;
+    setListing(true);
     setMessage('Uploaded. Adding it to the list…');
     const name = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
       .then(async (response): Promise<string | undefined> => (response.ok ? (await response.json()).name : undefined))
       .catch(() => undefined);
+    setListing(false);
     setUnlisted(name ? undefined : uploaded);
     setMessage(name ? 'Uploaded.' : 'Uploaded, but it couldn’t be added to the list, so you can’t use it yet.');
     if (!name) return;
@@ -61,7 +65,7 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
   }
 
   return (
-    <FileChooser kind={kind} label={kind === 'image' ? 'Upload an image' : 'Upload a file'} file={file} disabled={uploading} onChoose={start}>
+    <FileChooser kind={kind} label={kind === 'image' ? 'Upload an image' : 'Upload a file'} file={file} disabled={uploading || listing} onChoose={start}>
       {file && (
         <>
           <div className="flex flex-col gap-1.5">
@@ -91,7 +95,7 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
         {message}
       </p>
       {unlisted && (
-        <button type="button" className={`${button} self-start`} onClick={() => addToList(unlisted)}>
+        <button type="button" className={`${button} self-start`} disabled={listing} onClick={() => addToList(unlisted)}>
           Try adding it again
         </button>
       )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import { mediaAddress, nameIn } from '../../../scripts/lib/media.mjs';
+import { mediaAddress } from '../../../scripts/lib/media.mjs';
 import { button, input } from './dialog';
 import { useMediaList } from './media-list';
 import { Replace } from './replace';
@@ -28,9 +28,7 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
   const words = query.toLowerCase().split(/[\s/-]+/).filter(Boolean);
   const found =
     files?.filter(({ name, path }) => path.startsWith(folder) && words.every((word) => `${mediaAddress(name)} ${path}`.includes(word))) ?? [];
-  // the address of a file can be pasted instead of its name
-  const chosen = files?.find(({ name, url }) => value === mediaAddress(name) || value.replace(/#.*$/, '') === url);
-  const image = chosen?.url ?? (nameIn(value) === undefined ? value : undefined);
+  const chosen = files?.find(({ name }) => value === mediaAddress(name));
 
   return (
     <div className="flex flex-col gap-2">
@@ -45,7 +43,7 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
       />
       {failed && (
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg bg-yellow-500/10 p-3 text-sm">
-          The list of files couldn’t be loaded, so some may be missing here. You can still upload a file, paste an address or go back to writing.
+          The list of files couldn’t be loaded, so some may be missing here. You can still upload a file, type a name or go back to writing.
           <button type="button" className={button} onClick={refresh}>
             Try again
           </button>
@@ -65,17 +63,17 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
           <p className="p-2 text-fd-muted-foreground">{files ? 'Nothing found. Try fewer words.' : 'Loading…'}</p>
         )}
       </div>
-      {kind === 'image' && image && (
+      {kind === 'image' && chosen && (
         // eslint-disable-next-line @next/next/no-img-element -- only shown while choosing
-        <img src={image} alt="The image you chose" className="max-h-48 rounded-lg border object-contain" />
+        <img src={chosen.url} alt="The image you chose" className="max-h-48 rounded-lg border object-contain" />
       )}
       {chosen && chosen.path.startsWith(folder) && <Replace key={chosen.name} kind={kind} current={chosen} onReplaced={refresh} />}
       <input
         type="url"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder={kind === 'image' ? 'Or type a name, or paste the address of an image in our store' : 'Or type a name, or paste a web address'}
-        aria-label="Name or web address"
+        placeholder={kind === 'image' ? 'Or type a name, such as media:search-tab/search-results' : 'Or type a name, or paste a web address'}
+        aria-label={kind === 'image' ? 'Name' : 'Name or web address'}
         required
         className={input}
       />
