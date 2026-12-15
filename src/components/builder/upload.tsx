@@ -7,8 +7,6 @@ import { extensionOf, suggestUploadName, type UploadKind, uploadLimits, uploadPa
 import { pathProblem } from '../../../scripts/lib/media.mjs';
 import { button, input, primaryButton } from './dialog';
 
-const passwordKey = 'page-builder-upload-password';
-
 interface UploadProps {
   kind: UploadKind;
   /** the page it's for, in `content/docs` */
@@ -22,8 +20,6 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
   const id = useId();
   const [file, setFile] = useState<File>();
   const [name, setName] = useState('');
-  const [password, setPassword] = useState(readPassword);
-  const [needsPassword, setNeedsPassword] = useState(false);
   const [progress, setProgress] = useState<number>();
   const [message, setMessage] = useState('');
 
@@ -50,9 +46,8 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
     setProgress(0);
     try {
       const size = kind === 'image' ? await measure(file) : '';
-      const response = await fetch('/api/builder/upload/', { method: 'POST', body: JSON.stringify({ path, password }) });
+      const response = await fetch('/api/builder/upload/', { method: 'POST', body: JSON.stringify({ path }) });
       const { token, error } = await response.json();
-      if (response.status === 401) setNeedsPassword(true);
       if (!response.ok) return setMessage(error);
 
       const { url } = await put(path, file, {
@@ -61,8 +56,6 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
         multipart: file.size > 5_000_000,
         onUploadProgress: ({ percentage }) => setProgress(percentage),
       });
-      savePassword(password);
-      setNeedsPassword(false);
       setFile(undefined);
       setMessage('Uploaded.');
       onUpload(url + size);
@@ -126,19 +119,6 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
               Say what it shows. Anyone can open an uploaded file, and it can’t be replaced later.
             </p>
           </div>
-          {needsPassword && (
-            <label className="flex flex-col gap-1.5 text-sm font-medium">
-              Upload password
-              <input
-                type="password"
-                value={password}
-                autoComplete="off"
-                className={`${input} font-normal`}
-                onChange={(event) => setPassword(event.target.value)}
-                onKeyDown={onKeyDown}
-              />
-            </label>
-          )}
           <button type="button" className={`${primaryButton} self-start`} disabled={uploading || !name.trim()} onClick={send}>
             {uploading ? `Uploading… ${Math.round(progress)}%` : 'Upload'}
           </button>
@@ -173,21 +153,4 @@ function explain(error: unknown) {
   if (error instanceof UnreadableImage) return 'That image can’t be opened. Try saving it again as a PNG.';
   if (error instanceof Error && /already exists/.test(error.message)) return 'There’s already a file with that name. Choose another.';
   return 'The file couldn’t be uploaded. Check your internet connection and try again.';
-}
-
-// kept until the tab closes
-function readPassword() {
-  try {
-    return sessionStorage.getItem(passwordKey) ?? '';
-  } catch {
-    return '';
-  }
-}
-
-function savePassword(password: string) {
-  try {
-    sessionStorage.setItem(passwordKey, password);
-  } catch {
-    // private windows can refuse to save
-  }
 }

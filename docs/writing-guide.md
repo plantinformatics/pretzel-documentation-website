@@ -4,7 +4,9 @@ You can do everything here in your web browser, with a GitHub account.
 
 ## Write or edit a page
 
-The easiest way is the [page builder](https://docs.plantinformatics.io/builder/). It shows how your page will look as you type, and points out mistakes.
+The easiest way is the [page builder](https://docs.plantinformatics.io/builder/). It shows how your page will look as you type, and points out mistakes. It asks for a password, which the docs team can give you, and remembers it for 30 days.
+
+To share a link that opens it without asking, add `#password=` and the password to the end: `https://docs.plantinformatics.io/builder/#password=...`. Only send it to people who should have the password.
 
 1. Choose a page to edit, or **New page**.
 2. Make your changes. Pages are written in Markdown, and the buttons add images, cards, tabs and other blocks for you.
@@ -77,7 +79,7 @@ Link to another page by its file name. To link to a heading, add `#` and the hea
 
 ## Images
 
-In the [page builder](https://docs.plantinformatics.io/builder/), choose **Image**, then **Upload an image**. Give it a name and describe what it shows, for people who can't see it. The first upload asks for a password, which the docs team can give you. Use **Download** to upload other files, such as a PDF.
+In the [page builder](https://docs.plantinformatics.io/builder/), choose **Image**, then **Upload an image**. Give it a name and describe what it shows, for people who can't see it. Anyone can open an uploaded file. Use **Download** to upload other files, such as a PDF.
 
 Don't change the numbers at the end of an uploaded image's address, such as `#1200x800`. They are its size.
 

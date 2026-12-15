@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { PageBuilder } from '@/components/builder';
+import { Door } from '@/components/builder/door';
+import { canUseBuilder, isSetUp } from '@/lib/builder-access';
 import { source } from '@/lib/source';
 
 export const metadata: Metadata = {
@@ -8,12 +10,17 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function BuilderPage() {
+export default async function BuilderPage() {
+  const open = await canUseBuilder();
   const pages = source
     .getPages()
     .map(({ data, url, path }) => ({ title: data.title, url: url === '/' ? url : `${url}/`, path }))
     .sort((a, b) => a.path.localeCompare(b.path));
 
   // a preview of a pull request saves to that pull request
-  return <PageBuilder pages={pages} branch={process.env.VERCEL_GIT_COMMIT_REF ?? 'main'} />;
+  return (
+    <Door open={open} isSetUp={isSetUp}>
+      {open && <PageBuilder pages={pages} branch={process.env.VERCEL_GIT_COMMIT_REF ?? 'main'} />}
+    </Door>
+  );
 }
