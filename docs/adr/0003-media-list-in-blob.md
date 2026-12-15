@@ -40,4 +40,4 @@ We would move to Postgres if we needed to know who changed a file, or had many p
 - Finding the current list means listing the numbered files, which needs the store's token. Everything else should read `/api/media/`.
 - A build can't finish if a page uses names and the list can't be loaded. Builds without the token, such as the checks on GitHub, read it from the live site.
 - Turbopack's cache is off for builds, as it would keep old addresses in pages that haven't changed.
-- `media.json` stays for now, because existing pages get their image sizes from it. `bun run upload` adds to both.
+- `media.json` stays for now, because a page that uses an address instead of a name gets its image sizes from it. `bun run upload` adds to both.

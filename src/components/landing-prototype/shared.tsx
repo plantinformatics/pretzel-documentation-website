@@ -4,6 +4,7 @@ import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import Image from 'next/image';
 import icon from '@/app/icon.svg';
 
+// not names, because this is a prototype that readers never see
 export const media = 'https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/';
 export const gutter = 'mx-auto w-full max-w-7xl px-5 md:px-8';
 

@@ -11,10 +11,19 @@ import { githubUrl, joinPage, splitPage, suggestFileName } from '../src/builder/
 import { createSuggestions } from '../src/builder/suggest';
 import { suggestUploadName, uploadKind, uploadPath } from '../src/builder/upload';
 import { pageComponents } from '../src/components/mdx';
+import type { Registry } from '../src/media/types';
 import { storeHost } from '../scripts/lib/media.mjs';
 
 const components = Object.keys(pageComponents);
 const pages = globSync('content/docs/**/*.mdx').map((path) => [path, readFileSync(path, 'utf8')]);
+// a stand-in for the list, as `bun run check:media` checks the names against the real one
+const registry: Registry = {
+  files: Object.fromEntries(
+    pages.flatMap(([, text]) =>
+      [...text.matchAll(/media:([\w/-]+)/g)].map(([, name]) => [name, { versions: [{ url: `https://${storeHost}/images/shared/a.png`, width: 4, height: 3 }] }]),
+    ),
+  ),
+};
 const check = (body: string) => compilePage({ title: 'Test', body }, components);
 
 /** The problems with a page, with where they are. */
@@ -31,7 +40,7 @@ function findBlock(name: string) {
 test('every published page can be opened in the builder', async () => {
   for (const [path, text] of pages) {
     const { title, body } = splitPage(text);
-    const preview = await compilePage({ title, body }, components);
+    const preview = await compilePage({ title, body }, components, registry);
     assert.deepEqual({ path, ...preview, code: undefined }, { path, code: undefined, problems: [] });
   }
 });

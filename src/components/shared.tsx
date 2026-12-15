@@ -13,6 +13,7 @@ export function ContactLink({ children = 'Email us' }: { children?: ReactNode })
 export function FunderLogos() {
   return (
     <Image
+      // not a name, because the page builder draws this in the browser, where names can't be looked up
       src="https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/home/agriculture-victoria-and-grdc-logos.svg"
       alt="Logos of Agriculture Victoria and the Grains Research and Development Corporation"
       width={638}
