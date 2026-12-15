@@ -58,7 +58,7 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
         type="url"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Or paste a web address"
+        placeholder={kind === 'image' ? 'Or paste the address of an image in our store' : 'Or paste a web address'}
         aria-label="Web address"
         required
         className={input}
