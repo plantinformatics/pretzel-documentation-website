@@ -77,11 +77,24 @@ Link to another page by its file name. To link to a heading, add `#` and the hea
 [Split axis](../Basic-Functions/Axis-Title-menu-layout.mdx#split-axis)
 ```
 
-## Images
+## Images and downloads
 
 In the [page builder](https://docs.plantinformatics.io/builder/), choose **Image**, then **Upload an image**. Give it a name and describe what it shows, for people who can't see it. Anyone can open an uploaded file. Use **Download** to upload other files, such as a PDF.
 
-Don't change the numbers at the end of an uploaded image's address, such as `#1200x800`. They are its size.
+Every image and file on the site has a permanent name. To use one, put `media:` before its name:
+
+```md
+![Search results](media:search-tab/search-results)
+[Workshop manual](media:2026-abts/workshop-manual)
+```
+
+```mdx
+<Card title="Workshop manual" href="media:2026-abts/workshop-manual" />
+```
+
+The page builder adds names for you. It also suggests them as you type a link or image, so you can search by typing part of a name. If a name doesn't exist, the page builder and the checks on your pull request show which line it's on.
+
+Full addresses from our file store still work. If one ends in numbers, such as `#1200x800`, keep them. They are the image's size.
 
 Images from other sites stop the page being published, so upload a copy instead. You can still link to a PDF on another site, such as a journal paper.
 

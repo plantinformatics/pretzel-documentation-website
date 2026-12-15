@@ -16,7 +16,7 @@ The Pretzel app's help icons link to particular pages and headings, so those lin
 
 - **Build the site with Fumadocs** (React and Next.js). The owner knows these, and they fit Vercel.
 - **Host it on Vercel**, on the organisation's paid Plantinformatics team. Each pull request gets a preview, and merging to `main` publishes the site.
-- **Keep images and downloads in a public Vercel Blob store.** Pages use the full Blob URL. All media is in one place that the organisation owns, with meaningful names.
+- **Keep images and downloads in a public Vercel Blob store.** Pages first used the full Blob URL, and can now use [a permanent name](0003-media-list-in-blob.md). All media is in one place that the organisation owns, with meaningful names.
 
 ## Alternatives considered
 
@@ -33,6 +33,6 @@ The Pretzel app's help icons link to particular pages and headings, so those lin
 
 - Writers edit pages in the browser. Pages were first a mix of `.md` and `.mdx`, but [are now all `.mdx`](0002-mdx-pages.md).
 - Writers first needed help from someone with Vercel access to publish a new image. They can now upload from the page builder, which has a shared password (`UPLOAD_PASSWORD`). [A list in Blob](0003-media-list-in-blob.md) lets everyone find those files.
-- Pages contain Blob URLs, so leaving Vercel would mean rewriting them. A script could do this.
+- Some pages contain Blob URLs, so leaving Vercel would mean rewriting them. A script could do this.
 - Heading links deliberately follow the same rule as Python-Markdown, which MkDocs used, so that old links keep working.
 - Only block callouts (`:::note`) are parsed. Text such as `A:T` is left alone.

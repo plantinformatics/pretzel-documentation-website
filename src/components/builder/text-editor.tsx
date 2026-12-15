@@ -13,16 +13,17 @@ import { pageColors, pageLanguage } from '@/builder/language';
 import { createSuggestions } from '@/builder/suggest';
 import type { PageInfo, Preview } from '@/builder/types';
 import { available } from '@/lib/products';
+import type { ListedFile } from '@/media/list-files';
 import { pageComponents } from '../mdx';
 import { cardIcons } from '../page-card';
 import { useMediaList } from './media-list';
 
 const products = available.map(({ name }) => name);
 
-const suggestionsFor = (pages: PageInfo[], images: string[]) =>
+const suggestionsFor = (pages: PageInfo[], files: ListedFile[]) =>
   createSuggestions({
     pages,
-    images,
+    files,
     // the others have a Markdown equivalent
     components: Object.keys(pageComponents).filter((name) => /^[A-Z](?!odeBlock|allout)/.test(name)),
     settings: { icon: Object.keys(cardIcons), product: products, name: products },
@@ -84,11 +85,8 @@ export function TextEditor({ ref, initial, pages, preview, label, hint, onChange
 
   const { files = [] } = useMediaList();
   const changed = useEffectEvent(onChange);
-  // the list of images can load, or change, after the editor has started
-  const suggest = useEffectEvent((context: CompletionContext) => {
-    const images = files.filter(({ path }) => path.startsWith('images/')).map(({ address }) => address);
-    return suggestionsFor(pages, images)(context);
-  });
+  // the list of files can load, or change, after the editor has started
+  const suggest = useEffectEvent((context: CompletionContext) => suggestionsFor(pages, files)(context));
   const create = useEffectEvent(
     (parent: HTMLElement) =>
       new EditorView({

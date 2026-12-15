@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   return Response.json({ token });
 }
 
-/** Add a file to the list once the browser has sent it, so that everyone can find it. */
+/** Add a file to the list once the browser has sent it, so that everyone can find it. Gives its permanent name. */
 export async function PUT(request: Request) {
   if (!(await canUseBuilder())) return signedOut();
 
@@ -47,12 +47,11 @@ export async function PUT(request: Request) {
 
   try {
     if (!(await exists(path))) return refuse('That file isn’t in our file store.', 404);
-    await addFile({ url: storeAddress(path), ...size });
+    return Response.json({ name: await addFile({ url: storeAddress(path), ...size }) });
   } catch (error) {
     console.error('Could not add to the list of files', error);
     return refuse('The list of files couldn’t be saved.', 503);
   }
-  return new Response(null, { status: 204 });
 }
 
 const refuse = (error: string, status: number) => Response.json({ error }, { status });

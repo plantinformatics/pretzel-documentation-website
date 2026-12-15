@@ -3,7 +3,9 @@ import type { Root } from 'mdast';
 import type { MdxJsxFlowElement, MdxJsxTextElement } from 'mdast-util-mdx';
 import { visit } from 'unist-util-visit';
 import type { VFile } from 'vfile';
-import { type MediaSizes, strayMedia } from '../../scripts/lib/find-media.mjs';
+import { type Files, type MediaSizes, strayMedia } from '../../scripts/lib/find-media.mjs';
+import { nameIn } from '../../scripts/lib/media.mjs';
+import { unknownName } from '../markdown/remark-media-names.mjs';
 import type { Problem } from './types';
 
 // HTML that pages can use. Anything else has a component or a Markdown equivalent.
@@ -19,7 +21,7 @@ export class PageProblems extends Error {
  * Only allow components from the list, with plain values. A page can't contain
  * code, so previewing one never runs any. Its images have to be in our store.
  */
-export function remarkCheckPage({ components, media }: { components: string[]; media: MediaSizes }) {
+export function remarkCheckPage({ components, media, files }: { components: string[]; media: MediaSizes; files?: Files }) {
   return (tree: Root, file: VFile) => {
     const problems: Problem[] = [];
 
@@ -63,7 +65,13 @@ export function remarkCheckPage({ components, media }: { components: string[]; m
       }
     });
 
-    for (const { url, line, isImage } of strayMedia(tree, media)) {
+    for (const { url, line, isImage } of strayMedia(tree, media, files)) {
+      const name = nameIn(url);
+      if (name !== undefined) {
+        const message = files ? unknownName(name) : 'The list of images and files couldn’t be loaded, so this name can’t be checked. Wait a minute, then change something to try again.';
+        problems.push({ message, line });
+        continue;
+      }
       const message = isImage
         ? `This image isn’t in our image store: ${url} – choose Image above, then “Upload an image”, and use that instead.`
         : `This file isn’t in our file store: ${url} – choose Download above, then “Upload a file”, and use that instead.`;
