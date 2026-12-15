@@ -6,11 +6,11 @@ To request genotype data for your filtered accession records:
 
 1. **Select accessions** from the table by checking the boxes in the first column.
 2. Once selected, open **Genotype Data**
-   ![First five accessions ticked in the passport table, with red arrows to the checkboxes and the Genotype Data tab](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/accessions-selected-for-genotype-data.png)  
+   ![First five accessions ticked in the passport table, with red arrows to the checkboxes and the Genotype Data tab](media:user-guide/accessions-selected-for-genotype-data)  
    _Figure 1: Selecting accessions and identifying genotype data availability_
 
 3. After opening the **Genotype Data** tab, Genolink automatically lists the Gigwa servers associated with the selected samples. A server is listed when its details are recorded for those samples in either the Genolink internal database or the Genesys database.
-   ![Genotype Data tab with a Lookup Data button and a red outline around the Gigwa server found, gigwa.plantinformatics.io](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/gigwa-server-found.png)
+   ![Genotype Data tab with a Lookup Data button and a red outline around the Gigwa server found, gigwa.plantinformatics.io](media:user-guide/gigwa-server-found)
    _Figure 2: Gigwa servers automatically identified for the selected samples_
 
 4. By default, all listed Gigwa servers are treated as public, so no username or password is required. An administrator can enable the credential setting to provide additional security when accessing Gigwa data. When this setting is enabled, a **Public/Private** selection is displayed for every listed server:
@@ -23,14 +23,14 @@ To request genotype data for your filtered accession records:
    • It shows how many of the selected accessions are registered in the **Genesys**.  
    • It also indicates how many of the selected accessions have genotype data in the **Gigwa server**.  
    • The summary lists the **Gigwa datasets** that contain genotype data for those accessions.  
-   ![Search Summary outlined in red, stating that all five accessions have genotypes in Gigwa, beside a table of available datasets](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/genotype-search-summary.png)  
+   ![Search Summary outlined in red, stating that all five accessions have genotypes in Gigwa, beside a table of available datasets](media:user-guide/genotype-search-summary)  
    _Figure 3: Summary showing genotype data availability in Genesys and Gigwa_
 
    Choose **Copy Sample-Names** to copy the discovered sample names to the clipboard. When available, a source table also shows accession, DOI, Genotype ID, and the studies containing each sample. Study headings link to the corresponding Gigwa project.
 
 6. Select one dataset for each listed Gigwa server. A dataset must be selected for every server that will participate in the search. After selecting the datasets, you can further refine the genotype data search in two ways:
 
-   ![Select Dataset section outlined in red, with one of two barley datasets chosen for the Gigwa server](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/gigwa-dataset-selection.png)  
+   ![Select Dataset section outlined in red, with one of two barley datasets chosen for the Gigwa server](media:user-guide/gigwa-dataset-selection)  
    _Figure 4: Dataset selection grouped by Gigwa server_
 
 ## Genotype Data Based on Genomic Region
@@ -38,7 +38,7 @@ To request genotype data for your filtered accession records:
 - Filter results by specific **chromosomes**
 - Define **genomic positions** (start–end ranges)
 
-![PositionRange filter type selected, showing boxes for start and end position and a chromosome dropdown](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/position-range-filter.png)  
+![PositionRange filter type selected, showing boxes for start and end position and a chromosome dropdown](media:user-guide/position-range-filter)  
 _Figure 5: Refining genotype data search using chromosome and position filters_
 
 ## Genotype Data Based on Marker Names
@@ -46,7 +46,7 @@ _Figure 5: Refining genotype data search using chromosome and position filters_
 - Filter results using **Variant IDs** that correspond to specific genomic regions.
 - Enter multiple Variant IDs separated by commas.
 
-![VariantIDs filter type selected, showing a box for entering variants separated by commas](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/variant-ids-filter.png)  
+![VariantIDs filter type selected, showing a box for entering variants separated by commas](media:user-guide/variant-ids-filter)  
 _Figure 6: Refining genotype data search using Variant IDs_
 
 Only one of the genomic-region and Variant-ID filters is active at a time. Switching filter type clears values belonging to the other type.
@@ -60,7 +60,7 @@ If you do not apply any of the above filters (chromosome, position, or variant I
 After configuring your filters (or leaving them empty), click **Search Genotype** to retrieve the results.  
 You can perform multiple genotype searches on the same selected accessions by simply adjusting filters and clicking **Search Genotype** again. The **Reset** button is only used when you want to choose a new set of accessions from the Passport-Data tab before running a new genotype search.
 
-![Colour-coded genotype results table for five accessions, with the page navigation buttons below it outlined in red](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/genotype-results-page-buttons.png)  
+![Colour-coded genotype results table for five accessions, with the page navigation buttons below it outlined in red](media:user-guide/genotype-results-page-buttons)  
 _Figure 7: Example of genotype search results_
 
 Gigwa results from participating servers are displayed in a combined table. The fixed columns identify each variant:
@@ -80,5 +80,5 @@ Once the server is chosen, click the **Export VCF** button to download the genot
 
 VCF export is performed for one server at a time because each server may contain a different dataset or set of samples. Repeat the export for another server when required. The export uses the selected dataset, samples, and active variant or position filter.
 
-![Server dropdown and Export VCF button outlined in red below the genotype results table](https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images/genolink/user-guide/export-vcf-button.png)  
+![Server dropdown and Export VCF button outlined in red below the genotype results table](media:user-guide/export-vcf-button)  
 _Figure 8: Exporting genotype data in VCF format_

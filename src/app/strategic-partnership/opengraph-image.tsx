@@ -1,17 +1,20 @@
 import { ImageResponse } from 'next/og';
+import { recentRegistry } from '@/media/current';
 
 // the picture a link to this page shows in Teams, Slack, email and social media
 export const alt = 'Australian Grains Genebank Strategic Partnership, over a field of green wheat';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const blob = 'https://kyn4xxfhnpebbs3t.public.blob.vercel-storage.com/images';
+const photo = 'home/wheat-field';
 
-export default function Image() {
+export default async function Image() {
+  const { files } = await recentRegistry([photo]);
+
   return new ImageResponse(
     <div style={{ display: 'flex', width: '100%', height: '100%', position: 'relative', background: '#1f3d1a' }}>
       <img
-        src={`${blob}/strategic-partnership/home/wheat-field.png`}
+        src={files[photo].versions.at(-1)!.url}
         alt=""
         width={1200}
         height={630}

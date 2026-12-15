@@ -8,7 +8,8 @@ export async function fetchRegistry(): Promise<Registry> {
   try {
     if (process.env.BLOB_READ_WRITE_TOKEN) return await loadRegistry();
 
-    const response = await fetch(site, { cache: 'no-store', signal: AbortSignal.timeout(30_000) });
+    // without `no-store`, which would stop pages being prepared at build time. Next doesn't keep the answer anyway.
+    const response = await fetch(site, { signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`${site} answered ${response.status}`);
     return await response.json();
   } catch (error) {
