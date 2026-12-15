@@ -96,7 +96,7 @@ export function Replace({ kind, current, onReplaced }: ReplaceProps) {
           <FileChooser kind={kind} label={`Choose a new ${thing}`} file={file} disabled={busy} onChoose={start}>
             {(file || unused) && (
               <button type="button" className={`${primaryButton} self-start`} disabled={busy} onClick={replace}>
-                {progress !== undefined ? `Uploading… ${Math.round(progress)}%` : unused ? 'Try replacing it again' : 'Replace it on the live site'}
+                {progress !== undefined ? `Uploading… ${Math.round(progress)}%` : saving ? 'Replacing…' : unused ? 'Try replacing it again' : 'Replace it on the live site'}
               </button>
             )}
             <p role="status" className="empty:sr-only">
@@ -120,7 +120,7 @@ function UsedOn({ uses: { pages, note }, thing }: { uses: Uses; thing: string })
     <>
       {pages.length > 0 ? (
         <>
-          <p>This will change {pages.length === 1 ? 'the page that uses' : `all ${pages.length} pages that use`} this {thing}:</p>
+          <p>This will change {pages.length === 1 ? 'the page that uses' : `the ${pages.length} pages that use`} this {thing}:</p>
           <ul className="list-disc ps-5">
             {pages.map(({ title, url }) => (
               <li key={url}>

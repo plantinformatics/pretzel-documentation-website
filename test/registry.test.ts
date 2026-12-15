@@ -137,9 +137,10 @@ test('replacements and uploads saved at the same time are all kept', async () =>
 test('asking for the same replacement again changes nothing', async () => {
   const { files, store } = createStore();
   const name = await addFile(photo(''), store);
+  const saved = files.size;
   await replaceFile(name, photo('-v2'), store);
   await replaceFile(name, photo('-v2'), store);
-  assert.equal(files.size, 2);
+  assert.equal(files.size, saved + 1);
 });
 
 test('a replacement needs a name that exists and the same kind of file', async () => {
