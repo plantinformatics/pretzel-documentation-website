@@ -1,14 +1,19 @@
-/** Check that every image and download in the pages is in our Blob store. */
+/** Check that every image and download in the pages is in our Blob store, and every name is in its list. */
 import { glob, readFile } from 'node:fs/promises';
+import { fetchRegistry } from '../src/media/current.ts';
 import { findStrayMedia, findUploadedMedia } from './lib/find-media.mjs';
+import { nameIn } from './lib/media.mjs';
 
 const media = JSON.parse(await readFile('media.json', 'utf8'));
+const { files } = await fetchRegistry();
 let count = 0;
 
 for await (const file of glob('content/docs/**/*.{md,mdx}')) {
   const page = await readFile(file, 'utf8');
   try {
-    for (const { url, line } of findStrayMedia(page, media)) report(file, line, url);
+    for (const { url, line } of findStrayMedia(page, media, files)) {
+      report(file, line, nameIn(url) === undefined ? url : `There’s no image or file called “${nameIn(url)}”`);
+    }
     // these aren't in media.json, so ask the store
     for (const { url, line } of findUploadedMedia(page, media)) {
       const { ok, status } = await fetch(url, { method: 'HEAD' });

@@ -12,7 +12,7 @@ const media = { 'https://store.example/images/a.png': { width: 640, height: 480 
 
 /** Render a page the way the site does, with stand-ins for the UI components. */
 async function render(source, { title } = {}) {
-  const options = await applyMdxPreset(createMarkdownOptions({ media }))();
+  const options = await applyMdxPreset(createMarkdownOptions({ media, loadRegistry: async () => ({ files: {} }) }))();
   const { default: Content } = await evaluate({ value: source, data: { frontmatter: { title } } }, { ...options, ...runtime, format: 'mdx' });
   const tag = (name) => {
     const Stub = (props) => createElement(name, { 'data-type': props.type }, props.children);
