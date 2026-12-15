@@ -1,15 +1,9 @@
 import { generateClientTokenFromReadWriteToken } from '@vercel/blob/client';
-import { z } from 'zod';
 import { storeAddress } from '../../../../../scripts/lib/media.mjs';
 import { uploadKind, uploadLimits } from '@/builder/upload';
 import { canUseBuilder } from '@/lib/builder-access';
+import { refuse, signedOut, uploadedSchema, uploadSchema } from '@/lib/builder-api';
 import { addFile, exists } from '@/media/registry';
-
-const uploadSchema = z.object({ path: z.string().max(300) });
-const pixels = z.number().int().positive().max(100_000).optional();
-const uploadedSchema = uploadSchema.extend({ width: pixels, height: pixels });
-
-const signedOut = () => refuse('You need to enter the password again. Reload this page. Your draft is saved in this browser.', 401);
 
 /**
  * Let the page builder put one file in our Blob store. The browser sends the file straight
@@ -53,5 +47,3 @@ export async function PUT(request: Request) {
     return refuse('The list of files couldn’t be saved.', 503);
   }
 }
-
-const refuse = (error: string, status: number) => Response.json({ error }, { status });

@@ -1,12 +1,11 @@
 import { ImageResponse } from 'next/og';
 import { recentRegistry } from '@/media/current';
+import { linkPreviewPhoto as photo } from '@/media/uses';
 
 // the picture a link to this page shows in Teams, Slack, email and social media
 export const alt = 'Australian Grains Genebank Strategic Partnership, over a field of green wheat';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-
-const photo = 'home/wheat-field';
 
 export default async function Image() {
   const { files } = await recentRegistry([photo]);
