@@ -7,7 +7,7 @@ export interface FileVersion {
 }
 
 export interface MediaFile {
-  /** oldest first, so the last is the current one */
+  /** the last is the current one. The others are in no useful order, as an earlier one can be put back. */
   versions: FileVersion[];
   /** when it will be deleted, as an ISO date. Permanent files don't have one. */
   expires?: string;

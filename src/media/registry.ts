@@ -37,15 +37,13 @@ export function addFile(file: FileVersion, store: RegistryStore = blobStore): Pr
   });
 }
 
-/** A replacement that isn't possible, with a message for the person who asked. */
+/** A change to a file's versions that isn't possible, with a message for the person who asked. */
 export class CannotReplace extends Error {}
 
 /** Make an uploaded file the current version of a name. The earlier versions are kept, and so is when it expires. */
 export function replaceFile(name: string, file: FileVersion, store: RegistryStore = blobStore): Promise<void> {
   return save(store, (files) => {
-    if (!Object.hasOwn(files, name)) throw new CannotReplace(`There’s no image or file called “${name}”.`);
-
-    const { versions } = files[name];
+    const { versions } = findFile(name, files);
     const kind = kindAt(versions.at(-1)!.url);
     // the type can change, such as PNG to JPG or XLS to XLSX, as a page shows or links to either in the same way
     if (kindAt(file.url) !== kind) {
@@ -56,6 +54,25 @@ export function replaceFile(name: string, file: FileVersion, store: RegistryStor
 
     return { result: undefined, changed: { [name]: { ...files[name], versions: [...versions, file] } } };
   });
+}
+
+/** Make an earlier version of a file the current one again, by moving it to the end. Every version is kept, so this can be undone too. */
+export function restoreVersion(name: string, url: string, store: RegistryStore = blobStore): Promise<void> {
+  return save(store, (files) => {
+    const { versions } = findFile(name, files);
+    const version = versions.find((version) => version.url === url);
+    if (!version) throw new CannotReplace(`That isn’t a version of “${name}”.`);
+    // asked twice, or someone else has already put it back
+    if (version === versions.at(-1)) return { result: undefined };
+
+    const others = versions.filter((other) => other !== version);
+    return { result: undefined, changed: { [name]: { ...files[name], versions: [...others, version] } } };
+  });
+}
+
+function findFile(name: string, files: Registry['files']) {
+  if (!Object.hasOwn(files, name)) throw new CannotReplace(`There’s no image or file called “${name}”.`);
+  return files[name];
 }
 
 /**
@@ -158,12 +175,14 @@ const blobStore: RegistryStore = {
 };
 
 /** Whether a file is in our store. */
-export async function exists(path: string) {
+export const exists = async (path: string) => !!(await uploadedAt(path));
+
+/** When a file reached our store, or `undefined` if it isn't there. */
+export async function uploadedAt(path: string): Promise<Date | undefined> {
   try {
-    await head(path);
-    return true;
+    return (await head(path)).uploadedAt;
   } catch (error) {
-    if (error instanceof BlobNotFoundError) return false;
+    if (error instanceof BlobNotFoundError) return undefined;
     throw error;
   }
 }
