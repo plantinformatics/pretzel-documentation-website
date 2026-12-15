@@ -20,6 +20,8 @@ A few people write pages, and they rarely upload at the same moment.
 - `/api/media/` gives the current list, without caching. Previews and the live site share it.
 - Pages use names, such as `media:search-tab/search-results`, and never addresses. Each build looks up the current address and size, so readers don't depend on the list.
 - To replace a file, put the new one at a new address and add it as the last version of the same name, then rebuild the site with a deploy hook. The old file isn't overwritten, because browsers keep copies for 30 days. Its type can change, but an image stays an image, as pages show images and link to files.
+- To put back an earlier version, move it to the end of that name's versions, in a new list. We don't go back to an old list, as that would lose changes to other files. Every version is kept, so this can be undone too.
+- The order of the versions only says which is current. The page builder gets their dates from the store, so the list doesn't need them.
 - The store is public, so the list never contains people's names.
 
 ## Alternatives considered

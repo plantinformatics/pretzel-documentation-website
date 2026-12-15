@@ -7,6 +7,8 @@ export interface ListedFile {
   url: string;
   /** where it is in the store, such as `images/shared/example.png` */
   path: string;
+  /** whether it has versions that aren't in use */
+  hasOthers: boolean;
 }
 
 /** The current version of each file, for choosing from. */
@@ -14,7 +16,7 @@ export function listFiles({ files }: Registry): ListedFile[] {
   return Object.entries(files)
     .map(([name, { versions }]) => {
       const { url } = versions.at(-1)!;
-      return { name, url, path: new URL(url).pathname.slice(1) };
+      return { name, url, path: new URL(url).pathname.slice(1), hasOthers: versions.length > 1 };
     })
     .sort((a, b) => (a.path < b.path ? -1 : 1));
 }

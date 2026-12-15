@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { Fragment, useEffect, useId, useState } from 'react';
 import { mediaAddress } from '../../../scripts/lib/media.mjs';
 import { button, input } from './dialog';
 import { useMediaList } from './media-list';
+import { OtherVersions } from './other-versions';
 import { Replace } from './replace';
 import { Upload } from './upload';
 
@@ -67,7 +68,12 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
         // eslint-disable-next-line @next/next/no-img-element -- only shown while choosing
         <img src={chosen.url} alt="The image you chose" className="max-h-48 rounded-lg border object-contain" />
       )}
-      {chosen && chosen.path.startsWith(folder) && <Replace key={chosen.name} kind={kind} current={chosen} onReplaced={refresh} />}
+      {chosen && chosen.path.startsWith(folder) && (
+        <Fragment key={chosen.name}>
+          <Replace kind={kind} current={chosen} onReplaced={refresh} />
+          {chosen.hasOthers && <OtherVersions kind={kind} current={chosen} onRestored={refresh} />}
+        </Fragment>
+      )}
       <input
         type="url"
         value={value}

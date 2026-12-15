@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { storeHost } from '../scripts/lib/media.mjs';
-import { addFile, CannotReplace, loadRegistry, type RegistryStore, replaceFile } from '../src/media/registry';
+import { addFile, CannotReplace, loadRegistry, type RegistryStore, replaceFile, restoreVersion } from '../src/media/registry';
 
 const address = (path: string) => `https://${storeHost}/${path}`;
 
@@ -159,4 +159,83 @@ test('a replacement needs a name that exists and the same kind of file', async (
 
   await replaceFile(manual, sheet, store);
   assert.equal((await loadRegistry(store)).files[manual].versions.length, 2);
+});
+
+const versionsOf = async (name: string, store: RegistryStore) => (await loadRegistry(store)).files[name].versions;
+
+/** A photo with three versions, and another file. */
+async function createVersions() {
+  const { files, store } = createStore();
+  const name = await addFile(photo(''), store);
+  for (const version of ['-v2', '-v3']) await replaceFile(name, photo(version), store);
+  const other = await addFile({ url: address('images/one/new-page/other.png') }, store);
+  return { files, store, name, other };
+}
+
+test('putting back a version makes it the current one, with its own size, and keeps the rest', async () => {
+  const { files, store } = createStore();
+  const first = { url: address('images/one/new-page/photo.png'), width: 40, height: 30 };
+  files.set('registry/000001.json', JSON.stringify({ extra: 1, files: { 'page/a': { versions: [first, photo('-v2')], expires: '2027-01-01' } } }));
+  await restoreVersion('page/a', first.url, store);
+  assert.deepEqual(await loadRegistry(store), { extra: 1, files: { 'page/a': { versions: [photo('-v2'), first], expires: '2027-01-01' } } });
+});
+
+test('putting a version back can be undone, however many times, without the list of versions growing', async () => {
+  const { store, name } = await createVersions();
+  for (const version of ['', '-v3', '', '-v3', '-v2']) {
+    await restoreVersion(name, photo(version).url, store);
+    const versions = await versionsOf(name, store);
+    assert.deepEqual(versions.at(-1), photo(version));
+    assert.deepEqual(versions.map(({ url }) => url).sort(), ['', '-v2', '-v3'].map((version) => photo(version).url).sort());
+  }
+});
+
+test('putting back the current version changes nothing', async () => {
+  const { files, store, name } = await createVersions();
+  const saved = files.size;
+  await restoreVersion(name, photo('-v3').url, store);
+  await restoreVersion(name, photo('').url, store);
+  await restoreVersion(name, photo('').url, store);
+  assert.equal(files.size, saved + 1);
+});
+
+test('changes to other files since the replacement, or at the same moment, are kept when a version is put back', async () => {
+  const { store, name, other } = await createVersions();
+  await replaceFile(other, { url: address('images/one/new-page/other-v2.png') }, store);
+  const [, added] = await Promise.all([
+    restoreVersion(name, photo('').url, store),
+    addFile({ url: address('images/one/new-page/new.png') }, store),
+    replaceFile(other, { url: address('images/one/new-page/other-v3.png') }, store),
+  ]);
+
+  const { files } = await loadRegistry(store);
+  assert.deepEqual(files[name].versions.at(-1), photo(''));
+  assert.ok(files[added]);
+  assert.deepEqual(
+    files[other].versions.map(({ url }) => url),
+    ['other', 'other-v2', 'other-v3'].map((file) => address(`images/one/new-page/${file}.png`)),
+  );
+});
+
+test('no version is lost when people put back and replace the same file at once', async () => {
+  const { store, name } = await createVersions();
+  await Promise.all([
+    restoreVersion(name, photo('').url, store),
+    restoreVersion(name, photo('-v2').url, store),
+    replaceFile(name, photo('-v4'), store),
+  ]);
+  const urls = (await versionsOf(name, store)).map(({ url }) => url);
+  assert.deepEqual([...urls].sort(), ['', '-v2', '-v3', '-v4'].map((version) => photo(version).url).sort());
+  assert.notEqual(urls.at(-1), photo('-v3').url);
+});
+
+test('only a version of the same file can be put back', async () => {
+  const { files, store, name, other } = await createVersions();
+  const saved = files.size;
+  await assert.rejects(restoreVersion(other, photo('').url, store), (error) => error instanceof CannotReplace && /version/.test(error.message));
+  for (const missing of ['new-page/phto', 'constructor']) {
+    await assert.rejects(restoreVersion(missing, photo('').url, store), (error) => error instanceof CannotReplace && error.message.includes(`“${missing}”`));
+  }
+  assert.equal(files.size, saved);
+  assert.equal((await versionsOf(name, store)).length, 3);
 });

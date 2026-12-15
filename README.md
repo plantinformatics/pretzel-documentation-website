@@ -52,7 +52,7 @@ These run on every pull request. Merging to `main` publishes the site.
 
 ## The deploy hook
 
-When someone replaces an image or file in the page builder, the live site has to be built again to show it. The page builder starts this by calling a [Vercel deploy hook](https://vercel.com/docs/deploy-hooks), an address that builds `main`. It's kept in `DEPLOY_HOOK_URL` on Vercel, for production and previews. It's a secret, because anyone who has it can start a build.
+When someone replaces an image or file in the page builder, or puts back an earlier version, the live site has to be built again to show it. The page builder starts this by calling a [Vercel deploy hook](https://vercel.com/docs/deploy-hooks), an address that builds `main`. It's kept in `DEPLOY_HOOK_URL` on Vercel, for production and previews. It's a secret, because anyone who has it can start a build.
 
 To make a new one, such as if the old one was shared by mistake:
 
@@ -61,7 +61,7 @@ To make a new one, such as if the old one was shared by mistake:
 3. In **Settings**, then **Environment Variables**, save it as `DEPLOY_HOOK_URL`, marked as sensitive, for production and preview.
 4. Redeploy the site, so that it uses the new address.
 
-Without it, files can still be replaced, but the page builder says that the site couldn't be updated. The next build shows the new files.
+Without it, files can still be replaced or put back, but the page builder says that the site couldn't be updated. The next build shows the change.
 
 ## Analytics
 

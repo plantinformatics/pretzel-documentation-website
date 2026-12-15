@@ -109,6 +109,17 @@ You can change an image or file on every page that uses it, without editing the 
 
 This changes the live site in a few minutes, without a review. The name stays the same, and the old file is kept. An image can only be replaced with an image, and a file with a file, but the type can change, such as PNG to JPG or PDF to XLSX. If a link says "PDF", remember to change it.
 
+### Put back an earlier version
+
+If you replaced the wrong image or file, or the new one isn't right, you can put back an old one:
+
+1. In the page builder, choose **Image** or **Download**, then find the file and select it.
+2. Choose **Other versions of this image** or **Other versions of this file**. You only see this if it has been replaced before.
+3. Check the pages that use it, as you would when you replace it.
+4. Choose a version by its date and picture, then **Put it back on the live site**. To look at one first, open it.
+
+This also changes the live site in a few minutes, without a review. It only changes that file, and every version is kept, so you can change your mind. The dates are when each file reached our file store. Files from our old site were all copied there together, so they're older than their dates.
+
 ## YouTube videos
 
 Use the last part of the video's address, after `v=`, as its `id`. Give it a useful `title`:
