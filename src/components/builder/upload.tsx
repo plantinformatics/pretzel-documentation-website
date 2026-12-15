@@ -1,12 +1,10 @@
 'use client';
 
-import { put } from '@vercel/blob/client';
-import { Upload as UploadIcon } from 'lucide-react';
-import { type KeyboardEvent, useId, useRef, useState } from 'react';
-import { extensionOf, suggestUploadName, type UploadKind, uploadLimits, uploadPath, uploadTypes } from '@/builder/upload';
-import type { FileVersion } from '@/media/types';
+import { type KeyboardEvent, useId, useState } from 'react';
+import { extensionOf, suggestUploadName, type UploadKind, uploadPath } from '@/builder/upload';
 import { mediaAddress, pathProblem } from '../../../scripts/lib/media.mjs';
 import { button, input, primaryButton } from './dialog';
+import { FileChooser, type SentFile, useSendFile } from './send-file';
 
 interface UploadProps {
   kind: UploadKind;
@@ -19,65 +17,38 @@ interface UploadProps {
 
 /** Put a file from this computer on the site. */
 export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
-  const chooser = useRef<HTMLInputElement>(null);
   const id = useId();
-  const [file, setFile] = useState<File>();
+  const { file, choose, send, progress, message, setMessage } = useSendFile(kind);
   const [name, setName] = useState('');
-  const [progress, setProgress] = useState<number>();
-  const [message, setMessage] = useState('');
   /** in the store, but not in the list yet */
-  const [unlisted, setUnlisted] = useState<{ path: string } & FileVersion>();
-
-  const types = uploadTypes[kind];
+  const [unlisted, setUnlisted] = useState<SentFile>();
+  const [listing, setListing] = useState(false);
   const uploading = progress !== undefined;
 
-  function choose(file?: File) {
-    if (!file) return;
-    setFile(undefined);
-    if (!types.includes(extensionOf(file.name))) return setMessage(`Choose one of these types of file: ${types.join(', ')}.`);
-    if (file.size > uploadLimits[kind] * 1_000_000) return setMessage(`Choose a file smaller than ${uploadLimits[kind]} MB.`);
-    setMessage('');
+  function start(file: File) {
+    if (!choose(file)) return;
     setUnlisted(undefined);
     setName(suggestUploadName(file.name));
-    setFile(file);
   }
 
-  async function send() {
+  async function upload() {
     if (!file || uploading) return;
     const path = uploadPath(kind, page, name, extensionOf(file.name));
-    const problem = pathProblem(path);
-    if (problem) return setMessage('Give it a name that says what it shows, such as “search results”.');
+    if (pathProblem(path)) return setMessage('Give it a name that says what it shows, such as “search results”.');
 
-    setMessage('');
-    setProgress(0);
-    try {
-      const size = kind === 'image' ? await measure(file) : {};
-      const response = await fetch('/api/builder/upload/', { method: 'POST', body: JSON.stringify({ path }) });
-      const { token, error } = await response.json();
-      if (!response.ok) return setMessage(error);
-
-      const { url } = await put(path, file, {
-        access: 'public',
-        token,
-        multipart: file.size > 5_000_000,
-        onUploadProgress: ({ percentage }) => setProgress(percentage),
-      });
-      setFile(undefined);
-      await addToList({ path, url, ...size });
-    } catch (error) {
-      setMessage(explain(error));
-    } finally {
-      setProgress(undefined);
-    }
+    const sent = await send(path);
+    if (sent) await addToList(sent);
   }
 
   /** Give the file its name. Pages can't use it without one. */
-  async function addToList(uploaded: { path: string } & FileVersion) {
+  async function addToList(uploaded: SentFile) {
     const { path, width, height } = uploaded;
+    setListing(true);
     setMessage('Uploaded. Adding it to the list…');
     const name = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
       .then(async (response): Promise<string | undefined> => (response.ok ? (await response.json()).name : undefined))
       .catch(() => undefined);
+    setListing(false);
     setUnlisted(name ? undefined : uploaded);
     setMessage(name ? 'Uploaded.' : 'Uploaded, but it couldn’t be added to the list, so you can’t use it yet.');
     if (!name) return;
@@ -90,35 +61,11 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
   function onKeyDown(event: KeyboardEvent) {
     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
     event.preventDefault();
-    send();
+    upload();
   }
 
   return (
-    <div
-      className="flex flex-col gap-3 rounded-lg border border-dashed p-3"
-      onDragOver={(event) => event.preventDefault()}
-      onDrop={(event) => {
-        event.preventDefault();
-        if (!uploading) choose(event.dataTransfer.files[0]);
-      }}
-    >
-      <input
-        ref={chooser}
-        type="file"
-        hidden
-        accept={types.map((type) => `.${type}`).join(',')}
-        onChange={(event) => {
-          choose(event.target.files?.[0]);
-          // so that the same file can be chosen again
-          event.target.value = '';
-        }}
-      />
-      <div className="flex flex-wrap items-center gap-3 text-sm">
-        <button type="button" className={button} disabled={uploading} onClick={() => chooser.current?.click()}>
-          <UploadIcon className="size-4" aria-hidden /> {kind === 'image' ? 'Upload an image' : 'Upload a file'}
-        </button>
-        <span className="min-w-0 break-all text-fd-muted-foreground">{file ? file.name : 'or drop it here'}</span>
-      </div>
+    <FileChooser kind={kind} label={kind === 'image' ? 'Upload an image' : 'Upload a file'} file={file} disabled={uploading || listing} onChoose={start}>
       {file && (
         <>
           <div className="flex flex-col gap-1.5">
@@ -136,10 +83,10 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
               onKeyDown={onKeyDown}
             />
             <p id={`${id}-hint`} className="text-xs text-fd-muted-foreground">
-              Say what it shows. Anyone can open an uploaded file, and it can’t be replaced later.
+              Say what it shows. Anyone can open an uploaded file.
             </p>
           </div>
-          <button type="button" className={`${primaryButton} self-start`} disabled={uploading || !name.trim()} onClick={send}>
+          <button type="button" className={`${primaryButton} self-start`} disabled={uploading || !name.trim()} onClick={upload}>
             {uploading ? `Uploading… ${Math.round(progress)}%` : 'Upload'}
           </button>
         </>
@@ -148,34 +95,10 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
         {message}
       </p>
       {unlisted && (
-        <button type="button" className={`${button} self-start`} onClick={() => addToList(unlisted)}>
+        <button type="button" className={`${button} self-start`} disabled={listing} onClick={() => addToList(unlisted)}>
           Try adding it again
         </button>
       )}
-    </div>
+    </FileChooser>
   );
-}
-
-/** An image's size, so the page can leave room for it. */
-async function measure(file: File): Promise<Pick<FileVersion, 'width' | 'height'>> {
-  const url = URL.createObjectURL(file);
-  try {
-    const image = new Image();
-    image.src = url;
-    await image.decode().catch(() => {
-      throw new UnreadableImage();
-    });
-    const { naturalWidth: width, naturalHeight: height } = image;
-    return width && height ? { width, height } : {};
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-class UnreadableImage extends Error {}
-
-function explain(error: unknown) {
-  if (error instanceof UnreadableImage) return 'That image can’t be opened. Try saving it again as a PNG.';
-  if (error instanceof Error && /already exists/.test(error.message)) return 'There’s already a file with that name. Choose another.';
-  return 'The file couldn’t be uploaded. Check your internet connection and try again.';
 }

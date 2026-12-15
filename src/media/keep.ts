@@ -85,7 +85,7 @@ export async function keepFiles(build: Build, used: string[], { files = blobFile
 
   if (build === 'production') {
     // the list first, so that a preview build running at the same time can see it and undo its own change
-    const { files: latest } = await setExpiries(new Map(changing.map((name) => [name, undefined])), list);
+    const latest = await setExpiries(new Map(changing.map((name) => [name, undefined])), list);
     await keepForGood(urlsIn(latest, changing));
     return changing;
   }

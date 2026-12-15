@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from 'react';
 import { mediaAddress } from '../../../scripts/lib/media.mjs';
 import { button, input } from './dialog';
 import { useMediaList } from './media-list';
+import { Replace } from './replace';
 import { Upload } from './upload';
 
 interface MediaPickerProps {
@@ -66,6 +67,7 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
         // eslint-disable-next-line @next/next/no-img-element -- only shown while choosing
         <img src={chosen.url} alt="The image you chose" className="max-h-48 rounded-lg border object-contain" />
       )}
+      {chosen && chosen.path.startsWith(folder) && <Replace key={chosen.name} kind={kind} current={chosen} onReplaced={refresh} />}
       <input
         type="url"
         value={value}

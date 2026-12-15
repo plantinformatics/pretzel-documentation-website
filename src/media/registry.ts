@@ -6,6 +6,7 @@
  */
 import { BlobNotFoundError, head, list, put } from '@vercel/blob';
 import { storeAddress } from '../../scripts/lib/media.mjs';
+import { kindOf } from '../builder/upload';
 import type { FileVersion, Registry } from './types';
 
 /** Where the numbered files are kept. */
@@ -26,41 +27,70 @@ export async function loadRegistry(store: RegistryStore = blobStore): Promise<Re
 }
 
 /** Add an uploaded file to the list, and give its permanent name. */
-export async function addFile(file: FileVersion, store: RegistryStore = blobStore): Promise<string> {
-  let name!: string;
-  await save(({ files }) => {
-    const existing = Object.entries(files).find(([, { versions }]) => versions.some(({ url }) => url === file.url));
-    name = existing?.[0] ?? nameFor(file.url, files);
-    return existing ? files : { ...files, [name]: { versions: [file] } };
-  }, store);
-  return name;
+export function addFile(file: FileVersion, store: RegistryStore = blobStore): Promise<string> {
+  return save(store, (files) => {
+    const existing = Object.entries(files).find(([, { versions }]) => hasVersion(versions, file));
+    if (existing) return { result: existing[0] };
+
+    const name = nameFor(file.url, files);
+    return { result: name, changed: { [name]: { versions: [file] } } };
+  });
+}
+
+/** A replacement that isn't possible, with a message for the person who asked. */
+export class CannotReplace extends Error {}
+
+/** Make an uploaded file the current version of a name. The earlier versions are kept, and so is when it expires. */
+export function replaceFile(name: string, file: FileVersion, store: RegistryStore = blobStore): Promise<void> {
+  return save(store, (files) => {
+    if (!Object.hasOwn(files, name)) throw new CannotReplace(`There’s no image or file called “${name}”.`);
+
+    const { versions } = files[name];
+    const kind = kindAt(versions.at(-1)!.url);
+    // the type can change, such as PNG to JPG or XLS to XLSX, as a page shows or links to either in the same way
+    if (kindAt(file.url) !== kind) {
+      throw new CannotReplace(kind === 'image' ? 'An image can only be replaced with an image.' : 'A file can’t be replaced with an image.');
+    }
+    // asked again, because the first answer was lost
+    if (hasVersion(versions, file)) return { result: undefined };
+
+    return { result: undefined, changed: { [name]: { ...files[name], versions: [...versions, file] } } };
+  });
 }
 
 /**
  * Note when files will be deleted, or that they won't be if there's no date. A file that's
- * already permanent stays permanent. Nothing is saved if nothing changed.
+ * already permanent stays permanent.
  *
- * @returns the current list
+ * @returns the current files in the list
  */
-export function setExpiries(expiries: Map<string, string | undefined>, store: RegistryStore = blobStore): Promise<Registry> {
-  return save(({ files }) => {
-    const changed = [...expiries].filter(([name, date]) => files[name]?.expires && files[name].expires !== date);
-    if (changed.length === 0) return files;
+export function setExpiries(expiries: Map<string, string | undefined>, store: RegistryStore = blobStore): Promise<Registry['files']> {
+  return save(store, (files) => {
+    const different = [...expiries].filter(([name, date]) => files[name]?.expires && files[name].expires !== date);
+    if (different.length === 0) return { result: files };
+
     // JSON leaves out an expiry that's undefined
-    return { ...files, ...Object.fromEntries(changed.map(([name, expires]) => [name, { ...files[name], expires }])) };
-  }, store);
+    const changed = Object.fromEntries(different.map(([name, expires]) => [name, { ...files[name], expires }]));
+    return { result: { ...files, ...changed }, changed };
+  });
 }
 
-/** Save a change to the list, unless it gives back the same files. */
-async function save(change: (registry: Registry) => Registry['files'], store: RegistryStore): Promise<Registry> {
+const hasVersion = (versions: FileVersion[], file: FileVersion) => versions.some(({ url }) => url === file.url);
+const kindAt = (url: string) => kindOf(new URL(url).pathname.slice(1));
+
+/** Save a change to some files, keeping what others save at the same time. Nothing is saved if nothing changed. */
+async function save<Result>(
+  store: RegistryStore,
+  change: (files: Registry['files']) => { result: Result; changed?: Registry['files'] },
+): Promise<Result> {
   for (let attempt = 0; attempt < attempts; attempt++) {
     const { number, registry } = await loadLatest(store);
-    const files = change(registry);
-    if (files === registry.files) return registry;
+    const { result, changed } = change(registry.files);
+    if (!changed) return result;
 
-    const changed = { ...registry, files };
+    const files = { ...registry.files, ...changed };
     const path = `${folder}${String(number + 1).padStart(6, '0')}.json`;
-    if (await store.create(path, JSON.stringify(changed))) return changed;
+    if (await store.create(path, JSON.stringify({ ...registry, files }))) return result;
 
     // someone else saved first, so make the change again to their list
     await new Promise((done) => setTimeout(done, Math.random() * 50 * attempt));

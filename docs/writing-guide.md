@@ -98,6 +98,17 @@ A name is the only way to use one of our files. An older draft may have a full a
 
 Images from other sites stop the page being published, so upload a copy instead. You can still link to a PDF on another site, such as a journal paper.
 
+### Replace an image or file
+
+You can change an image or file on every page that uses it, without editing the pages:
+
+1. In the page builder, choose **Image** or **Download**, then find the file and select it.
+2. Choose **Replace this image** or **Replace this file**. It lists the published pages that use it.
+3. Check those pages. If their text or image descriptions won't match the new file, edit them too.
+4. Choose the new file, then **Replace it on the live site**.
+
+This changes the live site in a few minutes, without a review. The name stays the same, and the old file is kept. An image can only be replaced with an image, and a file with a file, but the type can change, such as PNG to JPG or PDF to XLSX. If a link says "PDF", remember to change it.
+
 ## YouTube videos
 
 Use the last part of the video's address, after `v=`, as its `id`. Give it a useful `title`:
@@ -148,4 +159,4 @@ Where files go:
 
 Use lowercase words joined with hyphens. Describe what the image shows, without numbers for order: `search-results.png`, not `image-3.png`.
 
-Never replace a file, because browsers keep the old one for 30 days. Upload it as `search-results-v2.png` and use its new name in the page.
+The upload command can't replace a file, because browsers keep the old one for 30 days. Use the [page builder](#replace-an-image-or-file) instead.

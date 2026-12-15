@@ -19,6 +19,7 @@ A few people write pages, and they rarely upload at the same moment.
 - Each file has a permanent name, such as `search-tab/search-results`, and one or more versions. It can have an expiry date.
 - `/api/media/` gives the current list, without caching. Previews and the live site share it.
 - Pages use names, such as `media:search-tab/search-results`, and never addresses. Each build looks up the current address and size, so readers don't depend on the list.
+- To replace a file, put the new one at a new address and add it as the last version of the same name, then rebuild the site with a deploy hook. The old file isn't overwritten, because browsers keep copies for 30 days. Its type can change, but an image stays an image, as pages show images and link to files.
 - A file can be set to be deleted on a date. Builds on Vercel protect the files that the site uses: a preview build keeps them for at least 30 more days, and a live build keeps every version of them for good, even if they're later removed from their page. That way, undoing a change or rolling back still works.
 - The store is public, so the list never contains people's names.
 

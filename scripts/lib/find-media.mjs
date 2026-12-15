@@ -27,9 +27,6 @@ const parser = createProcessor({ remarkPlugins: [remarkGfm, remarkBlockDirective
  */
 export const findStrayMedia = (page, files) => strayMedia(parse(page), files);
 
-/** Every image and download in a page. @param {string} page */
-export const findPageMedia = (page) => listMedia(parse(page));
-
 /**
  * The same as `findStrayMedia`, for a page that has already been parsed.
  *
@@ -62,6 +59,13 @@ export function mediaProblem(url, files) {
     ? `This address isn’t in our list of images and files: ${url} – upload it with the Image or Download button in the page builder, or choose one there.`
     : `Use ${mediaAddress(listed)} instead of this address: ${url}`;
 }
+
+/**
+ * The names of the images and downloads that a page uses, each once.
+ *
+ * @param {string} page
+ */
+export const findNames = (page) => [...new Set(findMedia(parse(page)).flatMap(({ url }) => nameIn(url) ?? []))];
 
 function parse(page) {
   // the settings at the top aren't Markdown, but their lines still count

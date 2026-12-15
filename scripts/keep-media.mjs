@@ -4,18 +4,15 @@
  */
 import { glob, readFile } from 'node:fs/promises';
 import { findBuild, keepFiles } from '../src/media/keep.ts';
-import { siteMedia } from '../src/media/site-media.ts';
-import { findPageMedia } from './lib/find-media.mjs';
-import { nameIn } from './lib/media.mjs';
+import { usedInCode } from '../src/media/uses.ts';
+import { findNames } from './lib/find-media.mjs';
+import { mediaAddress } from './lib/media.mjs';
 
 const build = findBuild(process.env);
 if (build) {
-  const used = [...siteMedia];
+  const used = [...usedInCode];
   for await (const file of glob('content/docs/**/*.{md,mdx}')) {
-    for (const { url } of findPageMedia(await readFile(file, 'utf8'))) {
-      // the build refuses anything else
-      if (nameIn(url) !== undefined) used.push(url);
-    }
+    used.push(...findNames(await readFile(file, 'utf8')).map(mediaAddress));
   }
 
   const changed = await keepFiles(build, used);

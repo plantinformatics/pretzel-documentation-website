@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import { storeAddress } from '../scripts/lib/media.mjs';
 import { type FileStore, findBuild, keepFiles } from '../src/media/keep';
 import type { RegistryStore } from '../src/media/registry';
-import { siteMedia } from '../src/media/site-media';
 import type { Registry } from '../src/media/types';
+import { usedInCode } from '../src/media/uses';
 
 const day = 24 * 60 * 60 * 1000;
 const now = new Date('2026-12-15T05:30:00Z');
@@ -272,5 +272,5 @@ test('every file that the site’s own code uses is kept', async () => {
     for (const [name] of code.matchAll(/\bmedia:[\w-]+\/[\w/-]+/g)) found.add(name);
   }
   assert.ok(found.size > 0);
-  assert.deepEqual([...found].filter((used) => !siteMedia.includes(used)), []);
+  assert.deepEqual([...found].filter((used) => !usedInCode.includes(used)), []);
 });
