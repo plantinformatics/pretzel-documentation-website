@@ -26,8 +26,10 @@ export function extensionOf(fileName: string) {
 export function uploadPath(kind: UploadKind, page: string, name: string, extension: string) {
   const root = kind === 'image' ? 'images' : 'downloads';
   const file = `${slug(name)}.${extension}`;
-  const folders = page.replace(/(\/?index)?\.mdx$/, '').split('/').map(slug).filter(Boolean).slice(-2);
-  const folder = [root, ...folders].join('/');
+  const parts = page.replace(/(\/?index)?\.mdx$/, '').split('/').map(slug).filter(Boolean);
+  // the product is part of the section, as two products can have a user guide. Pretzel's sections came first, without it.
+  if (parts.length > 2 && parts[0] === 'pretzel') parts.shift();
+  const folder = [root, parts.slice(0, -1).join('-'), ...parts.slice(-1)].join('/');
   // some pages, such as the home page, have no folder of their own
   return pathProblem(`${folder}/a.${extension}`) ? `${root}/shared/${file}` : `${folder}/${file}`;
 }
