@@ -7,16 +7,13 @@ import { rehypeMediaSize } from './rehype-media-size.mjs';
 /**
  * How pages are turned from Markdown into HTML.
  *
- * @param {{
- *   media: Record<string, { width?: number, height?: number }>,
- *   loadRegistry: Parameters<typeof remarkMediaNames>[0]['loadRegistry'],
- * }} options
+ * @param {Parameters<typeof remarkMediaNames>[0]} options
  * @returns {Exclude<NonNullable<Parameters<typeof import('fumadocs-mdx/config').applyMdxPreset>[0]>, { preset: 'minimal' }>}
  */
-export function createMarkdownOptions({ media, loadRegistry }) {
+export function createMarkdownOptions({ loadRegistry }) {
   return {
     remarkHeadingOptions: { slug: createHeadingSlug() },
-    // images live on Vercel Blob: their sizes come from our lists of files, not from each image
+    // images live on Vercel Blob: their sizes come from our list of files, not from each image
     remarkImageOptions: false,
     // search shows the text of a contact link, as it does for other links
     remarkStructureOptions: { filterElement: (node) => node.name !== 'ContactLink' },
@@ -29,6 +26,6 @@ export function createMarkdownOptions({ media, loadRegistry }) {
       [remarkDirectiveAdmonition, { types: calloutTypes }],
       ...defaults,
     ],
-    rehypePlugins: (defaults) => [[rehypeMediaSize, { media }], ...defaults],
+    rehypePlugins: (defaults) => [rehypeMediaSize, ...defaults],
   };
 }

@@ -5,7 +5,6 @@
  * current list. A numbered file never changes, so a cached copy is never wrong.
  */
 import { BlobNotFoundError, head, list, put } from '@vercel/blob';
-import media from '../../media.json';
 import { storeAddress } from '../../scripts/lib/media.mjs';
 import type { FileVersion, Registry } from './types';
 
@@ -50,17 +49,11 @@ async function loadLatest(store: RegistryStore): Promise<{ number: number; regis
     const number = /^registry\/(\d+)\.json$/.exec(path)?.[1];
     return number ? [{ path, number: Number(number) }] : [];
   });
-  if (numbered.length === 0) return { number: 0, registry: firstRegistry() };
+  // never an empty list, as saving it would lose every name
+  if (numbered.length === 0) throw new Error('There’s no list of files in the store');
 
   const { path, number } = numbered.reduce((a, b) => (b.number > a.number ? b : a));
   return { number, registry: JSON.parse(await store.read(path)) };
-}
-
-/** The files from before there was a list in the store. */
-function firstRegistry(): Registry {
-  const files: Registry['files'] = {};
-  for (const [url, size] of Object.entries(media)) files[nameFor(url, files)] = { versions: [{ url, ...size }] };
-  return { files };
 }
 
 /** A name that isn't taken, such as `search-tab/search-results`. */

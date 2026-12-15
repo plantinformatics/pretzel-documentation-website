@@ -40,18 +40,5 @@ export function pathProblem(path) {
   }
 }
 
-/**
- * Whether an address is for a file the page builder could have uploaded. These aren't in
- * media.json, so an image has its size at the end of its address, such as `#1200x800`.
- */
-export function isUploaded(url) {
-  if (!URL.canParse(url)) return false;
-  const { protocol, host, pathname } = new URL(url);
-  return protocol === 'https:' && host === storeHost && !pathProblem(pathname.slice(1));
-}
-
-/** The size at the end of an uploaded image's address. */
-export function sizeInAddress(url) {
-  const [, width, height] = /#(\d+)x(\d+)$/.exec(url) ?? [];
-  return width && isUploaded(url) ? { width: Number(width), height: Number(height) } : undefined;
-}
+/** Whether an address is for something in our store. Pages use its name instead. */
+export const isInStore = (url) => URL.canParse(url, 'https://example.org') && new URL(url, 'https://example.org').host === storeHost;
