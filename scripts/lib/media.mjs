@@ -1,6 +1,3 @@
-import { fromMarkdown } from 'mdast-util-from-markdown';
-import { visit } from 'unist-util-visit';
-
 export const storeHost = 'kyn4xxfhnpebbs3t.public.blob.vercel-storage.com';
 
 /** A file's address, from its path in our store. */
@@ -37,10 +34,6 @@ export function pathProblem(path) {
   }
 }
 
-// our store, and the places files were kept before it
-const fileHosts =
-  /https:\/\/(?:[\w-]+\.public\.blob\.vercel-storage\.com|github\.com\/user-attachments|raw\.githubusercontent\.com|pretzel-images-public\.)[^\s)"'>\]]*/g;
-
 /**
  * Whether an address is for a file the page builder could have uploaded. These aren't in
  * media.json, so an image has its size at the end of its address, such as `#1200x800`.
@@ -55,35 +48,4 @@ export function isUploaded(url) {
 export function sizeInAddress(url) {
   const [, width, height] = /#(\d+)x(\d+)$/.exec(url) ?? [];
   return width && isUploaded(url) ? { width: Number(width), height: Number(height) } : undefined;
-}
-
-/** Images and downloads in a page that aren't in our Blob store. */
-export function findStrayMedia(page, media) {
-  return findMedia(page).filter((url) => !(url in media) && !isUploaded(url));
-}
-
-/** Images and downloads in a page that were uploaded from the page builder. */
-export function findUploadedMedia(page, media) {
-  return findMedia(page).filter((url) => !(url in media) && isUploaded(url));
-}
-
-function findMedia(page) {
-  const found = [];
-
-  visit(fromMarkdown(page), (node) => {
-    if (node.type === 'image' || node.type === 'definition' || node.type === 'link') {
-      const isImage = node.type === 'image' || /\.(?:png|jpe?g|gif|svg|webp)$/i.test(node.url);
-      if (isImage || node.url.match(fileHosts)) found.push(node.url);
-    }
-    if (node.type === 'html') {
-      const html = node.value.replace(/<!--[\s\S]*?-->/g, '');
-      for (const [, quoted, bare] of html.matchAll(/<img\b[^>]*?\bsrc=(?:["']([^"']+)|([^\s"'>]+))/gi)) {
-        found.push(quoted ?? bare);
-      }
-      found.push(...(html.match(fileHosts) ?? []));
-    }
-    if (node.type === 'text') found.push(...(node.value.match(fileHosts) ?? []));
-  });
-
-  return [...new Set(found)];
 }

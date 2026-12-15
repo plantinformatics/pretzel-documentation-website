@@ -83,13 +83,7 @@ In the [page builder](https://docs.plantinformatics.io/builder/), choose **Image
 
 Don't change the numbers at the end of an uploaded image's address, such as `#1200x800`. They are its size.
 
-If you don't have the password, drag the image into GitHub's editor instead:
-
-```md
-![The Search tab with three markers selected](https://github.com/user-attachments/...)
-```
-
-The media check then fails until someone with Vercel access moves the image to our image store. Ask for this in your pull request, and suggest [a name](#for-whoever-uploads-images).
+Images from other sites stop the page being published, so upload a copy instead. You can still link to a PDF on another site, such as a journal paper.
 
 ## YouTube videos
 
@@ -106,9 +100,9 @@ Help icons in Pretzel link straight to our pages and headings, so a rename can b
 - **Page:** you can change its `title` freely. If you rename the file, update `meta.json` and add a line to `redirects.mjs` sending the old address to the new one.
 - **Heading:** avoid changing it. If you need to, ask a developer first.
 
-## For whoever uploads images
+## For developers: upload from your computer
 
-You need [Bun](https://bun.sh) 1.4 or later and [Node.js](https://nodejs.org) 24, a copy of this repository and access to the Plantinformatics team on Vercel. Set up once:
+The page builder's upload button is usually easier. To use the command line instead, you need [Bun](https://bun.sh) 1.4 or later and [Node.js](https://nodejs.org) 24, a copy of this repository and access to the Plantinformatics team on Vercel. Set up once:
 
 ```bash
 bun install
@@ -124,7 +118,7 @@ Then, on the pull request's branch:
    bun run upload ~/Desktop/results.png images/basic-functions/search-tab/search-results.png
    ```
 
-2. Paste the Markdown it prints over the draft image. Check the description.
+2. Paste the Markdown it prints into the page, and describe the image.
 3. Commit the page **and `media.json`**. Run `bun run check:media` to check you got everything.
 
 Where files go:

@@ -10,8 +10,6 @@ export interface Preview {
   code?: string;
   /** what stops the page working */
   problems: Problem[];
-  /** what to fix, though the page works without it */
-  warnings: Problem[];
 }
 
 /** A published page that can be edited. */

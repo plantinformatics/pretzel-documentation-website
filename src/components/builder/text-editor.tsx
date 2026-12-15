@@ -131,14 +131,12 @@ export function TextEditor({ ref, initial, pages, preview, label, hint, onChange
   useEffect(() => {
     if (!view) return;
     const { doc } = view.state;
-    const mark = (severity: 'error' | 'warning', problems: Preview['problems'] = []) =>
-      problems.flatMap(({ line, message }) => {
-        if (!line || line > doc.lines) return [];
-        const { from, to, text } = doc.line(line);
-        return [{ from: from + text.search(/\S|$/), to, severity, message }];
-      });
-
-    view.dispatch(setDiagnostics(view.state, [...mark('error', preview?.problems), ...mark('warning', preview?.warnings)]));
+    const marks = (preview?.problems ?? []).flatMap(({ line, message }) => {
+      if (!line || line > doc.lines) return [];
+      const { from, to, text } = doc.line(line);
+      return [{ from: from + text.search(/\S|$/), to, severity: 'error' as const, message }];
+    });
+    view.dispatch(setDiagnostics(view.state, marks));
   }, [view, preview]);
 
   return (
