@@ -1,6 +1,6 @@
 'use client';
 
-import { autocompletion } from '@codemirror/autocomplete';
+import { autocompletion, type CompletionContext } from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { indentUnit } from '@codemirror/language';
 import { setDiagnostics } from '@codemirror/lint';
@@ -13,16 +13,16 @@ import { pageColors, pageLanguage } from '@/builder/language';
 import { createSuggestions } from '@/builder/suggest';
 import type { PageInfo, Preview } from '@/builder/types';
 import { available } from '@/lib/products';
-import media from '../../../media.json';
 import { pageComponents } from '../mdx';
 import { cardIcons } from '../page-card';
+import { useMediaList } from './media-list';
 
 const products = available.map(({ name }) => name);
 
-const suggestionsFor = (pages: PageInfo[]) =>
+const suggestionsFor = (pages: PageInfo[], images: string[]) =>
   createSuggestions({
     pages,
-    images: Object.keys(media).filter((url) => new URL(url).pathname.startsWith('/images/')),
+    images,
     // the others have a Markdown equivalent
     components: Object.keys(pageComponents).filter((name) => /^[A-Z](?!odeBlock|allout)/.test(name)),
     settings: { icon: Object.keys(cardIcons), product: products, name: products },
@@ -82,7 +82,13 @@ export function TextEditor({ ref, initial, pages, preview, label, hint, onChange
   const [view, setView] = useState<EditorView | null>(null);
   useImperativeHandle<EditorView | null, EditorView | null>(ref, () => view, [view]);
 
+  const { files = [] } = useMediaList();
   const changed = useEffectEvent(onChange);
+  // the list of images can load, or change, after the editor has started
+  const suggest = useEffectEvent((context: CompletionContext) => {
+    const images = files.filter(({ path }) => path.startsWith('images/')).map(({ address }) => address);
+    return suggestionsFor(pages, images)(context);
+  });
   const create = useEffectEvent(
     (parent: HTMLElement) =>
       new EditorView({
@@ -99,7 +105,7 @@ export function TextEditor({ ref, initial, pages, preview, label, hint, onChange
             EditorView.lineWrapping,
             pageLanguage,
             pageColors,
-            autocompletion({ override: [suggestionsFor(pages)], icons: false }),
+            autocompletion({ override: [(context) => suggest(context)], icons: false }),
             // enough to put a list inside a numbered one
             indentUnit.of('    '),
             // Escape then Tab leaves the text box, for people who use a keyboard to get around

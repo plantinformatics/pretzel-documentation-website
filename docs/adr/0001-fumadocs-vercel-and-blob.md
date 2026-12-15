@@ -32,7 +32,7 @@ The Pretzel app's help icons link to particular pages and headings, so those lin
 ## Consequences
 
 - Writers edit pages in the browser. Pages were first a mix of `.md` and `.mdx`, but [are now all `.mdx`](0002-mdx-pages.md).
-- Writers first needed help from someone with Vercel access to publish a new image. They can now upload from the page builder, which has a shared password (`UPLOAD_PASSWORD`).
+- Writers first needed help from someone with Vercel access to publish a new image. They can now upload from the page builder, which has a shared password (`UPLOAD_PASSWORD`). [A list in Blob](0003-media-list-in-blob.md) lets everyone find those files.
 - Pages contain Blob URLs, so leaving Vercel would mean rewriting them. A script could do this.
 - Heading links deliberately follow the same rule as Python-Markdown, which MkDocs used, so that old links keep working.
 - Only block callouts (`:::note`) are parsed. Text such as `A:T` is left alone.

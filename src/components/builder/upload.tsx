@@ -4,6 +4,8 @@ import { put } from '@vercel/blob/client';
 import { Upload as UploadIcon } from 'lucide-react';
 import { type KeyboardEvent, useId, useRef, useState } from 'react';
 import { extensionOf, suggestUploadName, type UploadKind, uploadLimits, uploadPath, uploadTypes } from '@/builder/upload';
+import { addressOf } from '@/media/list-files';
+import type { FileVersion } from '@/media/types';
 import { pathProblem } from '../../../scripts/lib/media.mjs';
 import { button, input, primaryButton } from './dialog';
 
@@ -11,17 +13,21 @@ interface UploadProps {
   kind: UploadKind;
   /** the page it's for, in `content/docs` */
   page: string;
-  onUpload: (url: string) => void;
+  onUpload: (address: string) => void;
+  /** it's now in the list of files */
+  onListed: () => void;
 }
 
 /** Put a file from this computer on the site. */
-export function Upload({ kind, page, onUpload }: UploadProps) {
+export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
   const chooser = useRef<HTMLInputElement>(null);
   const id = useId();
   const [file, setFile] = useState<File>();
   const [name, setName] = useState('');
   const [progress, setProgress] = useState<number>();
   const [message, setMessage] = useState('');
+  /** in the store, but not in the list yet */
+  const [unlisted, setUnlisted] = useState<{ path: string } & FileVersion>();
 
   const types = uploadTypes[kind];
   const uploading = progress !== undefined;
@@ -32,6 +38,7 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
     if (!types.includes(extensionOf(file.name))) return setMessage(`Choose one of these types of file: ${types.join(', ')}.`);
     if (file.size > uploadLimits[kind] * 1_000_000) return setMessage(`Choose a file smaller than ${uploadLimits[kind]} MB.`);
     setMessage('');
+    setUnlisted(undefined);
     setName(suggestUploadName(file.name));
     setFile(file);
   }
@@ -45,7 +52,7 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
     setMessage('');
     setProgress(0);
     try {
-      const size = kind === 'image' ? await measure(file) : '';
+      const size = kind === 'image' ? await measure(file) : {};
       const response = await fetch('/api/builder/upload/', { method: 'POST', body: JSON.stringify({ path }) });
       const { token, error } = await response.json();
       if (!response.ok) return setMessage(error);
@@ -57,13 +64,26 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
         onUploadProgress: ({ percentage }) => setProgress(percentage),
       });
       setFile(undefined);
-      setMessage('Uploaded.');
-      onUpload(url + size);
+      // first, as using the file closes this, and a problem couldn't be shown or fixed
+      await addToList({ path, url, ...size });
+      onUpload(addressOf({ url, ...size }));
     } catch (error) {
       setMessage(explain(error));
     } finally {
       setProgress(undefined);
     }
+  }
+
+  /** The file can be used without this, but nobody could find it in the search. */
+  async function addToList(uploaded: { path: string } & FileVersion) {
+    const { path, width, height } = uploaded;
+    setMessage('Uploaded. Adding it to the search…');
+    const added = await fetch('/api/builder/upload/', { method: 'PUT', body: JSON.stringify({ path, width, height }) })
+      .then(({ ok }) => ok)
+      .catch(() => false);
+    setUnlisted(added ? undefined : uploaded);
+    setMessage(added ? 'Uploaded.' : 'Uploaded, and you can use it here. It couldn’t be added to the search, so others won’t find it yet.');
+    if (added) onListed();
   }
 
   /** Enter uploads the file, rather than inserting the block. */
@@ -127,12 +147,17 @@ export function Upload({ kind, page, onUpload }: UploadProps) {
       <p role="status" className="text-sm empty:hidden">
         {message}
       </p>
+      {unlisted && (
+        <button type="button" className={`${button} self-start`} onClick={() => addToList(unlisted)}>
+          Try adding it again
+        </button>
+      )}
     </div>
   );
 }
 
-/** An image's size, to go at the end of its address so the page can leave room for it. */
-async function measure(file: File) {
+/** An image's size, so the page can leave room for it. */
+async function measure(file: File): Promise<Pick<FileVersion, 'width' | 'height'>> {
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
@@ -141,7 +166,7 @@ async function measure(file: File) {
       throw new UnreadableImage();
     });
     const { naturalWidth: width, naturalHeight: height } = image;
-    return width && height ? `#${width}x${height}` : '';
+    return width && height ? { width, height } : {};
   } finally {
     URL.revokeObjectURL(url);
   }
