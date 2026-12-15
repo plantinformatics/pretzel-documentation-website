@@ -58,6 +58,23 @@ export function replaceFile(name: string, file: FileVersion, store: RegistryStor
   });
 }
 
+/**
+ * Note when files will be deleted, or that they won't be if there's no date. A file that's
+ * already permanent stays permanent.
+ *
+ * @returns the current files in the list
+ */
+export function setExpiries(expiries: Map<string, string | undefined>, store: RegistryStore = blobStore): Promise<Registry['files']> {
+  return save(store, (files) => {
+    const different = [...expiries].filter(([name, date]) => files[name]?.expires && files[name].expires !== date);
+    if (different.length === 0) return { result: files };
+
+    // JSON leaves out an expiry that's undefined
+    const changed = Object.fromEntries(different.map(([name, expires]) => [name, { ...files[name], expires }]));
+    return { result: { ...files, ...changed }, changed };
+  });
+}
+
 const hasVersion = (versions: FileVersion[], file: FileVersion) => versions.some(({ url }) => url === file.url);
 const kindAt = (url: string) => kindOf(new URL(url).pathname.slice(1));
 
