@@ -3,6 +3,9 @@ import { visit } from 'unist-util-visit';
 
 export const storeHost = 'kyn4xxfhnpebbs3t.public.blob.vercel-storage.com';
 
+/** A file's address, from its path in our store. */
+export const storeAddress = (path) => `https://${storeHost}/${path}`;
+
 const word = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const imageFile = `${word}\\.(?:png|jpg|jpeg|gif|svg|webp)`;
 

@@ -1,12 +1,9 @@
 'use client';
 
-import { useId, useState } from 'react';
-import media from '../../../media.json';
-import { input } from './dialog';
+import { useEffect, useId, useState } from 'react';
+import { button, input } from './dialog';
+import { useMediaList } from './media-list';
 import { Upload } from './upload';
-
-// the part of each address that says what it is, such as images/shared/example.png
-const files = Object.keys(media).map((url) => ({ url, name: new URL(url).pathname.slice(1) }));
 
 interface MediaPickerProps {
   kind: 'image' | 'file';
@@ -20,14 +17,18 @@ interface MediaPickerProps {
 export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
   const [query, setQuery] = useState('');
   const name = useId();
+  const { files, failed, refresh } = useMediaList();
+
+  // someone else may have uploaded something since the page builder was opened
+  useEffect(() => void refresh(), [refresh]);
 
   const folder = kind === 'image' ? 'images/' : 'downloads/';
   const words = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
-  const found = files.filter((file) => file.name.startsWith(folder) && words.every((word) => file.name.includes(word)));
+  const found = files?.filter((file) => file.path.startsWith(folder) && words.every((word) => file.path.includes(word))) ?? [];
 
   return (
     <div className="flex flex-col gap-2">
-      <Upload kind={kind} page={path} onUpload={onChange} />
+      <Upload kind={kind} page={path} onUpload={onChange} onListed={refresh} />
       <input
         type="search"
         value={query}
@@ -36,19 +37,29 @@ export function MediaPicker({ kind, path, value, onChange }: MediaPickerProps) {
         aria-label={kind === 'image' ? 'Search the site’s images' : 'Search the site’s files'}
         className={input}
       />
+      {failed && (
+        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg bg-yellow-500/10 p-3 text-sm">
+          The list of files couldn’t be loaded, so some may be missing here. You can still upload a file, paste an address or go back to writing.
+          <button type="button" className={button} onClick={refresh}>
+            Try again
+          </button>
+        </div>
+      )}
       <div className="h-44 overflow-y-auto rounded-lg border p-1 text-sm">
         {found.map((file) => (
-          <label key={file.url} className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 hover:bg-fd-muted has-checked:bg-fd-primary/10">
-            <input type="radio" name={name} checked={value === file.url} onChange={() => onChange(file.url)} className="mt-1" />
+          <label key={file.address} className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 hover:bg-fd-muted has-checked:bg-fd-primary/10">
+            <input type="radio" name={name} checked={value === file.address} onChange={() => onChange(file.address)} className="mt-1" />
             <span className="min-w-0 break-words">
-              {file.name.split('/').at(-1)}
+              {file.path.split('/').at(-1)}
               <span className="block text-xs text-fd-muted-foreground">
-                {file.name.slice(folder.length).split('/').slice(0, -1).join(' / ').replaceAll('-', ' ')}
+                {file.path.slice(folder.length).split('/').slice(0, -1).join(' / ').replaceAll('-', ' ')}
               </span>
             </span>
           </label>
         ))}
-        {found.length === 0 && <p className="p-2 text-fd-muted-foreground">Nothing found. Try fewer words.</p>}
+        {found.length === 0 && (files || !failed) && (
+          <p className="p-2 text-fd-muted-foreground">{files ? 'Nothing found. Try fewer words.' : 'Loading…'}</p>
+        )}
       </div>
       {kind === 'image' && value && (
         // eslint-disable-next-line @next/next/no-img-element -- only shown while choosing

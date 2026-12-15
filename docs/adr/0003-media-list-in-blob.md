@@ -1,0 +1,40 @@
+# 3. Keep the list of images and downloads in Blob
+
+## Status
+
+Accepted, 2026-12-15
+
+## Context
+
+The page builder lets people search the site's images and downloads. The list was `media.json` in this repository, so a file uploaded from the page builder couldn't be found until a developer added it and the site was deployed.
+
+A few people write pages, and they rarely upload at the same moment.
+
+## Decision
+
+**Keep the list in our public Blob store, as numbered JSON files** such as `registry/000042.json`.
+
+- The highest number is the current list. A numbered file is never changed, so a cached copy is never wrong.
+- To save, write the next number without allowing overwrites. If someone else took that number first, load their list, make the change again and retry.
+- Each file has a permanent name, such as `search-tab/search-results`, and one or more versions. It can have an expiry date.
+- `/api/media/` gives the current list, without caching. Previews and the live site share it.
+- The store is public, so the list never contains people's names.
+
+Until the first save, the list is made from `media.json`.
+
+## Alternatives considered
+
+| Alternative | Notes |
+| --- | --- |
+| `media.json` in this repository | Needs a commit and a deploy for each upload. |
+| One JSON file that's overwritten | Browsers and the CDN could show an old copy, and an earlier list couldn't be recovered. |
+| Postgres | Another service to pay for and look after, for about 200 files. |
+
+We would move to Postgres if we needed to know who changed a file, or had many people editing at once.
+
+## Consequences
+
+- Nothing new to set up: it uses the Blob store and token we already have.
+- Every save keeps a full copy of the list. These are small, and show what changed.
+- Finding the current list means listing the numbered files, which needs the store's token. Everything else should read `/api/media/`.
+- `media.json` stays for now, because existing pages get their image sizes from it. `bun run upload` adds to both.
