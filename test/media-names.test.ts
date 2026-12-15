@@ -108,10 +108,10 @@ test('a file uploaded a moment after the list was loaded is found', async (conte
   assert.equal(loads, 2);
 });
 
-test('the files to choose from have a name and their current address', () => {
+test('the files to choose from have a name, their current address and whether they have other versions', () => {
   const files = listFiles(registry);
   assert.deepEqual(files, [
-    { name: 'page/manual', url: manual, path: 'downloads/manual.pdf' },
-    { name: 'page/photo', url: photo, path: 'images/photo-v2.png' },
+    { name: 'page/manual', url: manual, path: 'downloads/manual.pdf', hasOthers: false },
+    { name: 'page/photo', url: photo, path: 'images/photo-v2.png', hasOthers: true },
   ]);
 });
