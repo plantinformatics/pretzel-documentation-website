@@ -40,8 +40,20 @@ export function suggestUploadName(fileName: string) {
   return pathProblem(`images/shared/${name}.png`) ? '' : name;
 }
 
+/**
+ * A new place for a new version of a file, beside the old one, such as `results-3f9a2c1b.png` for `results.png`.
+ * It's different every time, as two people may replace a file at once.
+ */
+export function replacementPath(path: string, extension: string) {
+  const unique = crypto.randomUUID().slice(0, 8);
+  return path.replace(/(?:-[0-9a-f]{8})?\.[^./]+$/, `-${unique}.${extension}`);
+}
+
+/** What kind of file is at a path in our store. */
+export const kindOf = (path: string): UploadKind => (path.startsWith('images/') ? 'image' : 'file');
+
 /** What kind of upload a path is for, or `undefined` if it isn't allowed. */
 export function uploadKind(path: string): UploadKind | undefined {
-  const kind = path.startsWith('images/') ? 'image' : 'file';
+  const kind = kindOf(path);
   return !pathProblem(path) && uploadTypes[kind].includes(extensionOf(path)) ? kind : undefined;
 }

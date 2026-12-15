@@ -60,6 +60,13 @@ export function mediaProblem(url, files) {
     : `Use ${mediaAddress(listed)} instead of this address: ${url}`;
 }
 
+/**
+ * The names of the images and downloads that a page uses, each once.
+ *
+ * @param {string} page
+ */
+export const findNames = (page) => [...new Set(findMedia(parse(page)).flatMap(({ url }) => nameIn(url) ?? []))];
+
 function parse(page) {
   // the settings at the top aren't Markdown, but their lines still count
   return parser.parse(page.replace(/^---\r?\n[\s\S]*?\r?\n---(?=\r?\n)/, (top) => top.replace(/[^\n]+/g, '')));

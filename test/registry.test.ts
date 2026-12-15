@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { storeHost } from '../scripts/lib/media.mjs';
-import { addFile, loadRegistry, type RegistryStore } from '../src/media/registry';
+import { addFile, CannotReplace, loadRegistry, type RegistryStore, replaceFile } from '../src/media/registry';
 
 const address = (path: string) => `https://${storeHost}/${path}`;
 
@@ -92,4 +92,71 @@ test('a store with no list is an error, as saving an empty one would lose every 
   await assert.rejects(loadRegistry(store), /no list/);
   await assert.rejects(addFile({ url: address('images/one/new-page/a.png') }, store), /no list/);
   assert.equal(files.size, 0);
+});
+
+const photo = (version: string) => ({ url: address(`images/one/new-page/photo${version}.png`), width: 4, height: 3 });
+
+test('a replacement becomes the last version of the same name, and the old file is kept', async () => {
+  const { store } = createStore();
+  const name = await addFile(photo(''), store);
+  const before = await loadRegistry(store);
+  const jpg = { url: address('images/one/new-page/photo-v2.jpg'), width: 8, height: 6 };
+  await replaceFile(name, jpg, store);
+  assert.deepEqual(await loadRegistry(store), { files: { ...before.files, [name]: { versions: [photo(''), jpg] } } });
+});
+
+test('a replacement keeps what it does not know about', async () => {
+  const { files, store } = createStore();
+  files.set('registry/000001.json', JSON.stringify({ extra: 1, files: { 'page/a': { versions: [photo('')], expires: '2027-01-01' } } }));
+  await replaceFile('page/a', photo('-v2'), store);
+  assert.deepEqual(JSON.parse(files.get('registry/000002.json')!), {
+    extra: 1,
+    files: { 'page/a': { versions: [photo(''), photo('-v2')], expires: '2027-01-01' } },
+  });
+});
+
+test('replacements and uploads saved at the same time are all kept', async () => {
+  const { store } = createStore();
+  const name = await addFile(photo(''), store);
+  const other = await addFile({ url: address('images/one/new-page/other.png') }, store);
+  const replacements = ['-v2', '-v3', '-v4'].map(photo);
+  const [added] = await Promise.all([
+    addFile({ url: address('images/one/new-page/new.png') }, store),
+    replaceFile(other, { url: address('images/one/new-page/other-v2.png') }, store),
+    ...replacements.map((file) => replaceFile(name, file, store)),
+  ]);
+
+  const { files } = await loadRegistry(store);
+  const urls = (name: string) => files[name].versions.map(({ url }) => url);
+  assert.equal(urls(name)[0], photo('').url);
+  assert.deepEqual(urls(name).slice(1).sort(), replacements.map(({ url }) => url));
+  assert.deepEqual(urls(other), [address('images/one/new-page/other.png'), address('images/one/new-page/other-v2.png')]);
+  assert.ok(files[added]);
+});
+
+test('asking for the same replacement again changes nothing', async () => {
+  const { files, store } = createStore();
+  const name = await addFile(photo(''), store);
+  const saved = files.size;
+  await replaceFile(name, photo('-v2'), store);
+  await replaceFile(name, photo('-v2'), store);
+  assert.equal(files.size, saved + 1);
+});
+
+test('a replacement needs a name that exists and the same kind of file', async () => {
+  const { files, store } = createStore();
+  const image = await addFile(photo(''), store);
+  const manual = await addFile({ url: address('downloads/one/new-page/manual.pdf') }, store);
+  const saved = files.size;
+
+  for (const name of ['new-page/phto', 'constructor']) {
+    await assert.rejects(replaceFile(name, photo('-v2'), store), (error) => error instanceof CannotReplace && error.message.includes(`“${name}”`));
+  }
+  const sheet = { url: address('downloads/one/new-page/manual.xlsx') };
+  await assert.rejects(replaceFile(image, sheet, store), /only be replaced with an image/);
+  await assert.rejects(replaceFile(manual, photo('-v2'), store), /can’t be replaced with an image/);
+  assert.equal(files.size, saved);
+
+  await replaceFile(manual, sheet, store);
+  assert.equal((await loadRegistry(store)).files[manual].versions.length, 2);
 });
