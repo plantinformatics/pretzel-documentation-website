@@ -23,7 +23,8 @@ export default async function Page(props: Props) {
     <DocsPage toc={toc} full={page.data.full}>
       <ProductHighlight slugs={page.slugs} />
       {!page.data.hideTitle && <DocsTitle id={slugify(page.data.title)}>{page.data.title}</DocsTitle>}
-      <DocsDescription>{page.data.description}</DocsDescription>
+      {/* without the title above it, it's only for search engines and link previews */}
+      {!page.data.hideTitle && <DocsDescription>{page.data.description}</DocsDescription>}
       <DocsBody>
         <PageContent page={page} />
       </DocsBody>
