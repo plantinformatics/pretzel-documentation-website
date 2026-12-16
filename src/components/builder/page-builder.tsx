@@ -12,7 +12,6 @@ import { loadPage, newDraft, useDraft } from './draft';
 import { InsertDialog } from './insert-dialog';
 import { MediaListProvider, useMediaList } from './media-list';
 import { Nav } from './nav/nav';
-import { PrototypeSwitcher, useVariant } from './nav/switcher';
 import { findLayout, PreviewPane, usePreview } from './preview';
 import { PublishDialog } from './publish-dialog';
 import { SplitPane } from './split-pane';
@@ -26,7 +25,7 @@ const tools: [name: string, icon: LucideIcon, change: (text: string) => string][
 ];
 
 /** Write or change a page with a live preview, ready to paste into GitHub. */
-export function PageBuilder({ pages, branch, compare }: { pages: PageInfo[]; branch: string; compare: boolean }) {
+export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: string }) {
   const folders = listFolders(pages);
   const { draft, changed, update, open } = useDraft(folders[0]);
   const { preview, content } = usePreview(draft.title, draft.body);
@@ -37,7 +36,6 @@ export function PageBuilder({ pages, branch, compare }: { pages: PageInfo[]; bra
   // goes up each time a page is opened, to start the editor again
   const [opened, setOpened] = useState(0);
   const editor = useRef<EditorView>(null);
-  const variant = useVariant(compare);
 
   const problems = preview?.problems ?? [];
   const path = draftPath(draft);
@@ -135,7 +133,6 @@ export function PageBuilder({ pages, branch, compare }: { pages: PageInfo[]; bra
           publish={() => setDialog('publish')}
           tools={tools.map(([name, icon, change]) => ({ name, icon, run: () => replaceSelection(change, name !== 'Bold') }))}
           insert={startInsert}
-          floating={variant === 'floating'}
         />
 
         <SplitPane
@@ -174,7 +171,6 @@ export function PageBuilder({ pages, branch, compare }: { pages: PageInfo[]; bra
           }
         />
 
-        {compare && <PrototypeSwitcher current={variant} />}
         {dialog === 'publish' && <PublishDialog draft={draft} branch={branch} onClose={() => setDialog(undefined)} />}
         {dialog && dialog !== 'publish' && (
           <InsertDialog

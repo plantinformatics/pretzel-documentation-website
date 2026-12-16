@@ -1,7 +1,6 @@
 'use client';
 
 // Adapted from React Bits Pro's navigation-16: Pages, Insert and Page settings share one panel, which changes shape between them.
-// `floating` puts them in a pill in the middle, with the panel centred under it.
 import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { ChevronDown, Search } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -21,7 +20,7 @@ const menus = [
   { name: 'Page settings', width: 860 },
 ];
 
-export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
+export function Nav(props: NavProps) {
   const { pages, folders, draft, changed, issues, canPublish, tools, choosePage, update, publish, insert, goToLine } = props;
   const reduce = useReducedMotion();
   const [menu, setMenu] = useState<{ index: number; x: number; from: number }>();
@@ -55,7 +54,8 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
   function show(index: number, trigger: HTMLElement) {
     window.clearTimeout(timer.current);
     const bar = header.current!.getBoundingClientRect();
-    const x = floating ? (bar.width - menus[index].width) / 2 : trigger.getBoundingClientRect().left - bar.left;
+    // under its button, or further left if it wouldn't fit
+    const x = Math.max(0, Math.min(trigger.getBoundingClientRect().left - bar.left, bar.width - menus[index].width - 20));
     setMenu((menu) => (menu?.index === index ? menu : { index, x, from: menu ? Math.sign(index - menu.index) : 0 }));
   }
 
@@ -120,10 +120,7 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
         timer.current = window.setTimeout(() => setMenu(undefined), 160);
       }}
       onPointerEnter={() => window.clearTimeout(timer.current)}
-      className={cx(
-        'relative z-30 grid h-[72px] shrink-0 items-center gap-6 px-5',
-        floating ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[auto_1fr_auto] border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950',
-      )}
+      className="relative z-30 grid h-[72px] shrink-0 grid-cols-[auto_1fr_auto] items-center gap-6 border-b border-neutral-200 bg-white px-5 dark:border-neutral-800 dark:bg-neutral-950"
     >
       {blocks.map((block) => (
         <BlockShortcut key={block.name} block={block} onPress={then(() => insert(block))} />
@@ -132,13 +129,7 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
         <Image src={icon} alt="" className="size-7 shrink-0" />
         <span className="truncate">Plantinformatics page builder</span>
       </h1>
-      <div
-        className={cx(
-          'flex min-w-0 items-center gap-4',
-          floating &&
-            'gap-2 rounded-full border border-neutral-200/80 bg-white/80 p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-900/80',
-        )}
-      >
+      <div className="flex min-w-0 items-center gap-4">
         <ul className="flex shrink-0 items-center gap-1">
           {menus.map(({ name }, index) => (
             <li key={name}>
