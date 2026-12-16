@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. What a link to this page will look like when someone shares it.
+// What a link to this page will look like when someone shares it.
 import { Geist } from 'next/font/google';
 import icon from '@/app/icon.svg';
 import { type Draft, draftPath, readSetting } from '@/builder/page-file';

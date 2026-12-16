@@ -9,7 +9,7 @@ The easiest way is the [page builder](https://docs.plantinformatics.io/builder/)
 To share a link that opens it without asking, add `#password=` and the password to the end: `https://docs.plantinformatics.io/builder/#password=...`. Only send it to people who should have the password.
 
 1. Choose a page to edit, or **New page**.
-2. Make your changes. Pages are written in Markdown, and the buttons add images, cards, tabs and other blocks for you.
+2. Make your changes. Pages are written in Markdown, and the **Insert** menu adds images, cards, tabs and other blocks for you. It shows a keyboard shortcut for each one.
    To indent, select the lines and press Tab. Shift+Tab moves them back. To leave the text box with the keyboard, press Escape and then Tab.
 3. Choose **Publish** and follow the steps to open a pull request on GitHub.
 
@@ -79,7 +79,7 @@ Link to another page by its file name. To link to a heading, add `#` and the hea
 
 ## Images and downloads
 
-In the [page builder](https://docs.plantinformatics.io/builder/), choose **Image**, then **Upload an image**. Give it a name and describe what it shows, for people who can't see it. Anyone can open an uploaded file. Use **Download** to upload other files, such as a PDF.
+In the [page builder](https://docs.plantinformatics.io/builder/), choose **Insert**, **Image**, then **Upload**. Give it a name and describe what it shows, for people who can't see it. Anyone can open an uploaded file. Use **Download** to upload other files, such as a PDF.
 
 Every image and file on the site has a permanent name. To use one, put `media:` before its name:
 

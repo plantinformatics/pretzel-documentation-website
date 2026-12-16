@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. The page list, and the fields in Page settings.
+// The page list, and the fields in Page settings.
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from '@ui-sdk/react/command';
 import { Check, Plus, Search } from 'lucide-react';
 import { useState } from 'react';

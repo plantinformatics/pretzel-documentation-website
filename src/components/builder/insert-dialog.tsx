@@ -3,10 +3,9 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, type ReactNode, useId, useState } from 'react';
 import type { Block, Field, Values } from '@/builder/blocks';
-import { folderName, folderOf } from '@/builder/page-file';
 import type { PageInfo } from '@/builder/types';
-import { cardIcons } from '../page-card';
-import { button, Dialog, input, primaryButton } from './dialog';
+import { IconChooser, PageInput, Segments } from './controls';
+import { button, Dialog, hintText, iconButton, input, primaryButton } from './dialog';
 import { MediaPicker } from './media-picker';
 
 interface InsertDialogProps {
@@ -30,6 +29,7 @@ export function InsertDialog({ block, pages, path, selection, onInsert, onClose 
       ]),
     );
 
+  const form = useId();
   const { fields, items } = block;
   const [values, setValues] = useState(() => start(fields));
   const [parts, setParts] = useState(() =>
@@ -46,24 +46,46 @@ export function InsertDialog({ block, pages, path, selection, onInsert, onClose 
   }
 
   return (
-    <Dialog title={block.name} onClose={onClose}>
-      <form onSubmit={submit} className="flex flex-col gap-5">
-        <p className="text-sm text-fd-muted-foreground">{block.description}</p>
-
+    <Dialog
+      title={block.name}
+      description={block.description}
+      icon={block.icon}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" className={button} onClick={onClose}>
+            Cancel
+          </button>
+          <button type="submit" form={form} className={primaryButton}>
+            Insert
+          </button>
+        </>
+      }
+    >
+      <form id={form} onSubmit={submit} className="flex flex-col gap-5">
         <Fields fields={fields} values={values} pages={pages} path={path} onChange={(name, value) => setValues((values) => ({ ...values, [name]: value }))} />
+        {fields.length === 0 && !items && <p className="text-sm">There’s nothing to fill in. Choose Insert to add it to your page.</p>}
 
         {parts.map(({ id, values }, index) => (
-          <fieldset key={id} className="flex flex-col gap-4 rounded-lg border p-4">
-            <legend className="px-1 text-sm font-semibold">
-              {items!.name} {index + 1}
-            </legend>
+          <section key={id} aria-label={`${items!.name} ${index + 1}`} className="flex flex-col gap-4 rounded-[14px] border border-neutral-200 p-4 dark:border-neutral-700">
+            <div className="flex h-5 items-center justify-between">
+              <h3 className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                {items!.name} {index + 1}
+              </h3>
+              {parts.length > 1 && (
+                <button
+                  type="button"
+                  title="Remove"
+                  aria-label={`Remove ${items!.name.toLowerCase()} ${index + 1}`}
+                  className={`${iconButton} -me-2`}
+                  onClick={() => setParts(parts.filter((part) => part.id !== id))}
+                >
+                  <Trash2 className="size-4" strokeWidth={1.75} aria-hidden />
+                </button>
+              )}
+            </div>
             <Fields fields={items!.fields} values={values} pages={pages} path={path} onChange={(name, value) => setPart(id, name, value)} />
-            {parts.length > 1 && (
-              <button type="button" className={`${button} self-start`} onClick={() => setParts(parts.filter((part) => part.id !== id))}>
-                <Trash2 className="size-4" aria-hidden /> Remove {items!.name.toLowerCase()} {index + 1}
-              </button>
-            )}
-          </fieldset>
+          </section>
         ))}
         {items && (
           <button
@@ -71,18 +93,9 @@ export function InsertDialog({ block, pages, path, selection, onInsert, onClose 
             className={`${button} self-start`}
             onClick={() => setParts([...parts, { id: Math.max(...parts.map(({ id }) => id)) + 1, values: start(items.fields) }])}
           >
-            <Plus className="size-4" aria-hidden /> Add another {items.name.toLowerCase()}
+            <Plus className="size-4" strokeWidth={1.75} aria-hidden /> Add another {items.name.toLowerCase()}
           </button>
         )}
-
-        <div className="flex justify-end gap-3">
-          <button type="button" className={button} onClick={onClose}>
-            Cancel
-          </button>
-          <button type="submit" className={primaryButton}>
-            Insert
-          </button>
-        </div>
       </form>
     </Dialog>
   );
@@ -132,38 +145,23 @@ function FieldRow({ field, value, pages, path, onChange }: FieldRowProps) {
   const controls: Record<typeof type, () => ReactNode> = {
     text: () => <input {...common} type="text" pattern={pattern} title={hint} />,
     number: () => <input {...common} type="number" min={1} max={50} />,
-    lines: () => <textarea {...common} rows={3} />,
-    choice: () => <select {...common}>{options(choices ?? {})}</select>,
-    icon: () => (
-      <select {...common}>
-        <option value="">None</option>
-        {options(Object.fromEntries(Object.keys(cardIcons).map((name) => [name, name[0].toUpperCase() + name.slice(1)])))}
-      </select>
-    ),
-    page: () => (
-      <>
-        <input {...common} type="text" list={`${id}-pages`} placeholder="Start typing a page’s name" autoComplete="off" />
-        <datalist id={`${id}-pages`}>
-          {pages.map(({ title, url, path }) => (
-            <option key={url} value={url}>
-              {title} {folderOf(path) && `(${folderName(folderOf(path))})`}
-            </option>
-          ))}
-        </datalist>
-      </>
-    ),
+    lines: () => <textarea {...common} rows={3} className={`${input} field-sizing-content max-h-60 min-h-20 resize-none`} />,
+    choice: () => <Segments label={label} choices={choices ?? {}} value={value} onChange={onChange} />,
+    icon: () => <IconChooser label={label} value={value} onChange={onChange} />,
+    page: () => <PageInput id={id} describedBy={common['aria-describedby']} pages={pages} value={value} required={!optional} onChange={onChange} />,
     image: () => <MediaPicker kind="image" path={path} value={value} onChange={onChange} />,
     file: () => <MediaPicker kind="file" path={path} value={value} onChange={onChange} />,
   };
-  const grouped = type === 'image' || type === 'file';
+  const media = type === 'image' || type === 'file';
+  const grouped = media || type === 'choice' || type === 'icon';
   const name = (
     <>
-      {label} {optional && <span className="font-normal text-fd-muted-foreground">(optional)</span>}
+      {label} {optional && <span className="font-normal text-neutral-500 dark:text-neutral-400">(optional)</span>}
     </>
   );
 
   return (
-    <div className="flex flex-col gap-1.5" role={grouped ? 'group' : undefined} aria-label={grouped ? label : undefined}>
+    <div className="flex flex-col gap-1.5" role={media ? 'group' : undefined} aria-label={media ? label : undefined}>
       {grouped ? (
         <span className="text-sm font-medium">{name}</span>
       ) : (
@@ -173,17 +171,10 @@ function FieldRow({ field, value, pages, path, onChange }: FieldRowProps) {
       )}
       {controls[type]()}
       {hint && (
-        <p id={`${id}-hint`} className="text-xs text-fd-muted-foreground">
+        <p id={`${id}-hint`} className={hintText}>
           {hint}
         </p>
       )}
     </div>
   );
 }
-
-const options = (choices: Record<string, string>) =>
-  Object.entries(choices).map(([value, text]) => (
-    <option key={value} value={value}>
-      {text}
-    </option>
-  ));

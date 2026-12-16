@@ -1,4 +1,4 @@
-// PROTOTYPE. Adapted from React Bits Pro's navbar blocks, with only what the bar uses.
+// Adapted from React Bits Pro's navbar blocks, with only what the bar uses.
 
 export const inputBox =
   'relative flex w-full min-w-0 cursor-text items-center rounded-[6px] border border-neutral-900/12 bg-white text-[14px]/[16px] font-[450] text-neutral-900 shadow-[0_1px_2px_-1px_rgb(0_0_0/0.12)] transition-[border-color,box-shadow,background-color] duration-[120ms] ease-[cubic-bezier(0.2,0,0,1)] hover:not-focus-within:border-neutral-900/32 focus-within:border-fd-foreground focus-within:ring-3 focus-within:ring-neutral-900/8 dark:border-neutral-100/14 dark:bg-neutral-900 dark:text-neutral-100 dark:shadow-[0_1px_2px_-1px_rgb(0_0_0/0.36)] dark:hover:not-focus-within:border-neutral-100/32 dark:focus-within:border-fd-foreground dark:focus-within:ring-neutral-100/8';

@@ -1,7 +1,8 @@
 'use client';
 
-// PROTOTYPE. Adapted from React Bits Pro's navigation-16: Pages, Insert and Page settings share one panel, which changes shape between them.
+// Adapted from React Bits Pro's navigation-16: Pages, Insert and Page settings share one panel, which changes shape between them.
 // `floating` puts them in a pill in the middle, with the panel centred under it.
+import { useShortcut, useShortcutHint } from '@ui-sdk/react/shortcuts';
 import { ChevronDown, Search } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
@@ -92,12 +93,7 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
     <div key="insert" className="flex gap-2 p-2">
       <div className="grid flex-1 grid-cols-2 content-start">
         {blocks.map((block) => (
-          <button key={block.name} type="button" className={row} onPointerEnter={() => setHovered(block)} onFocus={() => setHovered(block)} onClick={then(() => insert(block))}>
-            <span className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900">
-              <block.icon className="size-4" strokeWidth={1.75} aria-hidden />
-            </span>
-            <span className="text-sm font-medium">{block.name}</span>
-          </button>
+          <BlockRow key={block.name} block={block} onHover={() => setHovered(block)} onChoose={then(() => insert(block))} />
         ))}
       </div>
       {featured(
@@ -129,6 +125,9 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
         floating ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[auto_1fr_auto] border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950',
       )}
     >
+      {blocks.map((block) => (
+        <BlockShortcut key={block.name} block={block} onPress={then(() => insert(block))} />
+      ))}
       <h1 className="flex min-w-0 items-center gap-2.5 text-[15px] font-medium tracking-tight text-neutral-950 dark:text-white">
         <Image src={icon} alt="" className="size-7 shrink-0" />
         <span className="truncate">Plantinformatics page builder</span>
@@ -198,5 +197,27 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** Opens a block with its keys, whether or not the menu is open. */
+function BlockShortcut({ block, onPress }: { block: Block; onPress: () => void }) {
+  // not over another window, which may have something typed in it
+  useShortcut(block.shortcut, onPress, { description: `Insert: ${block.name}`, when: () => !document.querySelector('dialog[open]') });
+  return null;
+}
+
+function BlockRow({ block, onHover, onChoose }: { block: Block; onHover: () => void; onChoose: () => void }) {
+  const hint = useShortcutHint(block.shortcut);
+  return (
+    <button type="button" className={row} aria-keyshortcuts={hint.ariaKeyshortcuts} onPointerEnter={onHover} onFocus={onHover} onClick={onChoose}>
+      <span className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900">
+        <block.icon className="size-4" strokeWidth={1.75} aria-hidden />
+      </span>
+      <span className="text-sm font-medium">{block.name}</span>
+      <kbd aria-hidden className="ms-auto font-sans text-xs whitespace-nowrap text-neutral-500 dark:text-neutral-400">
+        {hint.text}
+      </kbd>
+    </button>
   );
 }

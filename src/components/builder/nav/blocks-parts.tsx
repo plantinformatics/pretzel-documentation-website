@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. Adapted from React Bits Pro's Navigation blocks.
+// Adapted from React Bits Pro's Navigation blocks.
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 import { IssueList } from './parts';
 import { cx } from './styles';

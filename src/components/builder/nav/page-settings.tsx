@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. Every setting that can go at the top of a page, between the --- lines.
+// Every setting that can go at the top of a page, between the --- lines.
 import { changeSetting, hasOwnLayout, readSetting, type SettingName } from '@/builder/page-file';
 import { LinkPreviews } from './link-previews';
 import { PlaceFields, TitleField } from './parts';
