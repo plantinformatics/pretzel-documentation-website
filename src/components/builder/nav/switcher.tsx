@@ -7,9 +7,8 @@ import { useEffect, useEffectEvent } from 'react';
 
 const variants: Record<string, string> = { bar: 'Full bar', floating: 'Floating menus' };
 const keys = Object.keys(variants);
-const enabled = process.env.NODE_ENV !== 'production';
 
-export function useVariant() {
+export function useVariant(enabled: boolean) {
   const key = useSearchParams().get('variant') ?? '';
   return enabled && key in variants ? key : keys[0];
 }
@@ -38,7 +37,6 @@ export function PrototypeSwitcher({ current }: { current: string }) {
     return () => window.removeEventListener('keydown', listen);
   }, []);
 
-  if (!enabled) return null;
   return (
     <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full bg-fuchsia-700 p-1 text-sm text-white shadow-xl">
       <button type="button" aria-label="Previous variant" className="rounded-full p-1.5 hover:bg-white/20" onClick={() => go(-1)}>
