@@ -4,6 +4,8 @@ import { siteDescription, siteName } from './site';
 import type { source } from './source';
 
 type Page = NonNullable<ReturnType<typeof source.getPage>>;
+/** What a preview needs to know about a page, which the page builder has before it's published. */
+type PreviewedPage = Pick<Page, 'slugs' | 'url'> & { data: Pick<Page['data'], 'title' | 'description'> };
 
 /** The end of every picture's address, after its page's. */
 export const imageName = 'image.png';
@@ -29,7 +31,7 @@ export function linkPreview(page: Page): Pick<Metadata, 'openGraph' | 'twitter'>
  * A page's own `description` is used if it has one. Otherwise it's about the product.
  * Home pages are called what they're the home of, as their own titles are only for the sidebar.
  */
-export function previewText({ slugs, url, data }: Page): { title: string; subtitle: string; description: string } {
+export function previewText({ slugs, url, data }: PreviewedPage): { title: string; subtitle: string; description: string } {
   if (url === '/') return { title: siteName, subtitle: siteDescription, description: data.description ?? siteDescription };
 
   const product = findProduct(slugs[0]);
