@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. Pieces that several variants use.
+// PROTOTYPE. The page list, and the fields in Page settings.
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandList } from '@ui-sdk/react/command';
 import { Check, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
@@ -11,6 +11,7 @@ import type { NavProps } from './types';
 
 const { cx } = s;
 const newPage = ':new';
+const label = 'flex min-w-0 flex-col gap-1.5 text-[13px]/[18px] font-medium';
 
 export const pageTitle = (draft: Draft) => draft.title.trim() || 'Untitled page';
 export const sectionOf = (draft: Draft) => (draft.path ? folderOf(draft.path) : draft.folder);
@@ -20,16 +21,12 @@ interface PageListProps {
   pages: PageInfo[];
   folders: string[];
   current: string;
-  /** show only this section */
-  only?: string;
   choose: (path: string) => void;
-  className?: string;
 }
 
 /** Every page, by section, with a search box. */
-export function PageList({ pages, folders, current, only, choose, className }: PageListProps) {
+export function PageList({ pages, folders, current, choose }: PageListProps) {
   const [query, setQuery] = useState('');
-  const sections = only === undefined ? ['', ...folders] : [only];
 
   return (
     <Command query={query} onQueryChange={setQuery} filter="contains" onAction={(value) => choose(value === newPage ? '' : value)}>
@@ -41,11 +38,11 @@ export function PageList({ pages, folders, current, only, choose, className }: P
           <CommandInput autoFocus aria-label="Find a page" placeholder="Find a page…" className={s.inputControl} />
         </div>
       </div>
-      <CommandList aria-label="Pages" className={cx('max-h-80 overflow-y-auto overscroll-contain', className)}>
+      <CommandList aria-label="Pages" className="max-h-80 overflow-y-auto overscroll-contain">
         <CommandItem value={newPage} label="New page" className={s.menuItem}>
           <Plus className="size-4" aria-hidden /> New page
         </CommandItem>
-        {sections.map((section) => {
+        {['', ...folders].map((section) => {
           const inSection = pages.filter((page) => folderOf(page.path) === section);
           return (
             inSection.length > 0 && (
@@ -68,11 +65,10 @@ export function PageList({ pages, folders, current, only, choose, className }: P
 }
 
 /** Where a new page goes. A published page stays where it is. */
-export function PlaceFields({ draft, folders, update, inline = false }: Pick<NavProps, 'draft' | 'folders' | 'update'> & { inline?: boolean }) {
+export function PlaceFields({ draft, folders, update }: Pick<NavProps, 'draft' | 'folders' | 'update'>) {
   if (draft.path) {
-    return <p className={cx('text-[13px]/[18px]', s.text3, inline && 'self-center truncate')}>To move this page, ask one of the docs website’s maintainers to move its file, <span className="font-medium break-all">{draft.path}</span>.</p>;
+    return <p className={cx('text-[13px]/[18px]', s.text3)}>To move this page, ask one of the docs website’s maintainers to move its file, <span className="font-medium break-all">{draft.path}</span>.</p>;
   }
-  const label = cx('flex min-w-0 gap-1.5 text-[13px]/[18px] font-medium', inline ? 'items-center' : 'flex-col');
   return (
     <>
       <label className={label}>
@@ -88,7 +84,7 @@ export function PlaceFields({ draft, folders, update, inline = false }: Pick<Nav
         </span>
       </label>
       <label className={label}>
-        <span className="shrink-0">File name</span>
+        File name
         <span className={cx(s.inputBox, s.fieldMd)}>
           <input
             value={draft.fileName}
@@ -102,9 +98,9 @@ export function PlaceFields({ draft, folders, update, inline = false }: Pick<Nav
   );
 }
 
-export function TitleField({ draft, update, inline = false }: Pick<NavProps, 'draft' | 'update'> & { inline?: boolean }) {
+export function TitleField({ draft, update }: Pick<NavProps, 'draft' | 'update'>) {
   return (
-    <label className={cx('flex min-w-0 gap-1.5 text-[13px]/[18px] font-medium', inline ? 'items-center' : 'flex-col')}>
+    <label className={label}>
       Title
       <span className={cx(s.inputBox, s.fieldMd)}>
         <input value={draft.title} placeholder="Marker search" className={s.inputControl} onChange={(event) => update(retitle(draft, event.target.value))} />
@@ -114,13 +110,12 @@ export function TitleField({ draft, update, inline = false }: Pick<NavProps, 'dr
 }
 
 /** The file name follows the title until someone changes it. */
-export function retitle(draft: Draft, title: string): Partial<Draft> {
+function retitle(draft: Draft, title: string): Partial<Draft> {
   const follow = !draft.path && draft.fileName === suggestFileName(draft.title);
   return { title, ...(follow && { fileName: suggestFileName(title) }) };
 }
 
 export function IssueList({ issues, onGo }: { issues: Problem[]; onGo: (line: number) => void }) {
-  if (issues.length === 0) return <p className={cx('text-[13px]/[18px]', s.text2)}>Nothing to fix.</p>;
   return (
     <ul className="flex flex-col gap-2 text-[13px]/[18px]">
       {issues.map(({ message, line }, index) => (

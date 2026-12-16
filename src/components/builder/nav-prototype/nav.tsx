@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. From navigation-16: Pages, Insert and Page settings share one panel, which changes shape between them.
+// PROTOTYPE. Adapted from React Bits Pro's navigation-16: Pages, Insert and Page settings share one panel, which changes shape between them.
 // `floating` puts them in a pill in the middle, with the panel centred under it.
 import { ChevronDown, Search } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -182,7 +182,7 @@ export function Nav({ floating, ...props }: NavProps & { floating: boolean }) {
             animate={{ opacity: 1, y: 0, x: menu.x, width: menus[menu.index].width, height: height ? height + 2 : 'auto' }}
             exit={{ opacity: 0, transition: { duration: 0.14 } }}
             transition={{ ...morph, opacity: { duration: 0.18 } }}
-            className="absolute top-full left-0 mt-2 overflow-hidden rounded-[20px] border border-neutral-200 bg-white text-neutral-950 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.18)] before:absolute dark:border-neutral-800 dark:bg-neutral-900 dark:text-white dark:shadow-none"
+            className="absolute top-full left-0 mt-2 overflow-hidden rounded-[20px] border border-neutral-200 bg-white text-neutral-950 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.18)] dark:border-neutral-800 dark:bg-neutral-900 dark:text-white dark:shadow-none"
           >
             <motion.div
               ref={layer}

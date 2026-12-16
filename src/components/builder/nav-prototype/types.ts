@@ -9,7 +9,6 @@ export interface NavProps {
   folders: string[];
   draft: Draft;
   changed: boolean;
-  loading: boolean;
   /** what has to be fixed before publishing. Empty until something has changed. */
   issues: Problem[];
   canPublish: boolean;

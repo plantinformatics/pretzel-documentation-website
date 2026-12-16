@@ -51,6 +51,7 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
   ].filter((message): message is string => !!message);
 
   async function choosePage(chosen: string) {
+    if (loading) return;
     if (changed && !confirm('Start again? You’ll lose the changes you’ve made to this page.')) return;
 
     const page = pages.find(({ path }) => path === chosen);
@@ -130,7 +131,7 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
     <MediaListProvider>
       <div className="flex min-h-screen flex-col lg:h-screen">
         <Nav
-          {...{ pages, folders, draft, changed, loading, issues, canPublish, choosePage, update, goToLine }}
+          {...{ pages, folders, draft, changed, issues, canPublish, choosePage, update, goToLine }}
           publish={() => setDialog('publish')}
           tools={tools.map(([name, icon, change]) => ({ name, icon, run: () => replaceSelection(change, name !== 'Bold') }))}
           insert={startInsert}

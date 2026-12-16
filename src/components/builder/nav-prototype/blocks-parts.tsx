@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE. The look of React Bits Pro's Navigation blocks. Licensed: don't push to the public repo.
+// PROTOTYPE. Adapted from React Bits Pro's Navigation blocks.
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 import { IssueList } from './parts';
 import { cx } from './styles';
@@ -18,7 +18,7 @@ export const quiet = cx(
   'inline-flex cursor-pointer items-center gap-1 rounded-full text-sm font-medium text-neutral-600 transition-colors duration-200 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white',
   focusRing,
 );
-export const panel =
+const panel =
   'z-40 rounded-[20px] border border-neutral-200 bg-white p-2 text-neutral-950 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.18)] outline-none transition duration-200 data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:opacity-0 dark:border-neutral-800 dark:bg-neutral-900 dark:text-white dark:shadow-none';
 export const row =
   'flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-start transition-colors duration-150 outline-none hover:bg-neutral-100 focus-visible:bg-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:bg-neutral-800';
