@@ -36,11 +36,12 @@ export function LiveChange({ label, icon, current, thing, instead, children }: L
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      <button type="button" className={`${button} self-start`} aria-expanded={open} aria-controls={`${id}-steps`} onClick={toggle}>
+    // the buttons sit side by side, with the steps under them
+    <div className="contents">
+      <button type="button" className={`${button} aria-expanded:bg-neutral-100 dark:aria-expanded:bg-neutral-800`} aria-expanded={open} aria-controls={`${id}-steps`} onClick={toggle}>
         {icon} {label}
       </button>
-      <div id={`${id}-steps`} role="group" aria-label={`${label}: ${current.name}`} hidden={!open} className="flex flex-col gap-3 rounded-lg border p-3 text-sm [&[hidden]]:hidden">
+      <div id={`${id}-steps`} role="group" aria-label={`${label}: ${current.name}`} hidden={!open} className="order-last flex w-full flex-col gap-3 rounded-xl bg-neutral-100 p-4 text-sm dark:bg-neutral-800 [&[hidden]]:hidden">
         <div role="status" className="flex flex-col gap-3">
           {!uses && <p>Finding the pages that use it…</p>}
           {uses === 'failed' && <p>The pages that use it couldn’t be found, so it can’t be changed yet.</p>}

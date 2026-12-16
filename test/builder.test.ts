@@ -134,11 +134,11 @@ test('hidden notes and code samples can contain anything', async () => {
 });
 
 test('images and files from elsewhere are explained, with their line', async () => {
-  const image = /^3: This image isn’t in our image store.*“Upload an image”/;
+  const image = /^3: This image isn’t in our image store.*choose Insert, Image, then Upload/;
   assert.match(await problems('Text\n\n![A](https://github.com/user-attachments/assets/1)'), image);
   assert.match(await problems('Text\n\n<img src="https://example.org/a.png" />'), image);
   assert.match(await problems('Text\n\n<Tool name="A" image="https://example.org/a" />'), image);
-  assert.match(await problems('[A](https://abc.public.blob.vercel-storage.com/downloads/shared/a.pdf)'), /^1: This file isn’t in our file store.*“Upload a file”/);
+  assert.match(await problems('[A](https://abc.public.blob.vercel-storage.com/downloads/shared/a.pdf)'), /^1: This file isn’t in our file store.*choose Insert, Download, then Upload/);
   assert.equal(await problems('[Paper](https://journal.example/a.pdf)'), '');
 });
 
@@ -146,6 +146,10 @@ test('file names and GitHub links follow our conventions', () => {
   assert.equal(suggestFileName(' What’s a marker? (new) '), 'Whats-a-marker-new');
   assert.match(githubUrl({ path: '', folder: 'Use-Cases', fileName: 'A' }, 'main'), /\/new\/main\/content\/docs\/Use-Cases\?filename=A\.mdx$/);
   assert.match(githubUrl({ path: 'Use-Cases/A.mdx', folder: '', fileName: '' }, 'docs/x'), /\/edit\/docs\/x\/content\/docs\/Use-Cases\/A\.mdx$/);
+});
+
+test('each block has its own keyboard shortcut', () => {
+  assert.equal(new Set(blocks.map(({ shortcut }) => shortcut)).size, blocks.length);
 });
 
 test('blocks get blank lines around them', () => {

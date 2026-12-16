@@ -4,7 +4,7 @@ import { type KeyboardEvent, useId, useState } from 'react';
 import { extensionOf, suggestUploadName, type UploadKind, uploadPath } from '@/builder/upload';
 import { expiryNote } from '@/media/expiry';
 import { mediaAddress, pathProblem } from '../../../scripts/lib/media.mjs';
-import { button, input, primaryButton } from './dialog';
+import { button, hintText, input, primaryButton } from './dialog';
 import { FileChooser, type SentFile, useSendFile } from './send-file';
 
 interface UploadProps {
@@ -83,7 +83,7 @@ export function Upload({ kind, page, onUpload, onListed }: UploadProps) {
               onChange={(event) => setName(event.target.value)}
               onKeyDown={onKeyDown}
             />
-            <p id={`${id}-hint`} className="text-xs text-fd-muted-foreground">
+            <p id={`${id}-hint`} className={hintText}>
               Say what it shows. Anyone can open an uploaded file.
             </p>
           </div>

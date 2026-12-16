@@ -70,8 +70,8 @@ export function remarkCheckPage({ components, files }: { components: string[]; f
         continue;
       }
       const elsewhere = isImage
-        ? `This image isn’t in our image store: ${url} – choose Image above, then “Upload an image”, and use that instead.`
-        : `This file isn’t in our file store: ${url} – choose Download above, then “Upload a file”, and use that instead.`;
+        ? `This image isn’t in our image store: ${url} – choose Insert, Image, then Upload, and use that instead.`
+        : `This file isn’t in our file store: ${url} – choose Insert, Download, then Upload, and use that instead.`;
       problems.push({ message: mediaProblem(url, files ?? {}) ?? elsewhere, line });
     }
     problems.sort((a, b) => (a.line ?? 0) - (b.line ?? 0));

@@ -5,7 +5,7 @@ import { Upload as UploadIcon } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { extensionOf, type UploadKind, uploadLimits, uploadTypes } from '@/builder/upload';
 import type { FileVersion } from '@/media/types';
-import { button } from './dialog';
+import { button, hintText } from './dialog';
 
 /** A file that's in our store, but may not be in the list yet. */
 export type SentFile = { path: string } & FileVersion;
@@ -73,13 +73,19 @@ interface FileChooserProps {
 /** A button for choosing a file, in a box it can be dropped on. */
 export function FileChooser({ kind, label, file, disabled, onChoose, children }: FileChooserProps) {
   const chooser = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
 
   return (
     <div
-      className="flex flex-col gap-3 rounded-lg border border-dashed p-3"
-      onDragOver={(event) => event.preventDefault()}
+      className={`flex flex-col gap-4 rounded-[14px] border border-dashed p-4 transition-colors ${over && !disabled ? 'border-neutral-950 bg-neutral-100 dark:border-white dark:bg-neutral-800' : 'border-neutral-300 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-950/40'}`}
+      onDragOver={(event) => {
+        event.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={(event) => !event.currentTarget.contains(event.relatedTarget as Node | null) && setOver(false)}
       onDrop={(event) => {
         event.preventDefault();
+        setOver(false);
         const file = event.dataTransfer.files[0];
         if (file && !disabled) onChoose(file);
       }}
@@ -96,11 +102,17 @@ export function FileChooser({ kind, label, file, disabled, onChoose, children }:
           event.target.value = '';
         }}
       />
-      <div className="flex flex-wrap items-center gap-3 text-sm">
+      <div className={`flex items-center gap-3 ${file ? '' : 'flex-col py-5 text-center'}`}>
         <button type="button" className={button} disabled={disabled} onClick={() => chooser.current?.click()}>
-          <UploadIcon className="size-4" aria-hidden /> {label}
+          <UploadIcon className="size-4" strokeWidth={1.75} aria-hidden /> {file ? 'Choose another' : label}
         </button>
-        <span className="min-w-0 break-all text-fd-muted-foreground">{file ? file.name : 'or drop it here'}</span>
+        {file ? (
+          <span className="min-w-0 text-sm break-all">{file.name}</span>
+        ) : (
+          <p className={hintText}>
+            Or drop it here. It can be up to {uploadLimits[kind]} MB.
+          </p>
+        )}
       </div>
       {children}
     </div>

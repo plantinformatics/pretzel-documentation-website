@@ -37,6 +37,8 @@ export interface Block {
   name: string;
   description: string;
   icon: LucideIcon;
+  /** the keys that open it. Each block needs its own letter. */
+  shortcut: string;
   /** goes in the middle of a sentence */
   inline?: boolean;
   fields: Field[];
@@ -68,6 +70,7 @@ export const blocks: Block[] = [
     name: 'Callout',
     description: 'A box that makes a note or warning stand out.',
     icon: MessageSquareWarning,
+    shortcut: 'alt+shift+c',
     fields: [
       {
         name: 'type',
@@ -86,6 +89,7 @@ export const blocks: Block[] = [
     name: 'Image',
     description: 'A picture that people can open full-size.',
     icon: ImageIcon,
+    shortcut: 'alt+shift+i',
     fields: [
       { name: 'src', label: 'Image', type: 'image' },
       {
@@ -100,6 +104,7 @@ export const blocks: Block[] = [
     name: 'Video',
     description: 'A YouTube video.',
     icon: SquarePlay,
+    shortcut: 'alt+shift+v',
     fields: [
       {
         name: 'link',
@@ -118,6 +123,7 @@ export const blocks: Block[] = [
     name: 'Cards',
     description: 'A grid of links.',
     icon: LayoutGrid,
+    shortcut: 'alt+shift+g',
     fields: [],
     items: {
       name: 'Card',
@@ -135,6 +141,7 @@ export const blocks: Block[] = [
     name: 'Download',
     description: 'A link to a file, such as a workshop manual.',
     icon: Download,
+    shortcut: 'alt+shift+d',
     fields: [
       { name: 'href', label: 'File', type: 'file' },
       { name: 'title', label: 'Title' },
@@ -147,6 +154,7 @@ export const blocks: Block[] = [
     name: 'Tabs',
     description: 'Different versions of something, shown one at a time.',
     icon: ChevronsUpDown,
+    shortcut: 'alt+shift+t',
     fields: [],
     items: {
       name: 'Tab',
@@ -167,6 +175,7 @@ export const blocks: Block[] = [
     name: 'Table',
     description: 'An empty table to fill in.',
     icon: Table,
+    shortcut: 'alt+shift+b',
     fields: [
       { name: 'columns', label: 'Column titles', hint: 'With commas between them.', initial: 'Name, Description' },
       { name: 'rows', label: 'Rows', type: 'number', initial: '3' },
@@ -182,6 +191,7 @@ export const blocks: Block[] = [
     name: 'Page link',
     description: 'A link to another page.',
     icon: Link2,
+    shortcut: 'alt+shift+l',
     inline: true,
     fields: [
       { name: 'href', label: 'Page', type: 'page', hint: 'Or a web address.' },
@@ -193,6 +203,7 @@ export const blocks: Block[] = [
     name: 'Contact link',
     description: 'A link to email us. The address is kept up to date for you.',
     icon: Mail,
+    shortcut: 'alt+shift+e',
     inline: true,
     fields: [{ name: 'text', label: 'Text', initial: 'contact us', fromSelection: true }],
     write: ({ text }) => `<ContactLink>${oneLine(text)}</ContactLink>`,
@@ -201,6 +212,7 @@ export const blocks: Block[] = [
     name: 'Funder logos',
     description: 'The logos of the organisations that fund our products.',
     icon: Landmark,
+    shortcut: 'alt+shift+f',
     fields: [],
     write: () => '<FunderLogos />',
   },
