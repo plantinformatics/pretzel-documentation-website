@@ -5,7 +5,7 @@ import { Inter } from 'next/font/google';
 import { DocsSearchDialog } from '@/components/search-dialog';
 import { TrackDownloads } from '@/components/track-downloads';
 import { ProductColors } from '@/lib/products';
-import { siteName, siteUrl } from '@/lib/site';
+import { siteDescription, siteName, siteUrl } from '@/lib/site';
 import './global.css';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteName, template: `%s - ${siteName}` },
-  description: 'Connecting genomics data to research and breeding knowledge',
+  description: siteDescription,
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {
