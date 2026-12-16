@@ -8,6 +8,20 @@
   --color-fd-primary: hsl(17, 100%, 36%);
   --color-fd-primary-foreground: hsl(0, 0%, 100%);
   --color-fd-ring: hsl(17, 100%, 45%);
+  --rb-accent: var(--color-fd-foreground);
+  --rb-accent-fg: var(--color-fd-background);
+  --rb-radius: 10px;
+  --rb-r-xs: max(0px, calc(var(--rb-radius) - 6px));
+  --rb-r-sm: max(0px, calc(var(--rb-radius) - 4px));
+  --rb-r-md: max(0px, calc(var(--rb-radius) - 2px));
+  --rb-r-lg: var(--rb-radius);
+  --rb-r-xl: calc(var(--rb-radius) + min(2px, var(--rb-radius)));
+  --rb-r-2xl: calc(var(--rb-radius) + min(4px, var(--rb-radius)));
+  --rb-r-3xl: calc(var(--rb-radius) + min(6px, var(--rb-radius)));
+  --rb-r-4xl: calc(var(--rb-radius) + min(8px, var(--rb-radius)));
+  --rb-r-5xl: calc(var(--rb-radius) + min(12px, var(--rb-radius) * 2));
+  --rb-r-6xl: calc(var(--rb-radius) + min(16px, var(--rb-radius) * 3));
+  --rb-r-full: max(var(--rb-radius) * 1.5, (var(--rb-radius) - 8px) * 999);
 }
 
 .dark {
@@ -15,6 +29,8 @@
   --color-fd-primary: hsl(20, 100%, 63%);
   --color-fd-primary-foreground: hsl(0, 0%, 7%);
   --color-fd-ring: hsl(20, 100%, 63%);
+  --rb-accent: var(--color-fd-foreground);
+  --rb-accent-fg: var(--color-fd-background);
 }
 
 /* the Strategic Partnership page's main colour, for its genotype totals */
@@ -48,4 +64,9 @@ html > body[data-scroll-locked] {
   height: auto;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
+}
+
+@theme inline {
+  --color-rb-accent: var(--rb-accent);
+  --color-rb-accent-fg: var(--rb-accent-fg);
 }
