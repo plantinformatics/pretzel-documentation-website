@@ -28,13 +28,13 @@ export function Banner({ image, alt, children }: Props & { image: string; alt: s
   );
 }
 
-/** Logos on a white band, which they need in dark mode too. */
+/** Logos on a white band, in dark mode too. The drawing has white logos for dark mode, so `scheme-light` keeps them in colour. */
 export function Logos({ src, alt }: { src: string; alt: string }) {
   return (
     <div data-bleed className="not-prose border-b bg-white py-5 dark:bg-white/95">
       <div className="mx-auto max-w-6xl px-6">
         {/* eslint-disable-next-line @next/next/no-img-element -- a drawing, which resizing would gain nothing */}
-        <img src={src} alt={alt} className="h-12 w-auto" />
+        <img src={src} alt={alt} className="h-12 w-auto scheme-light" />
       </div>
     </div>
   );
