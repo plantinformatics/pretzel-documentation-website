@@ -48,7 +48,7 @@ export function Headline({ children }: Props) {
 /** The headline number, and what to read next. */
 export function Total({ label, value, children }: Props & { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-fd-primary p-8 text-fd-primary-foreground lg:row-span-2 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4">
+    <div className="rounded-2xl bg-(--partnership) p-8 text-(--partnership-foreground) lg:row-span-2 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4">
       <p className="text-sm font-medium tracking-wide uppercase opacity-80">{label}</p>
       <p className="mt-3 text-6xl font-bold tracking-tight tabular-nums">{value}</p>
       <div className="mt-6">{children}</div>
@@ -74,7 +74,7 @@ export function CropChart({ children }: Props) {
         <li key={crop} className="grid grid-cols-[6rem_1fr_5rem] items-center gap-3 text-sm">
           <span className="font-medium">{crop}</span>
           <span className="h-3 overflow-hidden rounded-full bg-fd-muted">
-            <span className="block h-full rounded-full bg-fd-primary" style={{ width: `${(genotypes / most) * 100}%` }} />
+            <span className="block h-full rounded-full bg-(--partnership)" style={{ width: `${(genotypes / most) * 100}%` }} />
           </span>
           <span className="text-right tabular-nums">{genotypes.toLocaleString('en-AU')}</span>
         </li>

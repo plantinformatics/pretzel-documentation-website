@@ -17,6 +17,17 @@
   --color-fd-ring: hsl(20, 100%, 63%);
 }
 
+/* the Strategic Partnership page's main colour, for its genotype totals */
+:root {
+  --partnership: hsl(152, 70%, 26%);
+  --partnership-foreground: hsl(0, 0%, 100%);
+}
+
+.dark {
+  --partnership: hsl(148, 50%, 55%);
+  --partnership-foreground: hsl(0, 0%, 7%);
+}
+
 /* keep the sidebar at the left edge on wide screens, instead of centring the whole layout */
 :root {
   --fd-layout-width: 100vw;
