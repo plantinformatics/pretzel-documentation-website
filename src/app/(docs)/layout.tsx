@@ -1,6 +1,6 @@
 import { ProductLayout } from '@/components/product-layout';
+import { SiteTitle } from '@/components/site-header';
 import { getProductTabs, groupByProduct } from '@/lib/products';
-import { siteName } from '@/lib/site';
 import { source } from '@/lib/source';
 
 export default function Layout({ children }: LayoutProps<'/'>) {
@@ -10,7 +10,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     <ProductLayout
       tree={tree}
       tabs={getProductTabs(tree)}
-      nav={{ title: siteName }}
+      nav={{ title: <SiteTitle /> }}
     >
       {children}
     </ProductLayout>

@@ -8,14 +8,23 @@ import { FunderLogos } from './shared';
 
 export const gutter = 'mx-auto w-full max-w-7xl px-5 md:px-8';
 
+/** The site's logo and name, for the link to the home page. */
+export function SiteTitle() {
+  return (
+    <>
+      <Image src={icon} alt="" width={26} height={26} unoptimized className="shrink-0" />
+      {siteName}
+    </>
+  );
+}
+
 /** The header and footer of the documentation's home page. */
 export function Header() {
   return (
     <header className="border-b">
       <div className={`${gutter} flex h-14 items-center gap-3`}>
         <Link href="/" className="flex items-center gap-2.5 font-semibold">
-          <Image src={icon} alt="" width={26} height={26} unoptimized />
-          {siteName}
+          <SiteTitle />
         </Link>
         <FullSearchTrigger className="ms-auto w-56 max-md:hidden" />
         <SearchTrigger className="ms-auto md:hidden" />
