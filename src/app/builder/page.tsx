@@ -5,7 +5,7 @@ import { canUseBuilder, isSetUp } from '@/lib/builder-access';
 import { source } from '@/lib/source';
 
 export const metadata: Metadata = {
-  title: 'Page builder',
+  title: { absolute: 'Plantinformatics page builder' },
   description: 'Write and preview pages for this site',
   robots: { index: false },
 };

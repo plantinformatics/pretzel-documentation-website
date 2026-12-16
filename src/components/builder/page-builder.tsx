@@ -2,17 +2,17 @@
 
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import Link from 'fumadocs-core/link';
 import { Bold, Heading2, List, ListOrdered, type LucideIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { type Block, blocks } from '@/builder/blocks';
+import type { Block } from '@/builder/blocks';
 import { padBlock, toggleLines } from '@/builder/insert';
-import { type Draft, draftPath, folderName, folderOf, listFolders, suggestFileName } from '@/builder/page-file';
+import { type Draft, draftPath, listFolders } from '@/builder/page-file';
 import type { PageInfo, Problem } from '@/builder/types';
-import { button, input, primaryButton } from './dialog';
 import { loadPage, newDraft, useDraft } from './draft';
 import { InsertDialog } from './insert-dialog';
 import { MediaListProvider, useMediaList } from './media-list';
+import { PrototypeSwitcher, useVariant } from './nav-prototype';
+import { Nav } from './nav-prototype/nav';
 import { findLayout, PreviewPane, usePreview } from './preview';
 import { PublishDialog } from './publish-dialog';
 import { SplitPane } from './split-pane';
@@ -37,6 +37,7 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
   // goes up each time a page is opened, to start the editor again
   const [opened, setOpened] = useState(0);
   const editor = useRef<EditorView>(null);
+  const variant = useVariant();
 
   const problems = preview?.problems ?? [];
   const path = draftPath(draft);
@@ -122,130 +123,23 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
     view.focus();
   }
 
+  const canPublish = !!preview && changed && problems.length === 0 && missing.length === 0;
+  const issues = [...problems, ...(changed ? missing.map((message) => ({ message })) : [])];
+
   return (
     <MediaListProvider>
       <div className="flex min-h-screen flex-col lg:h-screen">
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b px-4 py-3">
-          <Link href="/" className="text-sm text-fd-muted-foreground hover:underline">
-            Documentation
-          </Link>
-          <h1 className="font-semibold">Page builder</h1>
-          <label className="flex min-w-0 items-center gap-2 text-sm">
-            <span className="shrink-0 text-fd-muted-foreground">Page</span>
-            <select aria-label="Page" value={draft.path} disabled={loading} onChange={(event) => choosePage(event.target.value)} className={`${input} max-w-72`}>
-              <option value="">New page</option>
-              {/* pages outside every folder, such as the home page */}
-              {pages
-                .filter((page) => !folderOf(page.path))
-                .map((page) => (
-                  <option key={page.path} value={page.path}>
-                    {page.title}
-                  </option>
-                ))}
-              {folders.map((folder) => (
-                <optgroup key={folder} label={folderName(folder)}>
-                  {pages
-                    .filter((page) => folderOf(page.path) === folder)
-                    .map((page) => (
-                      <option key={page.path} value={page.path}>
-                        {page.title}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          {changed && (
-            <button type="button" className={button} onClick={() => choosePage(draft.path)}>
-              Discard changes
-            </button>
-          )}
-          <div className="ms-auto flex items-center gap-3">
-            <span className="text-xs text-fd-muted-foreground" role="status">
-              {changed && 'Draft saved in this browser'}
-            </span>
-            <button
-              type="button"
-              className={primaryButton}
-              disabled={!preview || !changed || problems.length > 0 || missing.length > 0}
-              onClick={() => setDialog('publish')}
-            >
-              Publish…
-            </button>
-          </div>
-        </header>
+        <Nav
+          {...{ pages, folders, draft, changed, loading, issues, canPublish, choosePage, update, goToLine }}
+          publish={() => setDialog('publish')}
+          tools={tools.map(([name, icon, change]) => ({ name, icon, run: () => replaceSelection(change, name !== 'Bold') }))}
+          insert={startInsert}
+          floating={variant === 'floating'}
+        />
 
         <SplitPane
           first={
             <section aria-label="Editor" className="flex min-h-[70vh] min-w-0 flex-col lg:min-h-0">
-              <div className="grid gap-3 border-b p-4 sm:grid-cols-2">
-                <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
-                  Title
-                  <input
-                    type="text"
-                    value={draft.title}
-                    placeholder="Marker search"
-                    className={`${input} font-normal`}
-                    onChange={({ target: { value: title } }) => {
-                      // the file name follows the title until someone changes it
-                      const follow = !draft.path && draft.fileName === suggestFileName(draft.title);
-                      update({ title, ...(follow && { fileName: suggestFileName(title) }) });
-                    }}
-                  />
-                </label>
-                {!draft.path && (
-                  <>
-                    <label className="flex flex-col gap-1 text-sm font-medium">
-                      Section
-                      <select value={draft.folder} className={`${input} font-normal`} onChange={(event) => update({ folder: event.target.value })}>
-                        {folders.map((folder) => (
-                          <option key={folder} value={folder}>
-                            {folderName(folder)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="flex flex-col gap-1 text-sm font-medium">
-                      File name
-                      <input
-                        type="text"
-                        value={draft.fileName}
-                        placeholder="Marker-search"
-                        className={`${input} font-normal`}
-                        onChange={(event) => update({ fileName: event.target.value })}
-                      />
-                    </label>
-                  </>
-                )}
-              </div>
-
-              <div role="group" aria-label="Insert" className="flex flex-wrap gap-1 border-b p-2">
-                {tools.map(([name, Icon, change]) => (
-                  <button
-                    key={name}
-                    type="button"
-                    title={name}
-                    aria-label={name}
-                    className="rounded-md p-2 hover:bg-fd-muted"
-                    onClick={() => replaceSelection(change, name !== 'Bold')}
-                  >
-                    <Icon className="size-4" aria-hidden />
-                  </button>
-                ))}
-                <span className="mx-1 border-s" />
-                {blocks.map((block) => (
-                  <button
-                    key={block.name}
-                    type="button"
-                    title={block.description}
-                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm hover:bg-fd-muted"
-                    onClick={() => startInsert(block)}
-                  >
-                    <block.icon className="size-4 text-fd-muted-foreground" aria-hidden /> {block.name}
-                  </button>
-                ))}
-              </div>
-
               <TextEditor
                 key={opened}
                 ref={editor}
@@ -253,14 +147,13 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
                 pages={pages}
                 preview={preview}
                 label="Page text"
-                hint="Write your page here, using Markdown. Use the buttons above to add images, cards and more."
+                hint="Write your page here, using Markdown. Use Insert to add images, cards and more."
                 onChange={(body) => update({ body })}
               />
 
               <div aria-live="polite" className="max-h-48 overflow-y-auto">
                 <Problems title="Fix before publishing" problems={problems} onGo={goToLine} className="bg-red-500/10" />
                 <Problems title="Files that will be deleted soon" problems={preview?.warnings ?? []} onGo={goToLine} className="bg-yellow-500/10" />
-                {changed && <Problems title="Before you publish" problems={missing.map((message) => ({ message }))} onGo={goToLine} className="bg-fd-muted" />}
                 {failed && <Problems title="Something went wrong" problems={[{ message: failed }]} onGo={goToLine} className="bg-red-500/10" />}
                 <MediaListProblem onGo={goToLine} />
               </div>
@@ -280,6 +173,7 @@ export function PageBuilder({ pages, branch }: { pages: PageInfo[]; branch: stri
           }
         />
 
+        <PrototypeSwitcher current={variant} />
         {dialog === 'publish' && <PublishDialog draft={draft} branch={branch} onClose={() => setDialog(undefined)} />}
         {dialog && dialog !== 'publish' && (
           <InsertDialog
