@@ -3,7 +3,7 @@
 import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import { Component, type ComponentProps, type MouseEvent, type ReactNode, useEffect, useState } from 'react';
 import * as runtime from 'react/jsx-runtime';
-import type { Draft } from '@/builder/page-file';
+import { type Draft, hasOwnLayout, readSetting } from '@/builder/page-file';
 import type { Preview } from '@/builder/types';
 import { pageComponents } from '../mdx';
 import { useVisits } from './visits';
@@ -59,19 +59,22 @@ function draw(code: string): ReactNode {
 
 interface Layout {
   hideTitle: boolean;
+  /** shown under the title */
+  description: string;
   /** as wide as the page is on the site, so that cards fit beside each other */
   width: string;
 }
 
 export function findLayout({ path, settings }: Draft): Layout {
-  const full = /^full: true/m.test(settings);
+  const full = readSetting(settings, 'full') === 'true';
   return {
-    hideTitle: /^hideTitle: true/m.test(settings),
+    hideTitle: hasOwnLayout({ path }) || readSetting(settings, 'hideTitle') === 'true',
+    description: hasOwnLayout({ path }) ? '' : readSetting(settings, 'description'),
     width: path === 'index.mdx' ? 'max-w-7xl' : full ? 'max-w-[1168px]' : 'max-w-[900px]',
   };
 }
 
-export function PreviewPane({ title, layout: { hideTitle, width }, content }: { title: string; layout: Layout; content: ReactNode }) {
+export function PreviewPane({ title, layout: { hideTitle, description, width }, content }: { title: string; layout: Layout; content: ReactNode }) {
   return (
     <article className={`mx-auto flex w-full ${width} flex-col gap-4 p-6 md:p-8`} onClickCapture={openElsewhere}>
       {!hideTitle && (
@@ -79,6 +82,7 @@ export function PreviewPane({ title, layout: { hideTitle, width }, content }: { 
           {title || <span className="text-fd-muted-foreground">Untitled page</span>}
         </h1>
       )}
+      {!hideTitle && description && <p className="mb-8 text-lg text-fd-muted-foreground">{description}</p>}
       <div className="prose max-w-none flex-1">
         <Lightbox>
           <Catch>{content}</Catch>

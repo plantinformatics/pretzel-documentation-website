@@ -35,8 +35,22 @@ export function joinPage({ title, settings, body }: Pick<Draft, 'title' | 'setti
   return `---\n${top}\n---\n\n${body.trimEnd()}\n`;
 }
 
-function readTitle(settings: string) {
-  const value = /^title:[ \t]*(.*?)[ \t]*$/m.exec(settings)?.[1] ?? '';
+const readTitle = (settings: string) => readSetting(settings, 'title');
+
+/** The settings a page can have, apart from its title. The site ignores any others. */
+export type SettingName = 'description' | 'hideTitle' | 'full';
+
+/** Add, change or remove a setting. Turning one off, or leaving it empty, removes it. */
+export function changeSetting(settings: string, name: SettingName, value: string | boolean) {
+  const line = value ? `${name}: ${JSON.stringify(value)}` : '';
+  // a long value can carry on over more lines, which start with spaces
+  const now = new RegExp(`^${name}:.*(\\r?\\n[ \\t]+.*)*(\\r?\\n|$)`, 'm');
+  const changed = now.test(settings) ? settings.replace(now, (_, _more, end) => line && line + end) : [settings, line].filter(Boolean).join('\n');
+  return changed.replace(/\r?\n$/, '');
+}
+
+export function readSetting(settings: string, name: 'title' | SettingName): string {
+  const value = new RegExp(`^${name}:[ \\t]*(.*?)[ \\t]*$`, 'm').exec(settings)?.[1] ?? '';
   if (value.startsWith('"')) {
     try {
       return String(JSON.parse(value));
@@ -55,6 +69,9 @@ export function suggestFileName(title: string) {
     .trim()
     .replace(/[\s_-]+/g, '-');
 }
+
+/** Pages that the site lays out in its own way, so only their title and description matter. */
+export const hasOwnLayout = ({ path }: Pick<Draft, 'path'>) => path === 'index.mdx' || path === 'strategic-partnership.mdx';
 
 /** Where a draft will be saved, in `content/docs`. */
 export function draftPath({ path, folder, fileName }: Pick<Draft, 'path' | 'folder' | 'fileName'>) {
