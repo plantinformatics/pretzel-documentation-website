@@ -20,4 +20,4 @@ export const source = loader({
 });
 
 /** Pages with their own layout outside the docs, so they aren't in the sidebar or search. */
-export const standalonePages = new Set(['strategic-partnership']);
+export const standalonePages = new Set(['plantinformatics', 'strategic-partnership']);

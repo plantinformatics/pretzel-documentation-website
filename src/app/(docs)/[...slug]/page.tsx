@@ -36,7 +36,7 @@ export default async function Page(props: Props) {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  // these have their own layouts, in src/app/page.tsx and src/app/strategic-partnership/page.tsx
+  // these have their own layouts, in src/app/page.tsx and the folders in src/app named after them
   return source.generateParams().filter(({ slug }) => slug.length > 0 && !standalonePages.has(slug.join('/')));
 }
 

@@ -4,6 +4,7 @@
  * Each domain also has to be added to the Vercel project, with its DNS record in Cloudflare.
  */
 const homePages = {
+  'plantinformatics.io': '/plantinformatics/',
   'strategic-partnership.plantinformatics.io': '/strategic-partnership/',
 };
 
