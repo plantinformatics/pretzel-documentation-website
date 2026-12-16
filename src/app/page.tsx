@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { MovedHeadings } from '@/components/moved-headings';
 import { PageContent } from '@/components/page-content';
 import { Footer, gutter, Header } from '@/components/site-header';
+import { linkPreview } from '@/lib/link-preview';
 import { findProduct } from '@/lib/products';
 import { source } from '@/lib/source';
 
@@ -19,8 +20,14 @@ const movedHeadings = Object.fromEntries(
 const findPage = () => source.getPage([]) ?? notFound();
 
 export function generateMetadata(): Metadata {
-  const { title, description } = findPage().data;
-  return { title: { absolute: title }, ...(description && { description }), alternates: { canonical: '/' } };
+  const page = findPage();
+  const { title, description } = page.data;
+  return {
+    title: { absolute: title },
+    ...(description && { description }),
+    alternates: { canonical: '/' },
+    ...linkPreview(page),
+  };
 }
 
 /** The site's home page. Its contents are in `content/docs/index.mdx`. */

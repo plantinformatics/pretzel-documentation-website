@@ -8,6 +8,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageContent } from '@/components/page-content';
 import { PageFeedback } from '@/components/page-feedback';
+import { linkPreview } from '@/lib/link-preview';
 import { ProductHighlight } from '@/lib/products';
 import { source, standalonePages } from '@/lib/source';
 import { slugify } from '@/markdown/heading-slug.mjs';
@@ -47,6 +48,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: page.data.title,
     description: page.data.description,
     alternates: { canonical: `${page.url}/` },
+    ...linkPreview(page),
   };
 }
 
