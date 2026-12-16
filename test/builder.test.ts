@@ -7,7 +7,7 @@ import { blocks, type Field, type Values } from '../src/builder/blocks';
 import { compilePage } from '../src/builder/compile';
 import { padBlock, toggleLines } from '../src/builder/insert';
 import { pageLanguage } from '../src/builder/language';
-import { githubUrl, joinPage, splitPage, suggestFileName } from '../src/builder/page-file';
+import { changeSetting, githubUrl, joinPage, splitPage, suggestFileName, readSetting } from '../src/builder/page-file';
 import { createSuggestions } from '../src/builder/suggest';
 import { suggestUploadName, uploadKind, uploadPath } from '../src/builder/upload';
 import { pageComponents } from '../src/components/mdx';
@@ -55,6 +55,17 @@ test('changing the title keeps the other settings', () => {
   const page = splitPage("---\ntitle: 'It''s old'\nfull: true\n---\n\nText\n");
   assert.equal(page.title, "It's old");
   assert.equal(joinPage({ ...page, title: 'New: "$&"' }), '---\ntitle: "New: \\"$&\\""\nfull: true\n---\n\nText\n');
+});
+
+test('settings can be added, changed and removed, keeping the others', () => {
+  const all = "title: A\ndescription: 'It''s old'\nfull: true";
+  assert.equal(readSetting(all, 'description'), "It's old");
+  assert.equal(changeSetting(all, 'description', 'New: "$&"'), 'title: A\ndescription: "New: \\"$&\\""\nfull: true');
+  assert.equal(changeSetting(all, 'description', ''), 'title: A\nfull: true');
+  assert.equal(changeSetting(all, 'full', false), "title: A\ndescription: 'It''s old'");
+  assert.equal(changeSetting('title: A', 'hideTitle', true), 'title: A\nhideTitle: true');
+  assert.equal(changeSetting('', 'full', true), 'full: true');
+  assert.equal(changeSetting('description: >\n  Two\n  lines\nfull: true', 'description', 'One'), 'description: "One"\nfull: true');
 });
 
 test('a new page gets a title', () => {
