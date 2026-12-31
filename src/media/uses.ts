@@ -21,6 +21,7 @@ export const usedInCode = [
   storeAddress('images/genolink/user-guide/passport-filters-wheat-crop.png'),
   storeAddress('images/fairybread/user-guide/wheat-plot-and-table.png'),
   storeAddress('images/shared/yr34-yr48-haplotype-matches-chr5a.png'),
+  storeAddress('images/strategic-partnership/home/wheat-field.png'),
 ];
 
 /** Where a file is used on the published site. */

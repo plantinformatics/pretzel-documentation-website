@@ -38,11 +38,7 @@ export default async function Page({ searchParams }: PageProps<'/'>) {
     const { variant } = await searchParams;
     if (typeof variant === 'string') {
       const { LandingPrototype } = await import('@/components/landing-prototype');
-      return (
-        <DocsSearch>
-          <LandingPrototype variant={variant} />
-        </DocsSearch>
-      );
+      return <LandingPrototype variant={variant} />;
     }
   }
 

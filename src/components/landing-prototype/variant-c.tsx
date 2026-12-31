@@ -5,7 +5,7 @@ import { findProduct, findProductByName } from '@/lib/products';
 import { JourneyArt } from './art';
 import { Footer, gutter, Header, media } from './shared';
 
-const steps = [
+export const steps = [
   {
     name: 'Genolink',
     title: 'Search the genebank',
@@ -32,39 +32,33 @@ const steps = [
   },
 ];
 
-/** The three products as one workflow, following wheat through each. */
-export function VariantC() {
+/** Links to each product's section, below a hero's graphic. */
+export function ProductNav({ onPoint }: { onPoint?: (name: string | null) => void }) {
+  return (
+    <nav aria-label="Products" className={`${gutter} grid pt-6 pb-10 md:grid-cols-3 md:gap-8`}>
+      {steps.map(({ name, title }) => (
+        <a
+          key={name}
+          href={`#${name.toLowerCase()}`}
+          onPointerEnter={onPoint && (() => onPoint(name))}
+          onPointerLeave={onPoint && (() => onPoint(null))}
+          onFocus={onPoint && (() => onPoint(name))}
+          onBlur={onPoint && (() => onPoint(null))}
+          className="group flex items-baseline justify-between gap-3 border-t-4 py-3"
+          style={{ borderColor: `var(--${name.toLowerCase()}-color)` }}
+        >
+          <span className="text-xl font-semibold group-hover:underline">{title}</span>
+          <span style={{ color: `var(--${name.toLowerCase()}-color)` }}>{name}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+/** A section for each product, with its screenshot and links. */
+export function ProductSections() {
   return (
     <>
-      <Header />
-      <main>
-        <section className="dark bg-neutral-950 text-white">
-          <div className={`${gutter} flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-12 pb-8`}>
-            <h1 className="max-w-[19ch] text-4xl leading-[1.05] font-bold tracking-tight text-balance md:text-5xl lg:text-6xl">
-              From a whole genebank to the plants you need
-            </h1>
-            <p className="max-w-[36ch] text-lg text-neutral-300">
-              Three tools for finding useful diversity in crops. Use one, or follow them in order.
-            </p>
-          </div>
-          <div className="mx-auto max-w-7xl md:px-8">
-            <JourneyArt className="block h-72 w-full md:h-auto md:max-h-[400px]" />
-          </div>
-          <nav aria-label="Products" className={`${gutter} grid pt-6 pb-10 md:grid-cols-3 md:gap-8`}>
-            {steps.map(({ name, title }) => (
-              <a
-                key={name}
-                href={`#${name.toLowerCase()}`}
-                className="group flex items-baseline justify-between gap-3 border-t-4 py-3"
-                style={{ borderColor: `var(--${name.toLowerCase()}-color)` }}
-              >
-                <span className="text-xl font-semibold group-hover:underline">{title}</span>
-                <span style={{ color: `var(--${name.toLowerCase()}-color)` }}>{name}</span>
-              </a>
-            ))}
-          </nav>
-        </section>
-
         {steps.map(({ name, title, example, text, image, links }, i) => {
           const product = findProductByName(name) ?? findProduct();
           const color = `var(--${name.toLowerCase()}-color)`;
@@ -115,6 +109,32 @@ export function VariantC() {
             See the workshop
           </Link>
         </section>
+    </>
+  );
+}
+
+/** The three products as one workflow, following wheat through each. */
+export function VariantC() {
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="dark bg-neutral-950 text-white">
+          <div className={`${gutter} flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-12 pb-8`}>
+            <h1 className="max-w-[19ch] text-4xl leading-[1.05] font-bold tracking-tight text-balance md:text-5xl lg:text-6xl">
+              From a whole genebank to the plants you need
+            </h1>
+            <p className="max-w-[36ch] text-lg text-neutral-300">
+              Three tools for finding useful diversity in crops. Use one, or follow them in order.
+            </p>
+          </div>
+          <div className="mx-auto max-w-7xl md:px-8">
+            <JourneyArt className="block h-72 w-full md:h-auto md:max-h-[400px]" />
+          </div>
+          <ProductNav />
+        </section>
+
+        <ProductSections />
       </main>
       <Footer />
     </>
