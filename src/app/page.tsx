@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MovedHeadings } from '@/components/moved-headings';
 import { PageContent } from '@/components/page-content';
+import { DocsSearch } from '@/components/search-provider';
 import { Footer, gutter, Header } from '@/components/site-header';
 import { linkPreview } from '@/lib/link-preview';
 import { findProduct } from '@/lib/products';
@@ -37,12 +38,16 @@ export default async function Page({ searchParams }: PageProps<'/'>) {
     const { variant } = await searchParams;
     if (typeof variant === 'string') {
       const { LandingPrototype } = await import('@/components/landing-prototype');
-      return <LandingPrototype variant={variant} />;
+      return (
+        <DocsSearch>
+          <LandingPrototype variant={variant} />
+        </DocsSearch>
+      );
     }
   }
 
   return (
-    <>
+    <DocsSearch>
       <MovedHeadings moved={movedHeadings} />
       <Header />
       <main className={`${gutter} flex-1 py-10 md:py-14`}>
@@ -51,6 +56,6 @@ export default async function Page({ searchParams }: PageProps<'/'>) {
         </div>
       </main>
       <Footer />
-    </>
+    </DocsSearch>
   );
 }
